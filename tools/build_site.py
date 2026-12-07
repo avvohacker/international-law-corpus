@@ -60,7 +60,8 @@ TEXT_DEFECTS_PRIMARY = TEXT_DEFECTS_DIR / "text-defects.json"
 # published, change this to the published origin (for example
 # "https://avvohacker.github.io/international-law-corpus/"). Until then the
 # canonical address is the file on GitHub (raw or blob).
-CANONICAL_BASE_URL = "https://github.com/avvohacker/international-law-corpus/blob/main/site/"
+CANONICAL_BASE_URL = "https://avvohacker.github.io/international-law-corpus/"
+REPO_FILE_BASE_URL = "https://github.com/avvohacker/international-law-corpus/blob/main/"
 
 # The three examples on citing.html. Each one is read from the JSONL when the
 # page is built; the reference is parsed by the shared citation reader and the
@@ -486,10 +487,7 @@ def _build_article_page(inst: dict, rec: dict) -> str:
         f"text and source: "
         f"<a href=\"{html_escape(page_url)}\">{html_escape(page_url)}</a>"
     )
-    canonical_note = (
-        f"Canonical page once the site is published: "
-        f"<a href=\"{html_escape(page_url)}\">{html_escape(page_url)}</a>."
-    )
+    corpus_file_url = f"{REPO_FILE_BASE_URL}{instrument}/units.jsonl"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -505,8 +503,10 @@ def _build_article_page(inst: dict, rec: dict) -> str:
     <div class="copy-citation">
       <p><span class="copy-label">To cite this article, copy:</span>
       <span class="copy-line">{citation_line}</span></p>
-      <p><span class="copy-label">Canonical page once the site is published:</span>
-      <span class="copy-line">{canonical_note}</span></p>
+      <p><span class="copy-label">Canonical URL:</span>
+      <span class="copy-line"><a href="{html_escape(page_url)}">{html_escape(page_url)}</a></span></p>
+      <p><span class="copy-label">Corpus file:</span>
+      <span class="copy-line"><a href="{html_escape(corpus_file_url)}">{html_escape(corpus_file_url)}</a></span></p>
     </div>
     <article class="full-text">
       <h2>Full text</h2>
