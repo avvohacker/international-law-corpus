@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Query the Vienna Convention corpus (JSONL) from the command line.
+Query the corpus (JSONL) from the command line.
 
 Usage:
-    python tools/query.py <corpus> <article|article.paragraph|search> [words...] [--cite]
+    python tools/query.py [--instrument NAME] <article|article.paragraph|search> [words...] [--cite]
 
-      corpus             path to units.jsonl
+      --instrument NAME   instrument slug: vienna-1969 (default) or
+                         state-responsibility-2001; the corpus is then
+                         the units.jsonl of that instrument
       article            article id: "preamble", "1".."85", "annex"
       article.paragraph  article id and paragraph number, for example "41.2":
                          the second top-level paragraph, anchor art-41-para-2
@@ -14,13 +16,18 @@ Usage:
       --cite             print only the citation URL for the selection: the
                          article page, or the paragraph anchor within it
 
+A corpus path may also be given instead of --instrument: the first
+positional argument is then a path to units.jsonl, and the instrument is
+read from corpus/manifest.json.
+
 Paragraphs are split by tools/build_site.py, so a paragraph number here is the
 same paragraph the article page anchors. Anchors are numbered by order of
 appearance, not by the number printed in the text.
 
 Prints the matching unit(s) as JSON (article, text, source), one per line,
 followed by a blank line. Paragraph mode prints the paragraph with its anchor.
-Multiple matches (search) are printed in corpus order.
+Multiple matches (search) are printed in corpus order. Article mode also adds
+the instrument, the title and the canonical URL of the article page.
 """
 
 import json
@@ -31,7 +38,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from build_site import CANONICAL_BASE_URL, split_paragraphs  # noqa: E402
+from build_site import CANONICAL_BASE_URL, _unit_title, split_paragraphs  # noqa: E402
 
 
 def load_corpus(path: str) -> list[dict]:
@@ -64,7 +71,7 @@ def by_article(rows: list[dict], article: str) -> list[dict]:
         )
     out = [r for r in rows if r.get("article") == article]
     if not out:
-        # article valid but absent -> empty result, not an error
+        # article valid but absent from this corpus
         return out
     return out
 
@@ -122,6 +129,19 @@ def instrument_for(corpus_path: Path) -> str:
     return corpus_path.resolve().parent.name
 
 
+def instrument_path(instrument: str) -> Path:
+    """Return the units.jsonl path registered for an instrument slug."""
+    manifest_path = HERE.parent / "corpus" / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        sys.exit(f"cannot read {manifest_path}")
+    for inst in manifest.get("instruments", []):
+        if inst.get("instrument") == instrument:
+            return HERE.parent / inst.get("path", "")
+    sys.exit(f"unknown instrument: {instrument!r}")
+
+
 def citation_base_url() -> str:
     """Return the base URL of the published site.
 
@@ -165,25 +185,52 @@ def print_unit(unit: dict) -> None:
     print()  # blank line between units
 
 
+def usage() -> None:
+    sys.exit(
+        "usage: python tools/query.py [--instrument NAME] "
+        "<article|article.paragraph|search> [words...] [--cite]\n"
+        "\n"
+        "  article mode:   python tools/query.py --instrument vienna-1969 41\n"
+        "  paragraph mode: python tools/query.py --instrument vienna-1969 41.2\n"
+        "  citation URL:   python tools/query.py --instrument vienna-1969 41.2 --cite\n"
+        "  search mode:    python tools/query.py --instrument vienna-1969 'pacta sunt'\n"
+        "\n"
+        "A corpus path may also be given instead of --instrument: the first\n"
+        "positional argument is then a path to units.jsonl, and the\n"
+        "instrument is read from corpus/manifest.json."
+    )
+
+
 def main() -> None:
-    args = [a for a in sys.argv[1:] if a != "--cite"]
-    cite = len(args) != len(sys.argv) - 1
+    argv = sys.argv[1:]
+    instrument = "vienna-1969"
+    args: list[str] = []
+    cite = False
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
+        if arg == "--instrument":
+            index += 1
+            if index >= len(argv):
+                usage()
+            instrument = argv[index]
+        elif arg == "--cite":
+            cite = True
+        else:
+            args.append(arg)
+        index += 1
 
-    if len(args) < 2:
-        sys.exit(
-            "usage: python tools/query.py <corpus> <article|article.paragraph|search>"
-            " [words...] [--cite]\n"
-            "\n"
-            "  article mode:   python tools/query.py units.jsonl 41\n"
-            "  paragraph mode: python tools/query.py units.jsonl 41.2\n"
-            "  citation URL:   python tools/query.py units.jsonl 41.2 --cite\n"
-            "  search mode:    python tools/query.py units.jsonl 'pacta sunt'\n"
-        )
+    if args and Path(args[0]).is_file():
+        # Legacy form: the first positional argument is a corpus path.
+        corpus_path = Path(args[0])
+        args = args[1:]
+    else:
+        corpus_path = instrument_path(instrument)
+    if not args:
+        usage()
+    rows = load_corpus(corpus_path)
 
-    corpus_path = Path(args[0])
-    rows = load_corpus(args[0])
-
-    second = args[1]
+    second = args[0]
 
     # Paragraph mode: "41.2" is the second top-level paragraph of article 41.
     para_match = PARAGRAPH_REF_RE.match(second)
@@ -202,23 +249,27 @@ def main() -> None:
     if second in VALID_ARTICLES:
         units = by_article(rows, second)
         if not units:
-            print(f"no unit for article {second!r}", file=sys.stderr)
-            sys.exit(0)
+            sys.exit(f"article {second!r} not found in this corpus")
         if cite:
             print(citation_url(corpus_path, second, None))
             return
+        slug = instrument_for(corpus_path)
+        url = citation_url(corpus_path, second, None)
         for u in units:
-            print_unit(u)
+            out = dict(u)
+            out["instrument"] = slug
+            out["title"] = _unit_title(second, u.get("text", ""))
+            out["url"] = url
+            print_unit(out)
         return
 
-    # Search mode: second argument plus any further arguments are search words.
+    # Search mode: every positional argument is a search word.
     if cite:
         sys.exit("--cite needs an article (41) or an article.paragraph (41.2), "
                  "not a search")
-    words = args[1:]
-    units = by_words(rows, words)
+    units = by_words(rows, args)
     if not units:
-        print("no unit contains all of: " + " ".join(words), file=sys.stderr)
+        print("no unit contains all of: " + " ".join(args), file=sys.stderr)
         sys.exit(0)
     for u in units:
         print_unit(u)
