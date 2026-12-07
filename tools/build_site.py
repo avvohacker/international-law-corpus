@@ -407,6 +407,8 @@ def _build_instrument_page(inst: dict, records: list[dict]) -> str:
             f'        <li><a href="{_article_filename(aid)}">{html_escape(aid)}</a></li>'
         )
     body = "\n".join(article_rows)
+    nature = inst.get("source", {}).get("nature", "")
+    h1_text = f"{label} — {nature}" if nature else label
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -417,7 +419,7 @@ def _build_instrument_page(inst: dict, records: list[dict]) -> str:
 </head>
 <body>
   <main>
-    <h1>{html_escape(label)}</h1>
+    <h1>{html_escape(h1_text)}</h1>
     <p class="instrument-path">Corpus file: {html_escape(inst.get('path', ''))}</p>
     <nav class="article-list">
       <ul>
@@ -588,6 +590,14 @@ def _build_method_page(manifest: dict) -> str:
         <td>{html_escape(sha)}</td>
       </tr>"""
         )
+        nature = source.get("nature", "")
+        if nature:
+            rows.append(
+                f"""      <tr>
+        <td>Nature</td>
+        <td>{html_escape(nature)}</td>
+      </tr>"""
+            )
     body = "\n".join(rows)
     doubts = _segmentation_doubts(manifest)
     if doubts:
@@ -1296,6 +1306,22 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
         "python3 tools/provenance.py --check --pdf /tmp/vclt-untc.pdf\n"
         "# expected: provenance check passed."
     )
+    instruments_rows = []
+    for inst in manifest.get("instruments", []):
+        source = inst.get("source", {})
+        nature = source.get("nature", "")
+        if not nature:
+            continue
+        nature_cell = html_escape(nature)
+        instruments_rows.append(
+            f"""        <tr>
+          <td>{html_escape(inst.get('instrument', ''))}</td>
+          <td><a href="{html_escape(source.get('url', ''))}">{html_escape(source.get('url', ''))}</a></td>
+          <td>{html_escape(source.get('sha256', ''))}</td>
+          <td>{nature_cell}</td>
+        </tr>"""
+        )
+    instruments_body = "\n".join(instruments_rows)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1344,6 +1370,18 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
           <td><code>{schema_sha}</code></td></tr>
         <tr><th>Units</th><td>{units}</td></tr>
         <tr><th>Characters</th><td>{characters:,}</td></tr>
+      </tbody>
+    </table>
+    <h2>Instruments with a recorded nature</h2>
+    <p>Each instrument with a recorded nature has one source PDF; the
+    Source SHA-256 is the declared hash in the source registry
+    (<code>corpus/manifest.json</code>). The nature is quoted verbatim.</p>
+    <table>
+      <thead>
+        <tr><th>Instrument</th><th>Source PDF</th><th>Source SHA-256 (declared)</th><th>Nature</th></tr>
+      </thead>
+      <tbody>
+{instruments_body}
       </tbody>
     </table>
     <p>The source PDF is deliberately not stored in the repository. The
