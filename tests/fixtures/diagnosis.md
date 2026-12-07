@@ -20,12 +20,54 @@ python3 tools/check_citations.py tests/fixtures/uksc-spain-2026.txt
 
 ## Measurement
 
-| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Exit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 1 |
-| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 |
-| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 1 |
-| **Total** | **231** | **171** | **1** | **59** | **4** | |
+| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Defect warnings | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 8 | 1 |
+| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 | 1 |
+| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 98 | 1 |
+| **Total** | **231** | **171** | **1** | **59** | **4** | **107** | |
+
+## Known text defects encountered
+
+The warning is separate from the citation state. It says that the article or
+paragraph the checker resolved has a registered defect in
+`corpus/text-defects.json`; it does not change `ok`, `article missing` or
+`paragraph missing`, and it does not change the exit status unless
+`--strict-defects` is passed.
+
+| Document | Warnings | `certain` | `inferred` | Passages |
+| --- | ---: | ---: | ---: | --- |
+| WTO | 8 | 3 | 5 | Article 7 (line 1060), article 12 (lines 1019, 2345, 2347, 2350), article 31 (lines 2608, 2616, 2653) |
+| Fimbank | 1 | 1 | 0 | Article 31(1) at line 368 |
+| Spain | 98 | 18 | 82 | Article 7 (4), article 31 (15), article 41 (3), article 54 (76) |
+| **Total** | **107** | **22** | **87** | |
+
+Two Spanish warnings on article 41(2) carry both a `certain` heading defect and
+an `inferred` paragraph-reference defect, so the `certain` and `inferred`
+counts overlap by two.
+
+The article-level groups are:
+
+- **Article 7**: `(6)` for `(b)` in paragraph 2; all four Spanish warnings are
+  article-only (`lines 567, 614 and 1526`; line 1526 has two references).
+- **Article 12**: `(o)` for `(b)` in paragraph 2; four WTO references.
+- **Article 31**: trailing comma in the article heading; three WTO references,
+  one Fimbank reference and fifteen Spanish references.
+- **Article 41**: `Article 4L` in the heading (certain) and `paragraph l(a)` in
+  paragraph 2 (inferred); three Spanish references at lines 433, 434 and 1309,
+  the last two citing paragraph 2.
+- **Article 54**: `(6)` for `(b)` in the article's single text block; 76 Spanish
+  references. Forty-six are already `paragraph missing` because the ICSID
+  Convention's article 54(1) is not a numbered Vienna paragraph; the warning is
+  still attached to the parsed article 54 passage.
+
+Most Spanish warnings are not Vienna Convention citations: the checker does
+not identify the instrument, so the ICSID `article 54` citations, the ECT and
+other treaty references are parsed against the Vienna corpus. The warning
+inherits that limitation; it reports the passage the checker resolved, not a
+claim that the document meant the Vienna Convention. This is the same
+recogniser limitation recorded in the earlier tables and is not a corpus
+defect.
 
 The previous measurement, with the two separate readers, was 185 references,
 125 `ok`, 1 article missing and 59 paragraph missing. The shared reader adds 46
@@ -169,17 +211,26 @@ happen to exist in the corpus.
 | corpus | 0 |
 | **Total** | **60** |
 
+The `corpus` row counts citation-resolution damage only. Registered text-layer
+defects are reported as warnings and are not among the 60 error rows.
+
 The two footnote rows of the previous run (WTO `Art. 31.` followed by `26`, and
 Spain `article 31.` followed by `77.`) are now read as article 31 and are `ok`;
 they are no longer errors. The period form stays on one line.
 
-## The corpus is intact
+## Article and paragraph structure
 
 The corpus was checked for the articles involved: 2, 3, 10, 15, 27, 31, 32,
 49, 53, 54 and 55. Their structure matches the Convention: article 31 has four
 numbered paragraphs, article 2 has two, and the others are single blocks, some
 with lettered subparagraphs. Article 344 is not a Vienna Convention article at
-all. No corpus defect was found.
+all. No article or paragraph boundary is missing in these passages.
+
+The text itself is not clean: article 31 is one of the articles with a registered
+heading defect, and articles 7, 12, 41 and 54 also carry registered defects.
+Those text defects are recorded in `corpus/text-defects.json` and listed in the
+section above; they do not change the article or paragraph structure counted
+here.
 
 ## `ok` is not a clean count
 

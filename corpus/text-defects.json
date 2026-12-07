@@ -11,6 +11,7 @@
   "defects": [
     {
       "id": "art-7-para-2-label-6",
+      "type": "label substitution",
       "article": "7",
       "paragraph": 2,
       "anchor": "art-7-para-2",
@@ -22,6 +23,7 @@
     },
     {
       "id": "art-12-para-2-label-o",
+      "type": "label substitution",
       "article": "12",
       "paragraph": 2,
       "anchor": "art-12-para-2",
@@ -29,10 +31,11 @@
       "should_say": "(b) The signature ad referendum of a treaty by a representative, if confirmed by his",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 12(2) has only two subparagraphs, (a) and (o); the sequence requires (b), not (c)."
+      "evidence": "Article 12(2) has only two subparagraphs, (a) and (o); the sequence requires (b)."
     },
     {
       "id": "art-30-para-4-label-o",
+      "type": "label substitution",
       "article": "30",
       "paragraph": 4,
       "anchor": "art-30-para-4",
@@ -44,6 +47,7 @@
     },
     {
       "id": "art-31-heading-comma",
+      "type": "heading punctuation",
       "article": "31",
       "paragraph": null,
       "anchor": "art-31-para-1",
@@ -55,6 +59,7 @@
     },
     {
       "id": "art-40-para-2-unreadable-line",
+      "type": "unreadable line",
       "article": "40",
       "paragraph": 2,
       "anchor": "art-40-para-2",
@@ -66,6 +71,7 @@
     },
     {
       "id": "art-40-para-4-crossref-6",
+      "type": "reference substitution",
       "article": "40",
       "paragraph": 4,
       "anchor": "art-40-para-4",
@@ -77,6 +83,7 @@
     },
     {
       "id": "art-41-heading-4l",
+      "type": "heading substitution",
       "article": "41",
       "paragraph": null,
       "anchor": "art-41-para-1",
@@ -88,6 +95,7 @@
     },
     {
       "id": "art-41-para-2-reference-l",
+      "type": "reference substitution",
       "article": "41",
       "paragraph": 2,
       "anchor": "art-41-para-2",
@@ -99,6 +107,7 @@
     },
     {
       "id": "art-54-label-6",
+      "type": "label substitution",
       "article": "54",
       "paragraph": null,
       "anchor": "art-54-para-1",
@@ -110,6 +119,7 @@
     },
     {
       "id": "art-56-para-1-label-a",
+      "type": "label substitution",
       "article": "56",
       "paragraph": 1,
       "anchor": "art-56-para-1",
@@ -121,6 +131,7 @@
     },
     {
       "id": "art-56-para-1-label-6",
+      "type": "label substitution",
       "article": "56",
       "paragraph": 1,
       "anchor": "art-56-para-1",
@@ -132,6 +143,7 @@
     },
     {
       "id": "art-66-heading-comma",
+      "type": "heading punctuation",
       "article": "66",
       "paragraph": null,
       "anchor": "art-66-para-1",
@@ -143,6 +155,7 @@
     },
     {
       "id": "art-79-para-1-label-a",
+      "type": "label substitution",
       "article": "79",
       "paragraph": 1,
       "anchor": "art-79-para-1",
@@ -154,6 +167,7 @@
     },
     {
       "id": "art-79-para-2-label-6",
+      "type": "label substitution",
       "article": "79",
       "paragraph": 2,
       "anchor": "art-79-para-2",

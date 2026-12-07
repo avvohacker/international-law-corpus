@@ -1512,6 +1512,7 @@ def _load_text_defects() -> dict:
             )
         required = (
             "id",
+            "type",
             "article",
             "anchor",
             "exact",

@@ -44,11 +44,13 @@ the two tools cannot recognise different citations.
 ### Usage
 
 ```
-python3 tools/check_citations.py [--corpus PATH] [--json] [--fix-hint] FILE...
+python3 tools/check_citations.py [--corpus PATH] [--defects PATH]
+                                 [--json] [--fix-hint] [--strict-defects] FILE...
 ```
 
 `--corpus` defaults to `vienna-1969/units.jsonl` and only needs to be set when
-checking another registered instrument.
+checking another registered instrument. `--defects` defaults to
+`corpus/text-defects.json`.
 
 ### Recognised syntax
 
@@ -109,6 +111,37 @@ An article without numbered paragraphs is a single block with anchor
 `art-<article>-para-1`; citing it as `art. 6(1)` is an error, because the text
 has no paragraph 1 to point at. Cite it as `art. 6`.
 
+### Text-defect warnings
+
+The checker reads the registered scan defects from
+`corpus/text-defects.json`. When a reference targets an article or paragraph
+that overlaps a registered defect, it adds a warning with the exact message
+`text defect at this passage` and the defect type and status (`certain` or
+`inferred`).
+
+A warning is not an error. It does not change the reference `state` or the
+`summary.errors` count, and without `--strict-defects` the exit status is
+unchanged. With `--strict-defects`, any warning makes the exit status `1`.
+
+Matching is deliberately conservative:
+
+- an article-only reference matches every defect in that article;
+- a paragraph reference matches defects on that paragraph and article-level
+  defects (for example a broken article heading);
+- a paragraph reference does not match a defect on a different paragraph of
+  the same article;
+- a defect applies only to the article number it names. The checker still does
+  not identify the instrument, so a bare `article 54(1)` in a document about
+  another treaty can get a warning that belongs to the Vienna Convention.
+
+The human output prints the warning under the reference. `--json` puts the
+warnings in a top-level `warnings` array; each warning has the same positional
+fields as a reference, plus `warning`, `defect_type`, `defect_status` and a
+`defects` array with the type, status, anchor and text for every matching
+defect. `summary.warnings_certain` and `summary.warnings_inferred` count
+warnings containing at least one defect of that status; a warning that contains
+both appears in both counts.
+
 ### Excluded as heading
 
 A line that contains only an article heading (`Article 2`, `ARTICLE 31`,
@@ -122,9 +155,9 @@ visible instead of disappearing silently.
 
 | Code | Meaning |
 | --- | --- |
-| `0` | Every reference is `ok`. |
-| `1` | At least one reference is an error. |
-| `2` | Usage error, unreadable file, or unreadable corpus. |
+| `0` | Every reference is `ok`, and with `--strict-defects` there is no warning. |
+| `1` | At least one reference is an error, or a warning was emitted with `--strict-defects`. |
+| `2` | Usage error, unreadable file, unreadable corpus, or unreadable defect register. |
 
 ### --json
 
@@ -150,6 +183,39 @@ visible instead of disappearing silently.
       "fix_hint": null
     }
   ],
+  "warnings": [
+    {
+      "file": "drafts/brief.md",
+      "line": 3,
+      "column": 20,
+      "raw": "art. 41(2)",
+      "article": "41",
+      "paragraph": 2,
+      "subparagraph": null,
+      "range": null,
+      "sentence": "The notice rule in art. 41(2) applies.",
+      "state": "ok",
+      "anchor": "art-41-para-2",
+      "excerpt": "2. Unless in a case falling under paragraph l(a) ...",
+      "message": "text defect at this passage",
+      "fix_hint": null,
+      "warning": "text defect at this passage",
+      "defect_type": "heading substitution",
+      "defect_status": "certain",
+      "defects": [
+        {
+          "id": "art-41-heading-4l",
+          "type": "heading substitution",
+          "status": "certain",
+          "article": "41",
+          "paragraph": null,
+          "anchor": "art-41-para-1",
+          "exact": "Article 4L ",
+          "should_say": "Article 41"
+        }
+      ]
+    }
+  ],
   "excluded": [
     {
       "file": "drafts/brief.md",
@@ -166,7 +232,10 @@ visible instead of disappearing silently.
     "article_missing": 0,
     "paragraph_missing": 0,
     "excluded_headings": 1,
-    "errors": 0
+    "errors": 0,
+    "warnings": 1,
+    "warnings_certain": 1,
+    "warnings_inferred": 0
   }
 }
 ```
@@ -212,9 +281,9 @@ The exit status is the contract: the human output is for reading, not parsing.
 
 ### Tests
 
-`tests/citations/` holds one fixture per state, a heading-and-ranges file and
-a mixed file. The shared reader has its own unit tests, one case per recognised
-form:
+`tests/citations/` holds one fixture per state, a heading-and-ranges file, a
+mixed file and a text-defects file with certain, inferred and clean targets.
+The shared reader has its own unit tests, one case per recognised form:
 
 ```
 python3 tests/citations/test_citations_module.py
@@ -234,12 +303,17 @@ The text was extracted with pypdf 7.3.0, page by page; the `.txt` files are
 committed so the run does not need a PDF library. `tests/fixtures/diagnosis.md`
 explains every error line by line.
 
-| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Exit |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 1 |
-| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 |
-| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 1 |
-| **Total** | **231** | **171** | **1** | **59** | **4** | |
+| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Warnings (certain/inferred) | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 8 (3/5) | 1 |
+| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 (1/0) | 1 |
+| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 98 (18/82) | 1 |
+| **Total** | **231** | **171** | **1** | **59** | **4** | **107 (22/87)** | |
+
+Two of the Spanish warnings carry both a `certain` and an `inferred` defect, so
+the certain/inferred columns overlap by two. Warnings are not errors; the
+table's exit column is unchanged by them. See the section on text-defect
+warnings above and `tests/fixtures/diagnosis.md` for the passages.
 
 The previous measurement with the old split readers was 185 references,
 125 `ok`, 1 article missing and 59 paragraph missing. The shared reader adds 46
