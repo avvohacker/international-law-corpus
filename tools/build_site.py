@@ -40,6 +40,12 @@ REPO_ROOT = HERE.parent
 SITE_DIR = REPO_ROOT / "site"
 MANIFEST_PATH = REPO_ROOT / "corpus" / "manifest.json"
 
+# Base URL for article pages. When GitHub Pages is enabled and the site is
+# published, change this to the published origin (for example
+# "https://avvohacker.github.io/international-law-corpus/"). Until then the
+# canonical address is the file on GitHub (raw or blob).
+CANONICAL_BASE_URL = "https://github.com/avvohacker/international-law-corpus/blob/main/site/"
+
 
 def _load_jsonl(path: Path) -> list[dict]:
     records = []
@@ -209,6 +215,7 @@ def _build_instrument_page(inst: dict, records: list[dict]) -> str:
 def _build_article_page(inst: dict, rec: dict) -> str:
     instrument = inst.get("instrument", "")
     label = inst.get("label", instrument)
+    citation_title = inst.get("citation_title", label)
     aid = rec.get("article", "")
     text = rec.get("text", "")
     filename = _article_filename(aid)
@@ -225,19 +232,22 @@ def _build_article_page(inst: dict, rec: dict) -> str:
         title = f"{aid} — {first_line[:120]}"
     header = _build_header(instrument, label, source, aid, title)
     escaped_text = html_escape(text)
-    # Citation line ready to copy: article number, treaty name, year, article id,
-    # and the URL of this page.
-    treaty_short = re.sub(r"\s*\(.*?\)\s*", "", label)
-    concluded = source.get('concluded', '')
-    # Extract the year from the concluded field (e.g. "23 May 1969, Vienna" -> 1969).
-    year_match = re.search(r"\b(19\d{2}|20\d{2})\b", concluded)
-    year = year_match.group(1) if year_match else "1969"
+    # Citation line ready to copy:
+    #   Vienna Convention on the Law of Treaties (1969), art. 41 — text and source: <URL>
+    # For preamble: Vienna Convention on the Law of Treaties (1969), preamble — text and source: <URL>
+    # For annex: Vienna Convention on the Law of Treaties (1969), annex — text and source: <URL>
+    # The URL is absolute; until GitHub Pages is published the canonical address
+    # is the file on GitHub.
+    article_label = aid if aid == "preamble" or aid == "annex" else f"art. {aid}"
+    page_url = CANONICAL_BASE_URL + instrument + "/" + filename
     citation_line = (
-        f"Article {html_escape(aid)}, {html_escape(treaty_short)} "
-        f"({html_escape(year)}), {html_escape(aid)} — "
-        f"full text and source: "
-        f"<a href=\"{html_escape(instrument + '/' + filename)}\">"
-        f"{html_escape(instrument + '/' + filename)}</a>"
+        f"{html_escape(citation_title)}, {html_escape(article_label)} — "
+        f"text and source: "
+        f"<a href=\"{html_escape(page_url)}\">{html_escape(page_url)}</a>"
+    )
+    canonical_note = (
+        f"Canonical page once the site is published: "
+        f"<a href=\"{html_escape(page_url)}\">{html_escape(page_url)}</a>."
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -246,7 +256,7 @@ def _build_article_page(inst: dict, rec: dict) -> str:
   <title>{html_escape(title)} — {html_escape(label)}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../style.css">
-  <link rel="canonical" href="{html_escape(instrument + '/' + filename)}">
+  <link rel="canonical" href="{html_escape(page_url)}">
 </head>
 <body>
   {header}
@@ -254,6 +264,8 @@ def _build_article_page(inst: dict, rec: dict) -> str:
     <div class="copy-citation">
       <p><span class="copy-label">To cite this article, copy:</span>
       <span class="copy-line">{citation_line}</span></p>
+      <p><span class="copy-label">Canonical page once the site is published:</span>
+      <span class="copy-line">{canonical_note}</span></p>
     </div>
     <article class="full-text">
       <h2>Full text</h2>
