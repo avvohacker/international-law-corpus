@@ -64,11 +64,12 @@ correct, and so is the footnote numbering.
 
 | Line | Printed | State | Provision the document means | Cause |
 | ---: | --- | --- | --- | --- |
-| 738 | `article 3(4)` | paragraph missing | Hague Rules art. 3(4) | recogniser: other instrument |
+| 738 | `article 3(4)` | paragraph missing | Hague Rules, article 3(4) as quoted from the 1923 travaux | recogniser: other instrument |
 
 The judgment is about the Hague-Visby Rules. The quoted *travaux
 préparatoires* say "this international convention", meaning the bills of
-lading convention, not the Vienna Convention. VCLT article 3 is a single
+lading convention, not the Vienna Convention; the article 3(4) in the quotation
+is the draft numbering used at the 1923 conference. VCLT article 3 is a single
 block, so the checker reports article 3(4) missing. The document is right.
 
 ## UKSC, Spain v Infrastructure Services ([2026] UKSC 9)
