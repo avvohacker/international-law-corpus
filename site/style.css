@@ -46,6 +46,12 @@ th, td {
   vertical-align: top;
 }
 th { background: #f0efec; }
+.defect-table { font-size: 0.82rem; }
+.defect-text { display: block; white-space: pre-wrap; word-break: break-word; background: #f7f6f2; }
+.defect-status { font-weight: bold; }
+.defect-status-certain { color: #1e6b3a; }
+.defect-status-inferred { color: #8a5a00; }
+.defect-counts { background: #eef3f8; border: 1px solid var(--border); padding: 0.5rem 0.65rem; }
 code {
   font-family: "Courier New", Courier, monospace;
   background: #f0efec;

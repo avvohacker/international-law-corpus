@@ -18,7 +18,10 @@ link (href and src), and verifies that:
 - `site/data/corpus.json` and `site/data/index.json` exist, contain valid
   JSON, and each contains the number of units declared by the manifest;
 - `site/search.html` exists, has no external URL, and its embedded index has
-  every corpus unit and the `41(2)` alias for `art-41-para-2`.
+  every corpus unit and the `41(2)`, `41.2`, `41/2` and `41 § 2` aliases for
+  `art-41-para-2`;
+- `site/text-defects.html` exists, every anchor it links exists, and every
+  article it cites exists in the corpus.
 
 The page list is discovered from the files under `site/`, never from a
 hand-written list. Exit status is 0 when the site is intact and 1 when any
@@ -352,14 +355,17 @@ def _check_search(site_dir: Path) -> tuple[list[str], dict[str, int]]:
     if not isinstance(aliases, dict):
         errors.append("search.html embedded index has no aliases object")
     else:
-        direct = aliases.get("41(2)")
-        if (
-            not isinstance(direct, dict)
-            or direct.get("article") != "41"
-            or direct.get("paragraph") != 2
-            or direct.get("anchor") != "art-41-para-2"
-        ):
-            errors.append("search.html does not map 41(2) to art-41-para-2")
+        for bare_alias in ("41(2)", "41.2", "41/2", "41 § 2"):
+            direct = aliases.get(bare_alias)
+            if (
+                not isinstance(direct, dict)
+                or direct.get("article") != "41"
+                or direct.get("paragraph") != 2
+                or direct.get("anchor") != "art-41-para-2"
+            ):
+                errors.append(
+                    f"search.html does not map {bare_alias!r} to art-41-para-2"
+                )
         for alias, target in aliases.items():
             if not isinstance(target, dict):
                 errors.append(f"search.html: alias {alias!r} has no target")
@@ -392,6 +398,146 @@ def _check_search(site_dir: Path) -> tuple[list[str], dict[str, int]]:
     return errors, stats
 
 
+def _check_text_defects(
+    site_dir: Path, parsed: dict[str, _PageParser]
+) -> tuple[list[str], dict[str, int]]:
+    """Check the defect register, its exact anchors and its article links."""
+    errors: list[str] = []
+    stats = {"text_defects": 0, "text_defects_certain": 0, "text_defects_inferred": 0}
+    page_name = "text-defects.html"
+    page_path = site_dir / page_name
+    if not page_path.is_file():
+        return ["text-defects.html is missing"], stats
+    data_path = REPO_ROOT / "corpus" / "text-defects.json"
+    if not data_path.is_file():
+        return ["corpus/text-defects.json is missing"], stats
+    try:
+        document = json.loads(data_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return [f"corpus/text-defects.json is not valid: {exc}"], stats
+    if not isinstance(document, dict):
+        return ["corpus/text-defects.json must contain an object"], stats
+    defects = document.get("defects")
+    if not isinstance(defects, list):
+        return ["corpus/text-defects.json has no defects array"], stats
+    counts = document.get("counts", {})
+    computed = {
+        "defects": len(defects),
+        "certain": sum(
+            1 for item in defects if isinstance(item, dict) and item.get("status") == "certain"
+        ),
+        "inferred": sum(
+            1 for item in defects if isinstance(item, dict) and item.get("status") == "inferred"
+        ),
+    }
+    if counts != computed:
+        errors.append(
+            "corpus/text-defects.json counts do not match its defects "
+            f"(declared {counts!r}, computed {computed!r})"
+        )
+
+    corpus_path = site_dir / "data" / "corpus.json"
+    units: dict[str, dict] = {}
+    if corpus_path.is_file():
+        try:
+            corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+            units = {
+                unit["article"]: unit
+                for unit in corpus.get("units", [])
+                if isinstance(unit, dict) and isinstance(unit.get("article"), str)
+            }
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            units = {}
+    else:
+        errors.append("data/corpus.json is missing; cannot check defect articles")
+
+    page = parsed.get(page_name)
+    if page is None:
+        return errors + [f"{page_name} cannot be parsed"], stats
+
+    linked: set[tuple[str, str]] = set()
+    for _tag, _attribute, raw in page.links:
+        parts = urlsplit(raw)
+        if (parts.scheme or parts.netloc) and not raw.startswith(CANONICAL_BASE_URL):
+            continue
+        try:
+            resolved = _resolve(site_dir, page_name, raw)
+        except ValueError as exc:
+            errors.append(f"{page_name}: link {raw!r} {exc}")
+            continue
+        if resolved is None:
+            continue
+        target, fragment = resolved
+        if not target.startswith("vienna-1969/article-") or not target.endswith(".html"):
+            continue
+        article = target[len("vienna-1969/article-") : -len(".html")]
+        if not fragment:
+            errors.append(f"{page_name}: article link {raw!r} has no anchor")
+            continue
+        linked.add((article, fragment))
+        if article not in units:
+            errors.append(
+                f"{page_name}: link {raw!r} cites unknown article {article!r}"
+            )
+        if target not in parsed:
+            errors.append(f"{page_name}: link {raw!r} points to missing page site/{target}")
+        elif fragment not in parsed[target].ids:
+            errors.append(
+                f"{page_name}: link {raw!r} points to missing anchor {fragment!r}"
+            )
+
+    for position, defect in enumerate(defects, start=1):
+        if not isinstance(defect, dict):
+            errors.append(f"corpus/text-defects.json: defect {position} is not an object")
+            continue
+        article = str(defect.get("article", ""))
+        anchor = str(defect.get("anchor", ""))
+        status = defect.get("status")
+        exact = defect.get("exact")
+        defect_id = defect.get("id")
+        if not article or not anchor or not isinstance(exact, str) or not defect_id:
+            errors.append(f"corpus/text-defects.json: defect {position} is incomplete")
+            continue
+        if status not in ("certain", "inferred"):
+            errors.append(f"corpus/text-defects.json: {defect_id!r} has invalid status")
+            continue
+        stats["text_defects"] += 1
+        stats[f"text_defects_{status}"] += 1
+        unit = units.get(article)
+        if unit is None:
+            errors.append(f"text-defects: {defect_id!r} cites unknown article {article!r}")
+            continue
+        paragraphs = {
+            paragraph.get("anchor"): paragraph.get("text")
+            for paragraph in unit.get("paragraphs", [])
+            if isinstance(paragraph, dict)
+        }
+        if anchor not in paragraphs:
+            errors.append(f"text-defects: {defect_id!r} cites missing anchor {anchor!r}")
+            continue
+        paragraph_text = paragraphs[anchor]
+        if not isinstance(paragraph_text, str):
+            errors.append(
+                f"text-defects: {defect_id!r} has no text at anchor {anchor!r}"
+            )
+        elif exact not in paragraph_text:
+            errors.append(
+                f"text-defects: {defect_id!r} exact text is not in {anchor!r}"
+            )
+        paragraph_number = defect.get("paragraph")
+        if paragraph_number is not None and anchor != f"art-{article}-para-{paragraph_number}":
+            errors.append(
+                f"text-defects: {defect_id!r} paragraph and anchor disagree"
+            )
+        if (article, anchor) not in linked:
+            errors.append(
+                f"text-defects: {defect_id!r} is not linked to its anchor {anchor!r}"
+            )
+        if f"defect-{defect_id}" not in page.ids:
+            errors.append(f"text-defects: row for {defect_id!r} is missing")
+    return errors, stats
+
+
 def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
     """Return (errors, counts) for the generated site."""
     errors: list[str] = []
@@ -404,6 +550,9 @@ def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
         "data_paragraphs": 0,
         "search_units": 0,
         "search_paragraphs": 0,
+        "text_defects": 0,
+        "text_defects_certain": 0,
+        "text_defects_inferred": 0,
     }
     if not site_dir.is_dir():
         return [f"site directory not found: {site_dir}"], stats
@@ -476,6 +625,10 @@ def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
     search_errors, search_stats = _check_search(site_dir)
     errors.extend(search_errors)
     stats.update(search_stats)
+
+    defect_errors, defect_stats = _check_text_defects(site_dir, parsed)
+    errors.extend(defect_errors)
+    stats.update(defect_stats)
     return errors, stats
 
 
@@ -504,7 +657,10 @@ def main(argv: list[str] | None = None) -> int:
         f"{stats['data_units']} data units, "
         f"{stats['data_paragraphs']} paragraphs, "
         f"{stats['search_units']} search units, "
-        f"{stats['search_paragraphs']} search paragraphs checked."
+        f"{stats['search_paragraphs']} search paragraphs, "
+        f"{stats['text_defects']} text defects "
+        f"({stats['text_defects_certain']} certain, "
+        f"{stats['text_defects_inferred']} inferred) checked."
     )
     return 0
 

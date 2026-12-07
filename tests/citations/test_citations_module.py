@@ -190,21 +190,25 @@ def test_cases() -> int:
 
 def test_search_query_forms() -> int:
     failures = 0
-    bare = find_search_references("41(2)")
+    query_forms = ("41(2)", "41.2", "41/2", "41 § 2")
+    parsed = {form: find_search_references(form) for form in query_forms}
     aliases = search_aliases("41", 2)
     if (
-        len(bare) == 1
-        and bare[0]["article"] == "41"
-        and bare[0]["paragraph"] == 2
-        and bare[0]["heading"] is False
-        and "41(2)" in aliases
+        all(
+            len(records) == 1
+            and records[0]["article"] == "41"
+            and records[0]["paragraph"] == 2
+            and records[0]["heading"] is False
+            for records in parsed.values()
+        )
+        and all(form in aliases for form in query_forms)
         and "art. 41(2)" in aliases
     ):
-        print("PASS search query forms and bare 41(2)")
+        print("PASS search query forms, bare 41(2), 41.2, 41/2 and 41 § 2")
     else:
         failures += 1
-        print("FAIL search query forms and bare 41(2)")
-        print(f"  bare:    {bare}")
+        print("FAIL search query forms, bare 41(2), 41.2, 41/2 and 41 § 2")
+        print(f"  parsed:  {parsed}")
         print(f"  aliases: {aliases}")
     return failures
 

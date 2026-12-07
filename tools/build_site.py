@@ -7,8 +7,8 @@ Usage:
     python tools/build_site.py --check        report whether site/ matches the
                                                 committed site and is intact
 
-The site is fully static: HTML only, no JavaScript, no external fonts, no CDN,
-no trackers, no third-party services. Every page is derived from the JSONL and
+The site is fully static: HTML and CSS, plus one inline script on search.html;
+no external fonts, no CDN, no trackers, no third-party services. Every page is derived from the JSONL and
 the manifest, with the changelog derived from local Git history; no text is
 hand-written and no unit is modified. When the JSONL changes, regenerate the
 site. The --check flag reports whether the committed site is aligned with the
@@ -21,6 +21,7 @@ Output layout:
         citing.html                 how to cite an article or a paragraph
         provenance.html             source, extraction and hash trail
         search.html                 browser search with an embedded index
+        text-defects.html           known scan defects, recorded but not corrected
         changelog.html              commits that changed the JSONL
         data/                       corpus.json, index.json and schema.md
         <instrument>/
@@ -52,6 +53,7 @@ from provenance import jsonl_stats, sha256_file  # noqa: E402
 SITE_DIR = REPO_ROOT / "site"
 MANIFEST_PATH = REPO_ROOT / "corpus" / "manifest.json"
 CROSSREFS_PATH = REPO_ROOT / "corpus" / "crossrefs.json"
+TEXT_DEFECTS_PATH = REPO_ROOT / "corpus" / "text-defects.json"
 
 # Base URL for article pages. When GitHub Pages is enabled and the site is
 # published, change this to the published origin (for example
@@ -624,7 +626,9 @@ def _build_method_page(manifest: dict) -> str:
     the citation forms and the address of a paragraph, see
     <a href="citing.html">How to cite the Convention</a>. The source PDF,
     the extraction run and the hash trail are on
-    <a href="provenance.html">Provenance</a>.</p>
+    <a href="provenance.html">Provenance</a>. Known scan defects that are
+    reproduced rather than corrected are recorded on
+    <a href="text-defects.html">Text defects</a>.</p>
     <h2>Instruments</h2>
     <table>
       <tbody>
@@ -881,8 +885,9 @@ def _build_citing_page(manifest: dict) -> str:
       the registered English text; it does not update, consolidate or rewrite
       it.</li>
       <li><strong>It does not correct the scan.</strong> If the source PDF or
-      the extraction contains a broken character, the corpus keeps it. Check
-      the United Nations PDF before relying on a doubtful word.</li>
+      the extraction contains a broken character, the corpus keeps it. The
+      known defects are listed on <a href="text-defects.html">Text defects</a>.
+      Check the United Nations PDF before relying on a doubtful word.</li>
       <li><strong>It does not interpret the Convention.</strong> The article
       pages give text and addresses, not commentary or a statement of the
       law.</li>
@@ -1240,6 +1245,9 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
     <p class="lede">This page records where every byte of the corpus comes
     from and how to check it without trusting this site. The source PDF is not
     committed; the hashes and the commands below are the check.</p>
+    <p>Known scan defects are recorded on
+    <a href="text-defects.html">Text defects</a>. They are not corrected in the
+    corpus; the table gives the exact stored text and the probable reading.</p>
 
     <h2>The chain</h2>
     <table>
@@ -1478,6 +1486,216 @@ def _crossref_row(slug: str, reference: dict) -> str:
         </tr>"""
 
 
+def _load_text_defects() -> dict:
+    """Load and validate the known scan-defect register."""
+    if not TEXT_DEFECTS_PATH.is_file():
+        raise SystemExit(f"BUILD FAILED: {TEXT_DEFECTS_PATH} is missing")
+    try:
+        document = json.loads(TEXT_DEFECTS_PATH.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"BUILD FAILED: cannot read text-defects.json: {exc}")
+    if not isinstance(document, dict):
+        raise SystemExit("BUILD FAILED: text-defects.json must contain an object")
+    if document.get("instrument") != "vienna-1969":
+        raise SystemExit("BUILD FAILED: text-defects.json has an unknown instrument")
+    if not isinstance(document.get("source"), str) or not document["source"]:
+        raise SystemExit("BUILD FAILED: text-defects.json has no source")
+    defects = document.get("defects")
+    if not isinstance(defects, list) or not defects:
+        raise SystemExit("BUILD FAILED: text-defects.json has no defects")
+
+    seen_ids: set[str] = set()
+    for position, defect in enumerate(defects, start=1):
+        if not isinstance(defect, dict):
+            raise SystemExit(
+                f"BUILD FAILED: text-defects.json defect {position} is not an object"
+            )
+        required = (
+            "id",
+            "article",
+            "anchor",
+            "exact",
+            "should_say",
+            "status",
+            "basis",
+            "evidence",
+        )
+        missing = [field for field in required if not defect.get(field)]
+        if missing:
+            raise SystemExit(
+                f"BUILD FAILED: text-defects.json defect {position} is missing "
+                f"{', '.join(missing)}"
+            )
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(defect["id"])):
+            raise SystemExit(
+                f"BUILD FAILED: text-defects.json has an invalid id: "
+                f"{defect['id']!r}"
+            )
+        if defect["id"] in seen_ids:
+            raise SystemExit(
+                f"BUILD FAILED: duplicate text-defect id {defect['id']!r}"
+            )
+        seen_ids.add(defect["id"])
+        paragraph = defect.get("paragraph")
+        if paragraph is not None and (
+            not isinstance(paragraph, int) or isinstance(paragraph, bool) or paragraph < 1
+        ):
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} has an invalid paragraph"
+            )
+        if defect["status"] not in ("certain", "inferred"):
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} has an invalid status"
+            )
+        if defect["basis"] not in ("sequence", "documented", "context"):
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} has an invalid basis"
+            )
+
+    counts = {
+        "defects": len(defects),
+        "certain": sum(d["status"] == "certain" for d in defects),
+        "inferred": sum(d["status"] == "inferred" for d in defects),
+    }
+    declared = document.get("counts")
+    if declared != counts:
+        raise SystemExit(
+            "BUILD FAILED: text-defects.json counts do not match its defects "
+            f"(declared {declared!r}, computed {counts!r})"
+        )
+    return document
+
+
+def _build_text_defects_page(manifest: dict) -> str:
+    """Build the register of known scan defects without changing the text."""
+    document = _load_text_defects()
+    instrument = document["instrument"]
+    inst = next(
+        (
+            item
+            for item in manifest.get("instruments", [])
+            if item.get("instrument") == instrument
+        ),
+        None,
+    )
+    if inst is None:
+        raise SystemExit(
+            f"BUILD FAILED: instrument {instrument!r} is not in the manifest"
+        )
+    jsonl_path = REPO_ROOT / inst.get("path", "")
+    if not jsonl_path.is_file():
+        raise SystemExit(f"BUILD FAILED: JSONL not found at {jsonl_path}")
+    records = {record["article"]: record for record in _load_jsonl(jsonl_path)}
+    slug = _slugify(instrument)
+
+    defects = sorted(
+        document["defects"],
+        key=lambda item: (
+            int(item["article"]) if str(item["article"]).isdigit() else 10**9,
+            item.get("paragraph") or 0,
+        ),
+    )
+    rows: list[str] = []
+    for defect in defects:
+        article = str(defect["article"])
+        anchor = defect["anchor"]
+        record = records.get(article)
+        if record is None:
+            raise SystemExit(
+                f"BUILD FAILED: text defect {defect['id']!r} cites missing article {article!r}"
+            )
+        match = re.fullmatch(rf"art-{re.escape(article)}-para-(\d+)", anchor)
+        if not match:
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} has an anchor that does not match article {article!r}"
+            )
+        anchor_paragraph = int(match.group(1))
+        paragraphs = split_paragraphs(record.get("text", ""))
+        if not 1 <= anchor_paragraph <= len(paragraphs):
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} points to a missing paragraph "
+                f"{anchor_paragraph} of article {article}"
+            )
+        paragraph = defect.get("paragraph")
+        if paragraph is not None and paragraph != anchor_paragraph:
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} paragraph and anchor disagree"
+            )
+        if defect["exact"] not in paragraphs[anchor_paragraph - 1]:
+            raise SystemExit(
+                f"BUILD FAILED: {defect['id']} exact text is not in {anchor}"
+            )
+        href = f"{slug}/{_article_filename(article)}#{anchor}"
+        paragraph_cell = (
+            f'<a href="{html_escape(href)}">{paragraph}</a>'
+            if paragraph is not None
+            else "&mdash;"
+        )
+        rows.append(
+            f"""        <tr id="defect-{html_escape(defect['id'])}">
+          <td><a href="{html_escape(href)}">{html_escape(_article_display(article))}</a></td>
+          <td>{paragraph_cell}</td>
+          <td><code class="defect-text">{html_escape(defect['exact'])}</code></td>
+          <td><code class="defect-text">{html_escape(defect['should_say'])}</code></td>
+          <td><span class="defect-status defect-status-{html_escape(defect['status'])}">{html_escape(defect['status'])}</span></td>
+          <td>{html_escape(defect['evidence'])}</td>
+        </tr>"""
+        )
+    body = "\n".join(rows)
+    counts = document["counts"]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Text defects — International Law Corpus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Text defects</h1>
+    <p class="lede">The corpus reproduces the registered English text; it does
+    not correct the scan.</p>
+    <p>The text is not repaired because this is a reproduction: a reader must
+    be able to compare the corpus with the original and see what the scanner
+    produced. The register below records the known defects, the probable
+    reading, and how that reading was reached. No correction is applied to the
+    corpus.</p>
+    <p class="defect-counts"><strong>{counts['defects']}</strong> defects
+    recorded: <strong>{counts['certain']}</strong> certain and
+    <strong>{counts['inferred']}</strong> inferred.</p>
+    <p><span class="defect-status defect-status-certain">certain</span> means
+    the intended reading is established by the repository's extraction notes.
+    <span class="defect-status defect-status-inferred">inferred</span> means the
+    reading is a deduction from the sequence or context, not a fact confirmed
+    by a corrected source.</p>
+
+    <h2>Register</h2>
+    <table class="defect-table">
+      <thead>
+        <tr><th>Article</th><th>Paragraph</th><th>Exact text as stored</th>
+        <th>Probably should say</th><th>Status</th><th>Evidence</th></tr>
+      </thead>
+      <tbody>
+{body}
+      </tbody>
+    </table>
+    <p>The register is generated from <code>corpus/text-defects.json</code>.
+    The <a href="method.html">method page</a> explains the extraction, and
+    <a href="provenance.html">provenance</a> records the source and hashes.</p>
+  </main>
+  <footer>
+    <p><a href="index.html">Corpus index</a> &middot;
+       <a href="method.html">Method</a> &middot;
+       <a href="citing.html">Citing</a> &middot;
+       <a href="provenance.html">Provenance</a></p>
+    <p>Generated by <code>tools/build_site.py</code> from
+    <code>corpus/text-defects.json</code> and the JSONL units.</p>
+  </footer>
+</body>
+</html>"""
+
+
 def _build_llms_txt(manifest: dict) -> str:
     """Short machine-readable index of the site for language-model readers."""
     lines = [
@@ -1494,6 +1712,7 @@ def _build_llms_txt(manifest: dict) -> str:
         "- [Provenance](provenance.html)",
         "- [Cross-references](crossrefs.html)",
         "- [Search](search.html)",
+        "- [Text defects](text-defects.html)",
         "- [Changelog](changelog.html)",
         "",
         "## Data",
@@ -1597,7 +1816,7 @@ def _build_search_page(data_files: dict[str, str]) -> str:
       <label for="search-input">Search articles and paragraphs</label>
       <input id="search-input" type="search" name="q" autocomplete="off"
              spellcheck="false" autocapitalize="off"
-             placeholder="Try 41(2), art. 44(2), or a word">
+             placeholder="Try 41(2), 41.2, 41/2, or a word">
     </form>
     <p class="search-hint">Type to search. Enter opens the first result.
     Escape clears.</p>
@@ -1832,6 +2051,7 @@ def _build_sitemap(instruments: list[dict]) -> str:
         "provenance.html",
         "crossrefs.html",
         "search.html",
+        "text-defects.html",
         "changelog.html",
         "data/corpus.json",
         "data/index.json",
@@ -1904,6 +2124,12 @@ th, td {
   vertical-align: top;
 }
 th { background: #f0efec; }
+.defect-table { font-size: 0.82rem; }
+.defect-text { display: block; white-space: pre-wrap; word-break: break-word; background: #f7f6f2; }
+.defect-status { font-weight: bold; }
+.defect-status-certain { color: #1e6b3a; }
+.defect-status-inferred { color: #8a5a00; }
+.defect-counts { background: #eef3f8; border: 1px solid var(--border); padding: 0.5rem 0.65rem; }
 code {
   font-family: "Courier New", Courier, monospace;
   background: #f0efec;
@@ -2052,6 +2278,13 @@ def build() -> dict:
     _write_file(SITE_DIR / "search.html", _build_search_page(data_files))
     summary["pages"].append("search.html")
 
+    # Known scan defects, recorded but not applied to the text
+    _write_file(
+        SITE_DIR / "text-defects.html",
+        _build_text_defects_page(manifest),
+    )
+    summary["pages"].append("text-defects.html")
+
     # Provenance
     _write_file(
         SITE_DIR / "provenance.html",
@@ -2150,6 +2383,7 @@ def check() -> list[str]:
                 "crossrefs.html": _build_crossrefs_page(crossrefs),
                 "changelog.html": _build_changelog_page(),
                 "search.html": _build_search_page(data_files),
+                "text-defects.html": _build_text_defects_page(manifest),
                 "llms.txt": _build_llms_txt(manifest),
                 "sitemap.xml": _build_sitemap(instruments),
                 **data_files,

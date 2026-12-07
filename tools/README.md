@@ -5,8 +5,8 @@ library only, and none of them downloads the source PDF.
 
 | Tool | Purpose |
 | --- | --- |
-| `build_site.py` | Regenerate `site/` from `corpus/manifest.json` and the JSONL units, including the search page, changelog, data files and provenance hashes. `--check` reports drift and runs the site integrity check. |
-| `check_site.py` | Check every generated page: internal links, fragments, orphan pages, sitemap and `llms.txt` coverage, the corpus JSON counts, and the embedded search index. |
+| `build_site.py` | Regenerate `site/` from `corpus/manifest.json` and the JSONL units, including the search page, text-defect register, changelog, data files and provenance hashes. `--check` reports drift and runs the site integrity check. |
+| `check_site.py` | Check every generated page: internal links, fragments, orphan pages, sitemap and `llms.txt` coverage, the corpus JSON counts, the embedded search index, and the text-defect anchors and articles. |
 | `snapshot.py` | Write, check or diff `corpus/snapshot.json`: a SHA-256 per unit and per paragraph, with the text needed for line-level diffs. |
 | `provenance.py` | Verify the declared source and JSONL SHA-256 values. `--check` fails on a mismatch and reports an absent source PDF without failing. |
 | `query.py` | Print a unit, an article paragraph (`41.2`) or a citation URL (`--cite`) from a JSONL corpus. |

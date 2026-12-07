@@ -11,6 +11,7 @@
 - [Provenance](provenance.html)
 - [Cross-references](crossrefs.html)
 - [Search](search.html)
+- [Text defects](text-defects.html)
 - [Changelog](changelog.html)
 
 ## Data

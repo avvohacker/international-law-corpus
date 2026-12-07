@@ -71,11 +71,17 @@ AFTER_RE = re.compile(
 )
 RANGE_RE = re.compile(r"(?:to|through)\b", re.IGNORECASE)
 SEPARATOR_RE = re.compile(r"(?:,|\band\b|\bor\b)", re.IGNORECASE)
-# A search box may receive the bare form "41(2)" or "41"; the shared reader
-# only recognises forms with an article token, so this query-only pattern
-# fills that gap for the search index.
+# A search box may receive a bare article form such as "41", "41(2)",
+# "41.2", "41/2" or "41 § 2". The shared reader only recognises forms with
+# an article token, so this query-only pattern fills that gap for the search
+# index. It does not change the citation scanner used on documents.
 BARE_QUERY_RE = re.compile(
-    r"^\s*(?P<article>\d{1,3})(?:\s*\(\s*(?P<paragraph>\d{1,3})\s*\))?\s*$"
+    r"^\s*(?P<article>\d{1,3})"
+    r"(?:\s*(?:"
+    r"\(\s*(?P<paren>\d{1,3})\s*\)"
+    r"|[./]\s*(?P<dot>\d{1,3})"
+    r"|§\s*(?P<section>\d{1,3})"
+    r"))?\s*$"
 )
 CHARTER_RE = re.compile(r"^\s+of\s+(?:the\s+)?Charter\b", re.IGNORECASE)
 
@@ -327,7 +333,18 @@ def find_search_references(text: str) -> list[dict]:
     if not match:
         return []
     article = match.group("article")
-    paragraph_text = match.group("paragraph")
+    paragraph_text = next(
+        (
+            value
+            for value in (
+                match.group("paren"),
+                match.group("dot"),
+                match.group("section"),
+            )
+            if value is not None
+        ),
+        None,
+    )
     paragraph = int(paragraph_text) if paragraph_text is not None else None
     printed = " ".join(text.split())
     return [
@@ -379,6 +396,9 @@ def search_aliases(article: str, paragraph: int | None = None) -> list[str]:
             f"article {article}, paragraph {paragraph}",
             f"paragraph {paragraph} of article {article}",
             f"art. {article}.{paragraph}",
+            f"{article}.{paragraph}",
+            f"{article}/{paragraph}",
+            f"{article} § {paragraph}",
         ]
 
     aliases: list[str] = []
