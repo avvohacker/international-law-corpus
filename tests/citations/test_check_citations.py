@@ -128,6 +128,16 @@ def test_human_output_reports_location_and_summary() -> None:
     assert "7 ok, 0 article missing, 0 paragraph missing" in result.stdout, result.stdout
 
 
+def test_footnote_number_after_a_full_stop_is_not_a_paragraph() -> None:
+    result = run("--json", HERE / "footnote-after-dot.md")
+    assert result.returncode == 0, result.stdout + result.stderr
+    references = payload(result)["references"]
+    assert len(references) == 1, references
+    assert references[0]["article"] == "31", references[0]
+    assert references[0]["paragraph"] is None, references[0]
+    assert references[0]["state"] == "ok", references[0]
+
+
 def test_file_without_references_is_ok() -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
         handle.write("# No citations here\n\nNothing to check.\n")
@@ -148,6 +158,7 @@ TESTS = [
     test_single_block_article_with_paragraph_is_an_error,
     test_mixed_file_fails_on_one_error,
     test_fix_hint_for_out_of_range_paragraph,
+    test_footnote_number_after_a_full_stop_is_not_a_paragraph,
     test_human_output_reports_location_and_summary,
     test_file_without_references_is_ok,
 ]

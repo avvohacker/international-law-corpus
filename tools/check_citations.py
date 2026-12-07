@@ -54,13 +54,16 @@ ARTICLE_WORD = r"art(?:icle)?\.?"
 
 # Recognised citation forms. The instrument prefix is optional, so both
 # "Vienna 1969 art. 41(2)" and "art. 41(2)" match. The paragraph may be given
-# in parentheses, after a period, or with "par."/"para."/"paragraph".
+# in parentheses, after a period on the same line, or with
+# "par."/"para."/"paragraph". The period form stays on one line: a number
+# that starts the next line is a footnote or paragraph number, not a
+# paragraph of the article.
 CITATION_RE = re.compile(
     rf"(?P<prefix>\bvienna(?:\s+convention)?\s+1969\s*,?\s*)?"
     rf"\b{ARTICLE_WORD}\s*(?P<article>{NUMBER})"
     rf"(?:\s*(?:"
     rf"\(\s*(?P<paren>{NUMBER})\s*\)"
-    rf"|\.\s*(?P<dot>{NUMBER})(?![\d])"
+    rf"|\.[ \t]*(?P<dot>{NUMBER})(?![\d])"
     rf"|(?:,\s*)?par(?:a(?:graph)?)?\.?\s*(?P<word>{NUMBER})(?![\d])"
     rf"))?",
     re.IGNORECASE,
