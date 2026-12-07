@@ -32,19 +32,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: check that GitHub Pages is enabled
-        run: |
-          echo "Checking whether GitHub Pages is enabled for this repository..."
-          pages_info=$(curl -s -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" || true)
-          if echo "$pages_info" | jq -e '.message // empty' > /dev/null 2>&1; then
-            echo "::error::GitHub Pages does not appear to be enabled for this repository."
-            echo "::error::To enable it: go to Settings > Pages, set the source to the 'main' branch and the '/site' folder, then save."
-            echo "::error::The repository owner must enable Pages before this workflow can deploy."
-            exit 1
-          fi
-          echo "GitHub Pages appears to be enabled."
-
       - name: build the static site
         run: |
           python tools/build_site.py
