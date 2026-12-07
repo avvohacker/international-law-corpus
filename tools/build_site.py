@@ -5,7 +5,7 @@ Build a static site from the corpus JSONL files and the manifest.
 Usage:
     python tools/build_site.py                 build site/ from corpus + manifest
     python tools/build_site.py --check        report whether site/ matches the
-                                                committed site (drift check)
+                                                committed site and is intact
 
 The site is fully static: HTML only, no JavaScript, no external fonts, no CDN,
 no trackers, no third-party services. Every page is derived from the JSONL and
@@ -1474,8 +1474,10 @@ def build() -> dict:
 
 
 def check() -> list[str]:
-    """Check whether the committed site/ matches what the current corpus+manifest
-    would produce. Returns a list of drift descriptions (empty = aligned)."""
+    """Check whether the committed site/ matches the corpus and is intact.
+
+    Returns a list of drift or link errors (empty = aligned and intact).
+    """
     errors = []
     manifest = _load_manifest()
     instruments = manifest.get("instruments", [])
@@ -1550,13 +1552,21 @@ def check() -> list[str]:
             art_expected = _build_article_page(inst, rec)
             art_actual_path = inst_dir / _article_filename(aid)
             if not art_actual_path.is_file():
-                errors.append(f"missing site/{slug}/article-{anchor}.html")
+                errors.append(
+                    f"missing site/{slug}/{_article_filename(aid)}"
+                )
             elif art_actual_path.read_text(encoding="utf-8") != art_expected:
                 errors.append(
-                    f"site/{slug}/article-{anchor}.html differs "
+                    f"site/{slug}/{_article_filename(aid)} differs "
                     f"(article {aid!r} of {instrument!r})"
                 )
 
+    # The files can match the generator while a link, an anchor, the sitemap
+    # or llms.txt is broken. Check the real files as well.
+    from check_site import check_site
+
+    site_errors, _stats = check_site(SITE_DIR)
+    errors.extend(site_errors)
     return errors
 
 
@@ -1571,12 +1581,13 @@ def main() -> None:
             sys.exit(2)
         errors = check()
         if errors:
-            print("SITE DRIFT DETECTED:")
+            print("SITE CHECK FAILED:")
             for e in errors:
                 print(f"  - {e}")
             print()
-            print("The committed site/ does not match what the current corpus +")
-            print("manifest would produce. Regenerate with: python tools/build_site.py")
+            print("The committed site/ does not match the current corpus +")
+            print("manifest, or its internal links and anchors are broken.")
+            print("Regenerate with: python tools/build_site.py")
             sys.exit(1)
         else:
             print("site/ is aligned with the current corpus + manifest.")
