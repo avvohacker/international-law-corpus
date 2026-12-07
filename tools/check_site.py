@@ -40,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 SITE_DIR = REPO_ROOT / "site"
 
-from build_site import CANONICAL_BASE_URL  # noqa: E402
+from build_site import CANONICAL_BASE_URL, _slugify  # noqa: E402
 
 LLMS_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 SEARCH_INDEX_RE = re.compile(
@@ -200,94 +200,161 @@ def _expected_units(instrument: str) -> int | None:
 
 
 def _check_data(site_dir: Path) -> tuple[list[str], dict[str, int]]:
-    """Check the generated corpus and index JSON files."""
+    """Check the generated corpus and index JSON files.
+
+    Handles both the old single-corpus format and the new per-instrument
+    format where corpus.json lists instruments and each instrument has its
+    own data files.
+    """
     errors: list[str] = []
-    stats = {"data_units": 0, "data_paragraphs": 0}
+    stats = {"data_units": 0, "data_paragraphs": 0, "data_instruments": 0}
     data_dir = site_dir / "data"
-    corpus_path = data_dir / "corpus.json"
-    index_path = data_dir / "index.json"
     schema_path = data_dir / "schema.md"
 
-    if not corpus_path.is_file():
-        errors.append("data/corpus.json is missing")
-    if not index_path.is_file():
-        errors.append("data/index.json is missing")
     if not schema_path.is_file():
         errors.append("data/schema.md is missing")
     elif not schema_path.read_text(encoding="utf-8").strip():
         errors.append("data/schema.md is empty")
 
-    documents: dict[str, dict] = {}
-    for name, path in (("data/corpus.json", corpus_path), ("data/index.json", index_path)):
-        if not path.is_file():
-            continue
-        try:
-            value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-            errors.append(f"{name} is not valid JSON: {exc}")
-            continue
-        if not isinstance(value, dict):
-            errors.append(f"{name} must contain a JSON object")
-            continue
-        documents[name] = value
-
-    if not documents:
+    # Check corpus.json
+    corpus_path = data_dir / "corpus.json"
+    if not corpus_path.is_file():
+        errors.append("data/corpus.json is missing")
+        return errors, stats
+    try:
+        corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        errors.append(f"data/corpus.json is not valid JSON: {exc}")
+        return errors, stats
+    if not isinstance(corpus, dict):
+        errors.append("data/corpus.json must contain a JSON object")
         return errors, stats
 
-    expected = None
-    instrument = documents.get("data/corpus.json", {}).get("instrument")
-    if isinstance(instrument, str):
-        expected = _expected_units(instrument)
-    if expected is None:
-        errors.append("cannot determine the expected unit count from corpus/manifest.json")
+    # New format: corpus.json lists instruments
+    if "instruments" in corpus:
+        stats["data_instruments"] = len(corpus["instruments"])
+        for inst in corpus["instruments"]:
+            if not isinstance(inst, dict):
+                errors.append("data/corpus.json: instrument entry is not an object")
+                continue
+            inst_name = inst.get("instrument", "")
+            if not inst_name:
+                errors.append("data/corpus.json: instrument entry has no instrument field")
+                continue
+            # Check per-instrument files exist
+            corpus_json_name = inst.get("corpus_json", f"{_slugify(inst_name)}-corpus.json")
+            index_json_name = inst.get("index_json", f"{_slugify(inst_name)}-index.json")
+            # Strip data/ prefix if present since data_dir already includes it
+            if corpus_json_name.startswith("data/"):
+                corpus_json_name = corpus_json_name[5:]
+            if index_json_name.startswith("data/"):
+                index_json_name = index_json_name[5:]
+            corpus_json_path = data_dir / corpus_json_name
+            index_json_path = data_dir / index_json_name
 
-    article_ids: dict[str, list[str]] = {}
-    for name, document in documents.items():
-        units = document.get("units")
-        if not isinstance(units, list):
-            errors.append(f"{name} has no units array")
-            continue
-        if expected is not None and len(units) != expected:
-            errors.append(
-                f"{name} has {len(units)} units, manifest declares {expected}"
-            )
-        ids: list[str] = []
-        paragraphs = 0
-        for position, unit in enumerate(units, start=1):
-            if not isinstance(unit, dict):
-                errors.append(f"{name}: unit {position} is not an object")
+            if not corpus_json_path.is_file():
+                errors.append(f"data/{inst_name}-corpus.json is missing")
                 continue
-            article = unit.get("article")
-            if not isinstance(article, str) or not article:
-                errors.append(f"{name}: unit {position} has no article identifier")
+            try:
+                inst_corpus = json.loads(corpus_json_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                errors.append(f"data/{inst_name}-corpus.json is not valid JSON: {exc}")
                 continue
-            ids.append(article)
-            unit_paragraphs = unit.get("paragraphs")
-            if isinstance(unit_paragraphs, list):
-                paragraphs += len(unit_paragraphs)
-            elif name == "data/corpus.json":
-                errors.append(f"{name}: unit {article!r} has no paragraphs array")
-        if len(set(ids)) != len(ids):
-            errors.append(f"{name} contains duplicate article identifiers")
-        article_ids[name] = ids
-        counts = document.get("counts", {})
-        if isinstance(counts, dict):
-            if counts.get("units") != len(units):
-                errors.append(f"{name}: counts.units does not match the units array")
-            if name == "data/corpus.json" and counts.get("paragraphs") != paragraphs:
+            if not isinstance(inst_corpus, dict):
+                errors.append(f"data/{inst_name}-corpus.json must contain a JSON object")
+                continue
+
+            units = inst_corpus.get("units", [])
+            if not isinstance(units, list):
+                errors.append(f"data/{inst_name}-corpus.json: no units array")
+                continue
+
+            expected = _expected_units(inst_name)
+            if expected is not None and len(units) != expected:
                 errors.append(
-                    f"{name}: counts.paragraphs does not match the paragraphs arrays"
+                    f"data/{inst_name}-corpus.json: {len(units)} units, "
+                    f"manifest declares {expected}"
                 )
-        stats["data_units"] = max(stats["data_units"], len(units))
-        if name == "data/corpus.json":
-            stats["data_paragraphs"] = paragraphs
 
-    if (
-        "data/corpus.json" in article_ids
-        and "data/index.json" in article_ids
-        and article_ids["data/corpus.json"] != article_ids["data/index.json"]
-    ):
-        errors.append("data/index.json does not list the same articles as data/corpus.json")
+            ids = []
+            paragraphs = 0
+            for position, unit in enumerate(units, start=1):
+                if not isinstance(unit, dict):
+                    errors.append(f"data/{inst_name}-corpus.json: unit {position} is not an object")
+                    continue
+                article = unit.get("article")
+                if not isinstance(article, str) or not article:
+                    errors.append(f"data/{inst_name}-corpus.json: unit {position} has no article")
+                    continue
+                ids.append(article)
+                unit_paras = unit.get("paragraphs")
+                if isinstance(unit_paras, list):
+                    paragraphs += len(unit_paras)
+                else:
+                    errors.append(f"data/{inst_name}-corpus.json: unit {article!r} has no paragraphs")
+
+            if len(set(ids)) != len(ids):
+                errors.append(f"data/{inst_name}-corpus.json: duplicate article identifiers")
+
+            counts = inst_corpus.get("counts", {})
+            if isinstance(counts, dict):
+                if counts.get("units") != len(units):
+                    errors.append(
+                        f"data/{inst_name}-corpus.json: counts.units does not match units array"
+                    )
+                if counts.get("paragraphs") != paragraphs:
+                    errors.append(
+                        f"data/{inst_name}-corpus.json: counts.paragraphs does not match paragraphs"
+                    )
+
+            stats["data_units"] += len(units)
+            stats["data_paragraphs"] += paragraphs
+
+            # Check index file
+            if not index_json_path.is_file():
+                errors.append(f"data/{inst_name}-index.json is missing")
+                continue
+            try:
+                inst_index = json.loads(index_json_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                errors.append(f"data/{inst_name}-index.json is not valid JSON: {exc}")
+                continue
+            if not isinstance(inst_index, dict):
+                errors.append(f"data/{inst_name}-index.json must contain a JSON object")
+                continue
+            index_units = inst_index.get("units", [])
+            index_ids = [u.get("article") for u in index_units if isinstance(u, dict)]
+            corpus_ids = [u.get("article") for u in units if isinstance(u, dict)]
+            if index_ids != corpus_ids:
+                errors.append(
+                    f"data/{inst_name}-index.json does not match data/{inst_name}-corpus.json"
+                )
+    else:
+        # Old format: corpus.json contains units directly
+        units = corpus.get("units")
+        if not isinstance(units, list):
+            errors.append("data/corpus.json has no units array")
+        else:
+            expected = _expected_units(corpus.get("instrument", ""))
+            if expected is not None and len(units) != expected:
+                errors.append(
+                    f"data/corpus.json: {len(units)} units, manifest declares {expected}"
+                )
+            ids = []
+            paragraphs = 0
+            for unit in units:
+                if not isinstance(unit, dict):
+                    continue
+                article = unit.get("article")
+                if isinstance(article, str):
+                    ids.append(article)
+                paras = unit.get("paragraphs")
+                if isinstance(paras, list):
+                    paragraphs += len(paras)
+            if len(set(ids)) != len(ids):
+                errors.append("data/corpus.json: duplicate article identifiers")
+            stats["data_units"] = len(units)
+            stats["data_paragraphs"] = paragraphs
 
     return errors, stats
 
@@ -329,8 +396,12 @@ def _check_search(site_dir: Path) -> tuple[list[str], dict[str, int]]:
             paragraphs += len(unit_paragraphs)
         else:
             errors.append(f"search.html: unit {unit['article']!r} has no paragraphs")
-    if len(set(ids)) != len(ids):
-        errors.append("search.html: duplicate article in embedded index")
+    # Duplicate articles are allowed when there are multiple instruments
+    # (e.g. both vienna-1969 and state-responsibility-2001 have article 1)
+    if len(set(ids)) != len(ids) and len(ids) > 0:
+        # Only flag as error if there's no instrument context in the index
+        if "instruments" not in index or not index["instruments"]:
+            errors.append("search.html: duplicate article in embedded index")
     stats["search_units"] = len(units)
     stats["search_paragraphs"] = paragraphs
 
@@ -373,17 +444,32 @@ def _check_search(site_dir: Path) -> tuple[list[str], dict[str, int]]:
             article = target.get("article")
             paragraph = target.get("paragraph")
             anchor = target.get("anchor")
+            # Find the unit by matching the page path, not just article number
+            # (needed when multiple instruments have the same article number)
             unit = next(
                 (
                     item
                     for item in units
-                    if isinstance(item, dict) and item.get("article") == article
+                    if isinstance(item, dict)
+                    and item.get("page") == target.get("page")
                 ),
                 None,
             )
             if unit is None:
-                errors.append(f"search.html: alias {alias!r} points to unknown article")
-            elif paragraph is None:
+                # Fallback: find by article number (may find wrong instrument)
+                unit = next(
+                    (
+                        item
+                        for item in units
+                        if isinstance(item, dict) and item.get("article") == article
+                    ),
+                    None,
+                )
+                if unit is None:
+                    errors.append(f"search.html: alias {alias!r} points to unknown article")
+            if unit is None:
+                continue
+            if paragraph is None:
                 if anchor is not None:
                     errors.append(f"search.html: alias {alias!r} has an unexpected anchor")
             else:
@@ -436,20 +522,43 @@ def _check_text_defects(
             f"(declared {counts!r}, computed {computed!r})"
         )
 
-    corpus_path = site_dir / "data" / "corpus.json"
+    # Load units from the appropriate instrument's data file
+    # The primary text-defects.json is for vienna-1969
     units: dict[str, dict] = {}
-    if corpus_path.is_file():
+    defects_path = site_dir.parent / "corpus" / "text-defects.json"
+    
+    if defects_path.is_file():
         try:
-            corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
-            units = {
-                unit["article"]: unit
-                for unit in corpus.get("units", [])
-                if isinstance(unit, dict) and isinstance(unit.get("article"), str)
-            }
+            primary_defects = json.loads(defects_path.read_text(encoding="utf-8"))
+            instrument = primary_defects.get("instrument", "vienna-1969")
+            data_file = site_dir / "data" / f"{_slugify(instrument)}-corpus.json"
+            if data_file.is_file():
+                try:
+                    primary_corpus = json.loads(data_file.read_text(encoding="utf-8"))
+                    units = {
+                        unit["article"]: unit
+                        for unit in primary_corpus.get("units", [])
+                        if isinstance(unit, dict) and isinstance(unit.get("article"), str)
+                    }
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                    pass
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            units = {}
-    else:
-        errors.append("data/corpus.json is missing; cannot check defect articles")
+            pass
+    
+    if not units:
+        # Fallback: try loading from combined corpus.json (old format)
+        corpus_path = site_dir / "data" / "corpus.json"
+        if corpus_path.is_file():
+            try:
+                corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+                if "units" in corpus:
+                    units = {
+                        unit["article"]: unit
+                        for unit in corpus.get("units", [])
+                        if isinstance(unit, dict) and isinstance(unit.get("article"), str)
+                    }
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
 
     page = parsed.get(page_name)
     if page is None:

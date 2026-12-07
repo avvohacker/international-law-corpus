@@ -1,0 +1,25 @@
+{
+  "schema": "international-law-corpus/text-defects/1",
+  "instrument": "state-responsibility-2001",
+  "source": "state-responsibility-2001/units.jsonl",
+  "description": "Known text-layer defects in the ILC Draft Articles on Responsibility of States for Internationally Wrongful Acts (2001) PDF. No entry is applied to the text; each records what is stored, the probable reading, and the evidence for that reading.",
+  "counts": {
+    "defects": 1,
+    "certain": 1,
+    "inferred": 0
+  },
+  "defects": [
+    {
+      "id": "art-1-heading-l",
+      "type": "heading substitution",
+      "article": "1",
+      "paragraph": null,
+      "anchor": "art-1-para-1",
+      "exact": "Article l",
+      "should_say": "Article 1",
+      "status": "certain",
+      "basis": "documented",
+      "evidence": "The PDF text layer renders the heading of Article 1 as 'Article l' (the glyph for the digit 1 is extracted as the letter l). The extractor corrects only the article index to 1 without altering the heading text. The body text is otherwise intact."
+    }
+  ]
+}

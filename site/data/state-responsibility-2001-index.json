@@ -1,0 +1,365 @@
+{
+  "counts": {
+    "paragraphs": 87,
+    "units": 59
+  },
+  "instrument": "state-responsibility-2001",
+  "label": "Draft Articles on Responsibility of States for Internationally Wrongful Acts (2001)",
+  "schema": "international-law-corpus/index/1",
+  "units": [
+    {
+      "article": "1",
+      "page": "state-responsibility-2001/article-1.html",
+      "paragraphs": 1,
+      "title": "Responsibility of a State for its internationally wrongful acts"
+    },
+    {
+      "article": "2",
+      "page": "state-responsibility-2001/article-2.html",
+      "paragraphs": 1,
+      "title": "Elements of an internationally wrongful act of a State"
+    },
+    {
+      "article": "3",
+      "page": "state-responsibility-2001/article-3.html",
+      "paragraphs": 1,
+      "title": "Characterization of an act of a State as internationally wrongful"
+    },
+    {
+      "article": "4",
+      "page": "state-responsibility-2001/article-4.html",
+      "paragraphs": 2,
+      "title": "Conduct of organs of a State"
+    },
+    {
+      "article": "5",
+      "page": "state-responsibility-2001/article-5.html",
+      "paragraphs": 1,
+      "title": "Conduct of persons or entities exercising elements"
+    },
+    {
+      "article": "6",
+      "page": "state-responsibility-2001/article-6.html",
+      "paragraphs": 1,
+      "title": "Conduct of organs placed at the disposal of a State"
+    },
+    {
+      "article": "7",
+      "page": "state-responsibility-2001/article-7.html",
+      "paragraphs": 1,
+      "title": "Excess of authority or contravention of instructions"
+    },
+    {
+      "article": "8",
+      "page": "state-responsibility-2001/article-8.html",
+      "paragraphs": 1,
+      "title": "Conduct directed or controlled by a State"
+    },
+    {
+      "article": "9",
+      "page": "state-responsibility-2001/article-9.html",
+      "paragraphs": 1,
+      "title": "Conduct carried out in the absence or default"
+    },
+    {
+      "article": "10",
+      "page": "state-responsibility-2001/article-10.html",
+      "paragraphs": 3,
+      "title": "Conduct of an insurrectional or other movement"
+    },
+    {
+      "article": "11",
+      "page": "state-responsibility-2001/article-11.html",
+      "paragraphs": 1,
+      "title": "Conduct acknowledged and adopted by a State as its own"
+    },
+    {
+      "article": "12",
+      "page": "state-responsibility-2001/article-12.html",
+      "paragraphs": 1,
+      "title": "Existence of a breach of an international obligation"
+    },
+    {
+      "article": "13",
+      "page": "state-responsibility-2001/article-13.html",
+      "paragraphs": 1,
+      "title": "International obligation in force for a State"
+    },
+    {
+      "article": "14",
+      "page": "state-responsibility-2001/article-14.html",
+      "paragraphs": 3,
+      "title": "Extension in time of the breach of an international obligation"
+    },
+    {
+      "article": "15",
+      "page": "state-responsibility-2001/article-15.html",
+      "paragraphs": 2,
+      "title": "Breach consisting of a composite act"
+    },
+    {
+      "article": "16",
+      "page": "state-responsibility-2001/article-16.html",
+      "paragraphs": 1,
+      "title": "Aid or assistance in the commission of an"
+    },
+    {
+      "article": "17",
+      "page": "state-responsibility-2001/article-17.html",
+      "paragraphs": 1,
+      "title": "Direction and control exercised over the commission"
+    },
+    {
+      "article": "18",
+      "page": "state-responsibility-2001/article-18.html",
+      "paragraphs": 1,
+      "title": "Coercion of another State"
+    },
+    {
+      "article": "19",
+      "page": "state-responsibility-2001/article-19.html",
+      "paragraphs": 1,
+      "title": "Effect of this chapter"
+    },
+    {
+      "article": "20",
+      "page": "state-responsibility-2001/article-20.html",
+      "paragraphs": 1,
+      "title": "Consent"
+    },
+    {
+      "article": "21",
+      "page": "state-responsibility-2001/article-21.html",
+      "paragraphs": 1,
+      "title": "Self-defence"
+    },
+    {
+      "article": "22",
+      "page": "state-responsibility-2001/article-22.html",
+      "paragraphs": 1,
+      "title": "Countermeasures in respect of an internationally"
+    },
+    {
+      "article": "23",
+      "page": "state-responsibility-2001/article-23.html",
+      "paragraphs": 2,
+      "title": "Force majeure"
+    },
+    {
+      "article": "24",
+      "page": "state-responsibility-2001/article-24.html",
+      "paragraphs": 2,
+      "title": "Distress"
+    },
+    {
+      "article": "25",
+      "page": "state-responsibility-2001/article-25.html",
+      "paragraphs": 2,
+      "title": "Necessity"
+    },
+    {
+      "article": "26",
+      "page": "state-responsibility-2001/article-26.html",
+      "paragraphs": 1,
+      "title": "Compliance with peremptory norms"
+    },
+    {
+      "article": "27",
+      "page": "state-responsibility-2001/article-27.html",
+      "paragraphs": 1,
+      "title": "Consequences of invoking a circumstance"
+    },
+    {
+      "article": "28",
+      "page": "state-responsibility-2001/article-28.html",
+      "paragraphs": 1,
+      "title": "Legal consequences of an internationally wrongful act"
+    },
+    {
+      "article": "29",
+      "page": "state-responsibility-2001/article-29.html",
+      "paragraphs": 1,
+      "title": "Continued duty of performance"
+    },
+    {
+      "article": "30",
+      "page": "state-responsibility-2001/article-30.html",
+      "paragraphs": 1,
+      "title": "Cessation and non-repetition"
+    },
+    {
+      "article": "31",
+      "page": "state-responsibility-2001/article-31.html",
+      "paragraphs": 2,
+      "title": "Reparation"
+    },
+    {
+      "article": "32",
+      "page": "state-responsibility-2001/article-32.html",
+      "paragraphs": 1,
+      "title": "Irrelevance of internal law"
+    },
+    {
+      "article": "33",
+      "page": "state-responsibility-2001/article-33.html",
+      "paragraphs": 2,
+      "title": "Scope of international obligations set out in this part"
+    },
+    {
+      "article": "34",
+      "page": "state-responsibility-2001/article-34.html",
+      "paragraphs": 1,
+      "title": "Forms of reparation"
+    },
+    {
+      "article": "35",
+      "page": "state-responsibility-2001/article-35.html",
+      "paragraphs": 1,
+      "title": "Restitution"
+    },
+    {
+      "article": "36",
+      "page": "state-responsibility-2001/article-36.html",
+      "paragraphs": 2,
+      "title": "Compensation"
+    },
+    {
+      "article": "37",
+      "page": "state-responsibility-2001/article-37.html",
+      "paragraphs": 3,
+      "title": "Satisfaction"
+    },
+    {
+      "article": "38",
+      "page": "state-responsibility-2001/article-38.html",
+      "paragraphs": 2,
+      "title": "Interest"
+    },
+    {
+      "article": "39",
+      "page": "state-responsibility-2001/article-39.html",
+      "paragraphs": 1,
+      "title": "Contribution to the injury"
+    },
+    {
+      "article": "40",
+      "page": "state-responsibility-2001/article-40.html",
+      "paragraphs": 2,
+      "title": "Application of this chapter"
+    },
+    {
+      "article": "41",
+      "page": "state-responsibility-2001/article-41.html",
+      "paragraphs": 3,
+      "title": "Particular consequences of a serious breach"
+    },
+    {
+      "article": "42",
+      "page": "state-responsibility-2001/article-42.html",
+      "paragraphs": 1,
+      "title": "Invocation of responsibility by an injured State"
+    },
+    {
+      "article": "43",
+      "page": "state-responsibility-2001/article-43.html",
+      "paragraphs": 2,
+      "title": "Notice of claim by an injured State"
+    },
+    {
+      "article": "44",
+      "page": "state-responsibility-2001/article-44.html",
+      "paragraphs": 1,
+      "title": "Admissibility of claims"
+    },
+    {
+      "article": "45",
+      "page": "state-responsibility-2001/article-45.html",
+      "paragraphs": 1,
+      "title": "Loss of the right to invoke responsibility"
+    },
+    {
+      "article": "46",
+      "page": "state-responsibility-2001/article-46.html",
+      "paragraphs": 1,
+      "title": "Plurality of injured States"
+    },
+    {
+      "article": "47",
+      "page": "state-responsibility-2001/article-47.html",
+      "paragraphs": 2,
+      "title": "Plurality of responsible States"
+    },
+    {
+      "article": "48",
+      "page": "state-responsibility-2001/article-48.html",
+      "paragraphs": 3,
+      "title": "Invocation of responsibility by a State other"
+    },
+    {
+      "article": "49",
+      "page": "state-responsibility-2001/article-49.html",
+      "paragraphs": 3,
+      "title": "Object and limits of countermeasures"
+    },
+    {
+      "article": "50",
+      "page": "state-responsibility-2001/article-50.html",
+      "paragraphs": 2,
+      "title": "Obligations not affected by countermeasures"
+    },
+    {
+      "article": "51",
+      "page": "state-responsibility-2001/article-51.html",
+      "paragraphs": 1,
+      "title": "Proportionality"
+    },
+    {
+      "article": "52",
+      "page": "state-responsibility-2001/article-52.html",
+      "paragraphs": 4,
+      "title": "Conditions relating to resort to countermeasures"
+    },
+    {
+      "article": "53",
+      "page": "state-responsibility-2001/article-53.html",
+      "paragraphs": 1,
+      "title": "Termination of countermeasures"
+    },
+    {
+      "article": "54",
+      "page": "state-responsibility-2001/article-54.html",
+      "paragraphs": 1,
+      "title": "Measures taken by States other than an injured State"
+    },
+    {
+      "article": "55",
+      "page": "state-responsibility-2001/article-55.html",
+      "paragraphs": 1,
+      "title": "Lex specialis"
+    },
+    {
+      "article": "56",
+      "page": "state-responsibility-2001/article-56.html",
+      "paragraphs": 1,
+      "title": "Questions of State responsibility not regulated"
+    },
+    {
+      "article": "57",
+      "page": "state-responsibility-2001/article-57.html",
+      "paragraphs": 1,
+      "title": "Responsibility of an international organization"
+    },
+    {
+      "article": "58",
+      "page": "state-responsibility-2001/article-58.html",
+      "paragraphs": 1,
+      "title": "Individual responsibility"
+    },
+    {
+      "article": "59",
+      "page": "state-responsibility-2001/article-59.html",
+      "paragraphs": 1,
+      "title": "Charter of the United Nations"
+    }
+  ]
+}
