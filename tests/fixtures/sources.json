@@ -1,0 +1,47 @@
+{
+  "checked_on": "2026-12-07",
+  "corpus": "vienna-1969/units.jsonl",
+  "checker": "tools/check_citations.py",
+  "extraction": "pypdf 7.3.0, page by page, pages joined with a newline; the .txt files are committed so the measurement can be repeated without a PDF library",
+  "documents": [
+    {
+      "id": "wto-us-gasoline-1996",
+      "title": "United States - Standards for Reformulated and Conventional Gasoline",
+      "document": "WT/DS2/9",
+      "body": "World Trade Organization, Appellate Body and Panel",
+      "date": "1996-05-20",
+      "url": "https://www.wto.org/english/tratop_e/dispu_e/2-9.pdf",
+      "pdf": "wto-us-gasoline-1996.pdf",
+      "pdf_sha256": "382839da84dd09c9f2f6d84d5e9519b91684a46f0af03ef8f54c65267c57c15a",
+      "text": "wto-us-gasoline-1996.txt",
+      "text_sha256": "8fcbbc714e52de4f0f2ff07896b4098e7bc5a7a94d95e34cb78ec8b5af6921ab",
+      "pages": 82
+    },
+    {
+      "id": "uksc-fimbank-2024",
+      "title": "Fimbank Plc v KCH Shipping Co Ltd",
+      "document": "[2024] UKSC 38",
+      "body": "Supreme Court of the United Kingdom",
+      "date": "2024-11-13",
+      "url": "https://supremecourt.uk/uploads/uksc_2023_0085_judgment_updated_3_Dec2024_a5c1ebfaef.pdf",
+      "pdf": "uksc-fimbank-2024.pdf",
+      "pdf_sha256": "98b66646b3d4a28f80a2223a32b7d073745f828a216e7e74df6dfa087270d05d",
+      "text": "uksc-fimbank-2024.txt",
+      "text_sha256": "d158d73ffef04d14cd2867b89f00491682e25bacf4dd5f4b359eac8cd3607616",
+      "pages": 46
+    },
+    {
+      "id": "uksc-spain-2026",
+      "title": "The Kingdom of Spain v Infrastructure Services Luxembourg S.a.r.l. and another; Republic of Zimbabwe v Border Timbers Ltd and another",
+      "document": "[2026] UKSC 9",
+      "body": "Supreme Court of the United Kingdom",
+      "date": "2026-03-04",
+      "url": "https://supremecourt.uk/uploads/uksc_2024_0155_0156_judgment_bf1a2df59f.pdf",
+      "pdf": "uksc-spain-2026.pdf",
+      "pdf_sha256": "1bee8aedcc3341ac6baa6757c84b961f7ec27a1041f654cd91b7fdae65e4db74",
+      "text": "uksc-spain-2026.txt",
+      "text_sha256": "01fd1e32aa882a049f26e20d691066bde240421f547dfc806f21cfc14b7db626",
+      "pages": 48
+    }
+  ]
+}
