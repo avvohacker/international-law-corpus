@@ -212,6 +212,16 @@ visible instead of disappearing silently.
           "anchor": "art-41-para-1",
           "exact": "Article 4L ",
           "should_say": "Article 41"
+        },
+        {
+          "id": "art-41-para-2-reference-l",
+          "type": "reference substitution",
+          "status": "inferred",
+          "article": "41",
+          "paragraph": 2,
+          "anchor": "art-41-para-2",
+          "exact": "paragraph l(a)",
+          "should_say": "paragraph 1(a)"
         }
       ]
     }
