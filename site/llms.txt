@@ -10,6 +10,7 @@
 - [How to cite](citing.html)
 - [Provenance](provenance.html)
 - [Cross-references](crossrefs.html)
+- [Changelog](changelog.html)
 
 ## Data
 

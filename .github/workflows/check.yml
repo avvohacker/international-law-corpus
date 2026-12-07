@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: check out the repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: set up Python
         uses: actions/setup-python@v5
@@ -42,6 +44,14 @@ jobs:
       - name: check the cross-reference graph is current
         run: |
           python tools/build_crossrefs.py --check
+
+      - name: check the corpus snapshot is current
+        run: |
+          python tools/snapshot.py --check
+
+      - name: run the snapshot diff test
+        run: |
+          python tests/snapshot/test_snapshot_diff.py
 
       - name: check the generated site is current
         run: |

@@ -1,0 +1,790 @@
+{
+  "counts": {
+    "paragraphs": 169,
+    "units": 87
+  },
+  "instrument": "vienna-1969",
+  "schema": "international-law-corpus/snapshot/1",
+  "source": "vienna-1969/units.jsonl",
+  "source_sha256": "8040d35c1f3e4ca9bf0689f477da198fef09a4c1e98b5e2c26acbab09ec474de",
+  "units": [
+    {
+      "article": "preamble",
+      "paragraphs": [
+        "a0755aa7cd2aff9ebf6795c0adba5357596293ac34b13f66b41f9fb9ba078bfd"
+      ],
+      "text": "The States Parties to the present Convention,\nConsidering the fundamental role of treaties in the history of international rela \ntions,\nRecognizing the ever-increasing importance of treaties as a source of interna \ntional law and as a means of developing peaceful co-operation among nations, \nwhatever their constitutional and social systems,\nNoting that the principles of free consent and of good faith and the pacta sunt \nservanda rule are universally recognized,\nAffirming that disputes concerning treaties, like other international disputes, \nshould be settled by peaceful means and in conformity with the principles of justice \nand international law,\nRecalling the determination of the peoples of the United Nations to establish \nconditions under which justice and respect for the obligations arising from treaties \ncan be maintained,\nHaving in mind the principles of international law embodied in the Charter of \nthe United Nations, such as the principles of the equal rights and self-determination \nof peoples, of the sovereign equality and independence of all States, of non \ninterference in the domestic affairs of States, of the prohibition of the threat or use of \nforce and of universal respect for, and observance of, human rights and fundamental \nfreedoms for all,\nBelieving that the codification and progressive development of the law of \ntreaties achieved in the present Convention will promote the purposes of the United \nNations set forth in the Charter, namely, the maintenance of international peace and \nsecurity, the development of friendly relations and the achievement of co-operation \namong nations,\nAffirming that the rules of customary international law will continue to govern \nquestions not regulated by the provisions of the present Convention,\n\nHave agreed as follows:\n",
+      "text_sha256": "a0755aa7cd2aff9ebf6795c0adba5357596293ac34b13f66b41f9fb9ba078bfd"
+    },
+    {
+      "article": "1",
+      "paragraphs": [
+        "03ce74344426a5c13adf4942372ac73ac079cab73e9e33ea1d4ce903b4498200"
+      ],
+      "text": "PART i. \nINTRODUCTION\nArticle 1. \nSCOPE OF THE PRESENT CONVENTION \nThe present Convention applies to treaties between States.\n",
+      "text_sha256": "03ce74344426a5c13adf4942372ac73ac079cab73e9e33ea1d4ce903b4498200"
+    },
+    {
+      "article": "2",
+      "paragraphs": [
+        "f932b8670757b40b00e4619a8c0643824ad6abb6a15df9a08106e45d83f38418",
+        "bfe335a20673ab1619031a3845a1284a9903ba391f0aa7b3f9e21bef9f1db118"
+      ],
+      "text": "Article 2. \nUSE OF TERMS\n1. \nFor the purposes of the present Convention:\n(a) \"Treaty\" means an international agreement concluded between States in \nwritten form and governed by international law, whether embodied in a single instru \nment or in two or more related instruments and whatever its particular designation;\n(b) \"Ratification\", \"acceptance\", \"approval\" and \"accession\" mean in each \ncase the international act so named whereby a State establishes on the international \nplane its consent to be bound by a treaty;\n(c) \n\"Full powers\" means a document emanating from the competent authority \nof a State designating a person or persons to represent the State for negotiating, \nadopting or authenticating the text of a treaty, for expressing the consent of the State \nto be bound by a treaty, or for accomplishing any other act with respect to a treaty;\n(d) \"Reservation\" means a unilateral statement, however phrased or named, \nmade by a State, when signing, ratifying, accepting, approving or acceding to a treaty, \nwhereby it purports to exclude or to modify the legal effect of certain provisions of \nthe treaty in their application to that State;\n(e) \"Negotiating State\" means a State which took part in the drawing up and \nadoption of the text of the treaty;\n(/) \"Contracting State\" means a State which has consented to be bound by the \ntreaty, whether or not the treaty has entered into force;\n(g) \"Party\" means a State which has consented to be bound by the treaty and \nfor which the treaty is in force;\nQi) \n\"Third State\" means a State not a party to the treaty;\n(/) \"International organization\" means an intergovernmental organization.\n2. \nThe provisions of paragraph 1 regarding the use of terms in the present \nConvention are without prejudice to the use of those terms or to the meanings which \nmay be given to them in the internal law of any State.\n",
+      "text_sha256": "e18a8808667a7bb2f52ffd3c9d032dd04e34b30f8509edd35e7c2d75f3a8efab"
+    },
+    {
+      "article": "3",
+      "paragraphs": [
+        "954130def1b996a7bda0230021d70da01404a71b15e061fedb23027943b2fac0"
+      ],
+      "text": "Article 3. \nINTERNATIONAL AGREEMENTS NOT WITHIN THE SCOPE\nOF THE PRESENT CONVENTION\nThe fact that the present Convention does not apply to international agreements \nconcluded between States and other subjects of international law or between such \nother subjects of international law, or to international agreements not in written \nform, shall not affect:\n(a) The legal force of such agreements;\n(b) The application to them of any of the rules set forth in the present Convention \nto which they would be subject under international law independently of the \nConvention;\n(c) The application of the Convention to the relations of States as between them \nselves under international agreements to which other subjects of international \nlaw are also parties.\n",
+      "text_sha256": "954130def1b996a7bda0230021d70da01404a71b15e061fedb23027943b2fac0"
+    },
+    {
+      "article": "4",
+      "paragraphs": [
+        "45e17faaf26d18b8a20393a7b3a8a2d89c7ddbe53fca55703142983f4420b102"
+      ],
+      "text": "Article 4. \nNON-RETROACTIVITY OF THE PRESENT CONVENTION \nWithout prejudice to the application of any rules set forth in the present Con \nvention to which treaties would be subject under international law independently of \nthe Convention, the Convention applies only to treaties which are concluded by \nStates after the entry into force of the present Convention with regard to such States.\n",
+      "text_sha256": "45e17faaf26d18b8a20393a7b3a8a2d89c7ddbe53fca55703142983f4420b102"
+    },
+    {
+      "article": "5",
+      "paragraphs": [
+        "e5905f77c424cbe2dc9f20da2b71faa11e1ef51a77c4f21af4988213f99bd7a3"
+      ],
+      "text": "Article 5. \nTREATIES CONSTITUTING INTERNATIONAL ORGANIZATIONS\nAND TREATIES ADOPTED WITHIN AN INTERNATIONAL ORGANIZATION\nThe present Convention applies to any treaty which is the constituent instrument \nof an international organization and to any treaty adopted within an international \norganization without prejudice to any relevant rules of the organization.\nPART ii. \nCONCLUSION AND ENTRY INTO FORCE OF TREATIES\nSECTION i. \nCONCLUSION OF TREATIES\n",
+      "text_sha256": "e5905f77c424cbe2dc9f20da2b71faa11e1ef51a77c4f21af4988213f99bd7a3"
+    },
+    {
+      "article": "6",
+      "paragraphs": [
+        "8d002876895402a66a6fa89ea11cfef6cb095345ca5e07ab88bb9de4e3c25bb6"
+      ],
+      "text": "Article 6. \nCAPACITY OF STATES TO CONCLUDE TREATIES \nEvery State possesses capacity to conclude treaties.\n",
+      "text_sha256": "8d002876895402a66a6fa89ea11cfef6cb095345ca5e07ab88bb9de4e3c25bb6"
+    },
+    {
+      "article": "7",
+      "paragraphs": [
+        "0ac92cb4be8226b1762402d1009d3fcbe45408d017c115b335d52240b4acf43c",
+        "cb3c198c95853f70ebcbdb4586b483f01f0d6191d9f199e26cb22205f0850792"
+      ],
+      "text": "Article 7. \nFULL POWERS\n1. \nA person is considered as representing a State for the purpose of adopting \nor authenticating the text of a treaty or for the purpose of expressing the consent of \nthe State to be bound by a treaty if:\n(a) He produces appropriate full powers; or\n(b) It appears from the practice of the States concerned or from other cir \ncumstances that their intention was to consider that person as representing the \nState for such purposes and to dispense with full powers.\n2. \nIn virtue of their functions and without having to produce full powers, the\nfollowing are considered as representing their State:\n(a) Heads of State, Heads of Government and Ministers for Foreign Affairs, for \nthe purpose of performing all acts relating to the conclusion of a treaty;\n(6) Heads of diplomatic missions, for the purpose of adopting the text of a treaty \nbetween the accrediting State and the State to which they are accredited;\n(c) \nRepresentatives accredited by States to an international conference or to an in \nternational organization or one of its organs, for the purpose of adopting the \ntext of a treaty in that conference, organization or organ.\n",
+      "text_sha256": "5ffa9044fadf66b2a45ac045dfdcc9c5b88e6597f54bd9be54f3d17b89f4bcae"
+    },
+    {
+      "article": "8",
+      "paragraphs": [
+        "c3b7acd8f3631bef28d9041e622b183af4f973e1188dfbac403fe0069dc4eb1c"
+      ],
+      "text": "Article 8. \nSUBSEQUENT CONFIRMATION OF AN ACT\nPERFORMED WITHOUT AUTHORIZATION\nAn act relating to the conclusion of a treaty performed by a person who cannot \nbe considered under article 7 as authorized to represent a State for that purpose is \nwithout legal effect unless afterwards confirmed by that State.\n",
+      "text_sha256": "c3b7acd8f3631bef28d9041e622b183af4f973e1188dfbac403fe0069dc4eb1c"
+    },
+    {
+      "article": "9",
+      "paragraphs": [
+        "9d6b842e7772b97f6fea73653a0a244ffbbe8bb8c4e4fb0f1bbd7da17897ff13",
+        "8aba0adc8a550b0646b091a00f99e3a3f58ebfa3bb2a74e39c61c8f7fe45cd4e"
+      ],
+      "text": "Article 9. \nADOPTION OF THE TEXT\n1. \nThe adoption of the text of a treaty takes place by the consent of all the \nStates participating in its drawing up except as provided in paragraph 2.\n2. \nThe adoption of the text of a treaty at an international conference takes \nplace by the vote of two thirds of the States present and voting, unless by the same \nmajority they shall decide to apply a different rule.\n",
+      "text_sha256": "90f6b167aa65d9ec42c0690d8cbac340bed541af5d7916d56e6210a22cb35976"
+    },
+    {
+      "article": "10",
+      "paragraphs": [
+        "b1e320a9dcfb56775c8c629afde0c67c490a22d8d62b4a92867afcfba0d4e4f1"
+      ],
+      "text": "Article 10. \nAUTHENTICATION OF THE TEXT \nThe text of a treaty is established as authentic and definitive:\n(a) \nBy such procedure as may be provided for in the text or agreed upon by the \nStates participating in its drawing up; or\n(b) Failing such procedure, by the signature, signature ad referendum or initialling \nby the representatives of those States of the text of the treaty or of the Final Act \nof a conference incorporating the text.\n",
+      "text_sha256": "b1e320a9dcfb56775c8c629afde0c67c490a22d8d62b4a92867afcfba0d4e4f1"
+    },
+    {
+      "article": "11",
+      "paragraphs": [
+        "72cb6025282919b72c3b1c9be8f6d48ef187117e1974be05decb3c7e2d5ec75f"
+      ],
+      "text": "Article 11. \nMEANS OF EXPRESSING CONSENT TO BE BOUND BY A TREATY \nThe consent of a State to be bound by a treaty may be expressed by signature, \nexchange of instruments constituting a treaty, ratification, acceptance, approval or \naccession, or by any other means if so agreed.\n",
+      "text_sha256": "72cb6025282919b72c3b1c9be8f6d48ef187117e1974be05decb3c7e2d5ec75f"
+    },
+    {
+      "article": "12",
+      "paragraphs": [
+        "ce87b9ad4c77f5bf701ba03b82cc3c348d10cb8b1904ba1677d4b75094ee8523",
+        "c6a553450864fb0c9a2780ee1c0289e8ac835791f34b195428de84e83b22a958"
+      ],
+      "text": "Article 12. \nCONSENT TO BE BOUND BY A TREATY EXPRESSED BY SIGNATURE\n1. \nThe consent of a State to be bound by a treaty is expressed by the signature \nof its representative when:\n(a) The treaty provides that signature shall have that effect;\n(b) It is otherwise established that the negotiating States were agreed that signature \nshould have that effect; or\n(c) The intention of the State to give that effect to the signature appears from the \nfull powers of its representative or was expressed during the negotiation.\n2. For the purposes of paragraph 1 :\n(a) The initialling of a text constitutes a signature of the treaty when it is established\nthat the negotiating States so agreed; \n(o) The signature ad referendum of a treaty by a representative, if confirmed by his\nState, constitutes a full signature of the treaty.\n",
+      "text_sha256": "2a692e7a5e8da4b5e32ba19b749ec5787a52ea82e7e85f5f55b5b2e1e4f4ac1e"
+    },
+    {
+      "article": "13",
+      "paragraphs": [
+        "045fffcaefd4424a11bca5fcf7065855f424f20dda97ce0f500c1fbec9412512"
+      ],
+      "text": "Article 13. \nCONSENT TO BE BOUND BY A TREATY EXPRESSED\nBY AN EXCHANGE OF INSTRUMENTS CONSTITUTING A TREATY\nThe consent of States to be bound by a treaty constituted by instruments ex \nchanged between them is expressed by that exchange when:\n(a) The instruments provide that their exchange shall have that effect; or\n(b) It is otherwise established that those States were agreed that the exchange of in \nstruments shall have that effect.\n",
+      "text_sha256": "045fffcaefd4424a11bca5fcf7065855f424f20dda97ce0f500c1fbec9412512"
+    },
+    {
+      "article": "14",
+      "paragraphs": [
+        "348abf1dfae49e2dd80e7b921850ad20742e96a29a93f671c10651f6838bfb50",
+        "aa84f9eb7fb0b9e58567c4de98bf9fc23b23beee90d582224d66cdadc38e6f82"
+      ],
+      "text": "Article 14. \nCONSENT TO BE BOUND BY A TREATY EXPRESSED\nBY RATIFICATION, ACCEPTANCE OR APPROVAL\n1. \nThe consent of a State to be bound by a treaty is expressed by ratification\nwhen:\n(«) The treaty provides for such consent to be expressed by means of ratification;\n(b) It is otherwise established that the negotiating States were agreed that ratifica \ntion should be required;\n(c) \nThe representative of the State has signed the treaty subject to ratification; or\n(d) The intention of the State to sign the treaty subject to ratification appears from \nthe full powers of its representative or was expressed during the negotiation. \n2. \nThe consent of a State to be bound by a treaty is expressed by acceptance or \napproval under conditions similar to those which apply to ratification.\n",
+      "text_sha256": "2442b88b4d97f2774eda362b5e3d1f1597264582ad4503c4a2c3eca51db29430"
+    },
+    {
+      "article": "15",
+      "paragraphs": [
+        "6673d3e084f2a3e39255516194f0ca1443cbb09738621b47de908a8b5fcc391c"
+      ],
+      "text": "Article 15. \nCONSENT TO BE BOUND BY A TREATY EXPRESSED BY ACCESSION \nThe consent of a State to be bound by a treaty is expressed by accession when:\n(a) The treaty provides that such consent may be expressed by that State by means \nof accession;\n(b) It is otherwise established that the negotiating States were agreed that such con \nsent may be expressed by that State by means of accession; or\n(c) All the parties have subsequently agreed that such consent may be expressed by \nthat State by means of accession.\n",
+      "text_sha256": "6673d3e084f2a3e39255516194f0ca1443cbb09738621b47de908a8b5fcc391c"
+    },
+    {
+      "article": "16",
+      "paragraphs": [
+        "10e609143f83a235f4f3e0a767aadeda2fd7262d5633fc2729b671cc8e3e6f16"
+      ],
+      "text": "Article 16. \nEXCHANGE OR DEPOSIT OF INSTRUMENTS OF RATIFICATION,\nACCEPTANCE, APPROVAL OR ACCESSION\nUnless the treaty otherwise provides, instruments of ratification, acceptance, \napproval or accession establish the consent of a State to be bound by a treaty upon:\n(a) Their exchange between the contracting States;\n(b) Their deposit with the depositary; or\n(c) Their notification to the contracting States or to the depositary, if so agreed.\n",
+      "text_sha256": "10e609143f83a235f4f3e0a767aadeda2fd7262d5633fc2729b671cc8e3e6f16"
+    },
+    {
+      "article": "17",
+      "paragraphs": [
+        "482cebf694f39a907d915de8da88f215aa7abc5522840be44daf1b06521abb7b",
+        "2e635f8c1f7b6809197cb5b9494d38b53eb8bed7cc13c67eb33296290074d9e1"
+      ],
+      "text": "Article 17. \nCONSENT TO BE BOUND BY PART OF A TREATY\nAND CHOICE OF DIFFERING PROVISIONS\n1. \nWithout prejudice to articles 19 to 23, the consent of a State to be bound by \npart of a treaty is effective only if the treaty so permits or the other contracting States \nso agree.\n2. \nThe consent of a State to be bound by a treaty which permits a choice be \ntween differing provisions is effective only if it is made clear to which of the provi \nsions the consent relates.\n",
+      "text_sha256": "a8f62a04dcbf910600196afcb23e256fc270b5910c8e84e36d0bf9f039efd45f"
+    },
+    {
+      "article": "18",
+      "paragraphs": [
+        "5649df635da5e4c74d1e8f6458f0f7d2dc704602b5519fdf96a79b7c00ffd0ff"
+      ],
+      "text": "Article 18. \nOBLIGATION NOT TO DEFEAT THE OBJECT AND PURPOSE\nOF A TREATY PRIOR TO ITS ENTRY INTO FORCE\nA State is obliged to refrain from acts which would defeat the object and pur \npose of a treaty when:\n(a) It has signed the treaty or has exchanged instruments constituting the treaty \nsubject to ratification, acceptance or approval, until it shall have made its in \ntention clear not to become a party to the treaty; or\n(b) It has expressed its consent to be bound by the treaty, pending the entry into \nforce of the treaty and provided that such entry into force is not unduly \ndelayed.\nSECTION 2. \nRESERVATIONS\n",
+      "text_sha256": "5649df635da5e4c74d1e8f6458f0f7d2dc704602b5519fdf96a79b7c00ffd0ff"
+    },
+    {
+      "article": "19",
+      "paragraphs": [
+        "86f98c8eba4daba531d3e047cbc7b1ea07e2eef02b427e949d113bfb6a8580c8"
+      ],
+      "text": "Article 19. \nFORMULATION OF RESERVATIONS\nA State may, when signing, ratifying, accepting, approving or acceding to a \ntreaty, formulate a reservation unless: \n(a) The reservation is prohibited by the treaty;\n(b) The treaty provides that only specified reservations, which do not include the \nreservation in question, may be made; or\n(c) \nIn cases not falling under sub-paragraphs (a) and (b), the reservation is incom \npatible with the object and purpose of the treaty.\n",
+      "text_sha256": "86f98c8eba4daba531d3e047cbc7b1ea07e2eef02b427e949d113bfb6a8580c8"
+    },
+    {
+      "article": "20",
+      "paragraphs": [
+        "c34dc8703d73e8e8cbe18e5d0076c4a52a52dbc9f105932c29fe3a072ced6fe3",
+        "5aef6515b92d635fc5b10da15e4a50bf0953dcc059bb43d380b0d2f6a6d6ba11",
+        "0cd176746de371c92ce7e57436b19f8edc55b4c7d5b844bb690fa34f1f39c1d2",
+        "772593fb3405dcdd803aad357509ac1c23fbf5b2debf8b7419ace69967f1860b",
+        "67cc75b9016e6916c28cb6fc539c22bd7910a05760d1412a35a32d958031e4c6"
+      ],
+      "text": "Article 20. \nACCEPTANCE OF AND OBJECTION TO RESERVATIONS\n1. \nA reservation expressly authorized by a treaty does not require any subse \nquent acceptance by the other contracting States unless the treaty so provides.\n2. When it appears from the limited number of the negotiating States and the \nobject and purpose of a treaty that the application of the treaty in its entirety be \ntween all the parties is an essential condition of the consent of each one to be bound \nby the treaty, a reservation requires acceptance by all the parties.\n3. \nWhen a treaty is a constituent instrument of an international organization \nand unless it otherwise provides, a reservation requires the acceptance of the compe \ntent organ of that organization.\n4. \nIn cases not falling under the preceding paragraphs and unless the treaty \notherwise provides:\n(a) Acceptance by another contracting State of a reservation constitutes the reserv \ning State a party to the treaty in relation to that other State if or when the treaty \nis in force for those States;\n(b) An objection by another contracting State to a reservation does not preclude \nthe entry into force of the treaty as between the objecting and reserving States \nunless a contrary intention is definitely expressed by the objecting State;\n(c) An act expressing a State's consent to be bound by the treaty and containing a \nreservation is effective as soon as at least one other contracting State has ac \ncepted the reservation.\n5. \nFor the purposes of paragraphs 2 and 4 and unless the treaty otherwise pro \nvides, a reservation is considered to have been accepted by a State if it shall have raised \nno objection to the reservation by the end of a period of twelve months after it was \nnotified of the reservation or by the date on which it expressed its consent to be \nbound by the treaty, whichever is later.\n",
+      "text_sha256": "4004f8c8afb2c2737b2cec71e487944fbe1d59cb07886992d098b28c47907f15"
+    },
+    {
+      "article": "21",
+      "paragraphs": [
+        "d68141220517b1a6cc52f14ea1b393b9ea6736059f073020dc27628e2193f2f8",
+        "d3d6a189155b319a6997d5cdab840e5d602a83643f7302c3a4220880cededb06",
+        "fbcb6e0f97ea2d1bfa62fcce3c2dab0d64e77730a745af88c2515516b3b5a26e"
+      ],
+      "text": "Article 21. \nLEGAL EFFECTS OF RESERVATIONS\nAND OF OBJECTIONS TO RESERVATIONS\n1. \nA reservation established with regard to another party in accordance with\narticles 19, 20 and 23:\n{a) Modifies for the reserving State in its relations with that other party the provi \nsions of the treaty to which the reservation relates to the extent of the reserva \ntion; and\n(b) Modifies those provisions to the same extent for that other party in its relations \nwith the reserving State.\n2. \nThe reservation does not modify the provisions of the treaty for the other \nparties to the treaty inter se.\n3. \nWhen a State objecting to a reservation has not opposed the entry into force \nof the treaty between itself and the reserving State, the provisions to which the reser \nvation relates do not apply as between the two States to the extent of the reservation.\n",
+      "text_sha256": "e314c2657794d4cb00894c7f302566707489c75bb741f491acf9c23f2112df38"
+    },
+    {
+      "article": "22",
+      "paragraphs": [
+        "7ed43159ddb3c53cfdbc360861b681e4680c7cfb2b32b5cb001a3e6340c5f187",
+        "3637e19e3c965f68b0e3a92d7c93d15fc6f69350d7d29480cb75b699ed6bddc7",
+        "7029dbad72dd96c0897ad1f2645f51ae13d57f45b18f80307cba9b5995b9f1c8"
+      ],
+      "text": "Article 22. \nWITHDRAWAL OF RESERVATIONS\nAND OF OBJECTIONS TO RESERVATIONS\n1. \nUnless the treaty otherwise provides, a reservation may be withdrawn at any \ntime and the consent of a State which has accepted the reservation is not required for \nits withdrawal.\n2. \nUnless the treaty otherwise provides, an objection to a reservation may be \nwithdrawn at any time.\n3. \nUnless the treaty otherwise provides, or it is otherwise agreed:\n(a) The withdrawal of a reservation becomes operative in relation to another con \ntracting State only when notice of it has been received by that State;\n(b) The withdrawal of an objection to a reservation becomes operative only when \nnotice of it has been received by the State which formulated the reservation.\n",
+      "text_sha256": "5f826f5e6abdf0e2a4be52255c985825d52deaaae51fc238f19137304c113742"
+    },
+    {
+      "article": "23",
+      "paragraphs": [
+        "8aec0c9cf31636f640c7151823840e8f55b7e155349f4b35233a341f804daa91",
+        "987e8f15f44e0b79fc67372e71b3f3174387e2b9c67b7ff13b5f8009c68ff419",
+        "fc6b62012d7216c1163b5bdf3db66f9d3d285b4798979049dbc36353dacc9394",
+        "1d0ff8a5bfab44ef754b537da1ca2523dbba46c9d93ce70f77885ddb3211edde"
+      ],
+      "text": "Article 23. \nPROCEDURE REGARDING RESERVATIONS\n1. \nA reservation, an express acceptance of a reservation and an objection to a \nreservation must be formulated in writing and communicated to the contracting \nStates and other States entitled to become parties to the treaty.\n2. If formulated when signing the treaty subject to ratification, acceptance or \napproval, a reservation must be formally confirmed by the reserving State when ex \npressing its consent to be bound by the treaty. In such a case the reservation shall be \nconsidered as having been made on the date of its confirmation.\n3. An express acceptance of, or an objection to, a reservation made previously \nto confirmation of the reservation does not itself require confirmation.\n4. The withdrawal of a reservation or of an objection to a reservation must be \nformulated in writing.\nSECTION 3. \nENTRY INTO FORCE AND PROVISIONAL APPLICATION OF TREATIES\n",
+      "text_sha256": "43e23426daabd275757791f92f4587a474018bf111f92512905f0fa8745ef00b"
+    },
+    {
+      "article": "24",
+      "paragraphs": [
+        "43c12b7f26bb0c5744002744b18f04202c446730f9f932fcf0a1d34f6c98671e",
+        "cc15942d6d87f278f183e16f87a50a1a5c1213981a40e5e10f6938f008919cee",
+        "e696aae52874ff6ff311fcc7992c41091f65fd1bc7958ebeff94e9874c10f798",
+        "5966da7a13fef8cee35b975da510587365b07cceec4abb1abe2068633199a894"
+      ],
+      "text": "Article 24. \nENTRY INTO FORCE\n1. \nA treaty enters into force in such manner and upon such date as it may pro \nvide or as the negotiating States may agree.\n2. \nFailing any such provision or agreement, a treaty enters into force as soon \nas consent to be bound by the treaty has been established for all the negotiating \nStates.\n3. \nWhen the consent of a State to be bound by a treaty is established on a date \nafter the treaty has come into force, the treaty enters into force for that State on that \ndate, unless the treaty otherwise provides.\n4. The provisions of a treaty regulating the authentication of its text, the \nestablishment of the consent of States to be bound by the treaty, the manner or date \nof its entry into force, reservations, the functions of the depositary and other matters \narising necessarily before the entry into force of the treaty apply from the time of the \nadoption of its text.\n",
+      "text_sha256": "25fca1925cf8e65859372487d88090ae5dda319498e0d233606740e2cb8797a5"
+    },
+    {
+      "article": "25",
+      "paragraphs": [
+        "15c70b50cc7bab3bdbcb329e7d2d229e0c5595db54861c128b2621464fc4ad07",
+        "4f043f398c95176ebe4f0567e7ca2878a97df3ed52a1d9e153c2fdc4c52090a4"
+      ],
+      "text": "Article 25. \nPROVISIONAL APPLICATION\n1. \nA treaty or a part of a treaty is applied provisionally pending its entry into \nforce if:\n(a) The treaty itself so provides; or\n(b) The negotiating States have in some other manner so agreed.\n2. \nUnless the treaty otherwise provides or the negotiating States have other \nwise agreed, the provisional application of a treaty or a part of a treaty with respect \nto a State shall be terminated if that State notifies the other States between which the \ntreaty is being applied provisionally of its intention not to become a party to the treaty.\nPART m. \nOBSERVANCE, APPLICATION AND INTERPRETATION\nOF TREATIES\nSECTION i. \nOBSERVANCE OF TREATIES\n",
+      "text_sha256": "d62251733bf9ce43d7dd57418902a2ec9e1a6c80f04a367e5e4aae648fec2ce6"
+    },
+    {
+      "article": "26",
+      "paragraphs": [
+        "c2c37a11df05e3be3bd1c0315c550aeda99834e93beb36dd7e760bbfe1835ea0"
+      ],
+      "text": "Article 26. \n\"PACTA SUNT SERVANDA\"\nEvery treaty in force is binding upon the parties to it and must be performed by \nthem in good faith.\n",
+      "text_sha256": "c2c37a11df05e3be3bd1c0315c550aeda99834e93beb36dd7e760bbfe1835ea0"
+    },
+    {
+      "article": "27",
+      "paragraphs": [
+        "460413e42fb464f97a54cdff54c15798ba6c14c395d0364c635dd11ddb732272"
+      ],
+      "text": "Article 27. \nINTERNAL LAW AND OBSERVANCE OF TREATIES \nA party may not invoke the provisions of its internal law as justification for its \nfailure to perform a treaty. This rule is without prejudice to article 46.\nSECTION 2. \nAPPLICATION OF TREATIES\n",
+      "text_sha256": "460413e42fb464f97a54cdff54c15798ba6c14c395d0364c635dd11ddb732272"
+    },
+    {
+      "article": "28",
+      "paragraphs": [
+        "8fe05c8e368d1edcc91b8ec16564db22be460e95e9a63327e6e65f944b0871a7"
+      ],
+      "text": "Article 28. \nNON-RETROACTIVITY OF TREATIES\nUnless a different intention appears from the treaty or is otherwise established, \nits provisions do not bind a party in relation to any act or fact which took place or \nany situation which ceased to exist before the date of the entry into force of the treaty \nwith respect to that party.\n",
+      "text_sha256": "8fe05c8e368d1edcc91b8ec16564db22be460e95e9a63327e6e65f944b0871a7"
+    },
+    {
+      "article": "29",
+      "paragraphs": [
+        "b3e07ba9e0485a10c7c59e6831f8457d37b541354ccdc3ef253b0a1ec04f076f"
+      ],
+      "text": "Article 29. \nTERRITORIAL SCOPE OF TREATIES\nUnless a different intention appears from the treaty or is otherwise established, a \ntreaty is binding upon each party in respect of its entire territory.\n",
+      "text_sha256": "b3e07ba9e0485a10c7c59e6831f8457d37b541354ccdc3ef253b0a1ec04f076f"
+    },
+    {
+      "article": "30",
+      "paragraphs": [
+        "20f09aba1964d6e5bc1fbfe4ac1ba935fb07cd8de6c7e0a93eff471079fdf0e0",
+        "67f33521f46c18a57d4cca3773a2c65148eb45404c340ff5a425d76c4b6f6306",
+        "2372ddb03b2738fdc90a003c1eba94a8cd21e9819d693ed4fdf7c75ce14fb5cd",
+        "adba050a6b3c4c6e01d3d456bdba6402dca23acb3fb88cd685208015e5e71e61",
+        "b38a79bd1a756e41bb7cd6c5d1709d8c4e8ca5d72f438af19378425bde61eaec"
+      ],
+      "text": "Article 30. \nAPPLICATION OF SUCCESSIVE TREATIES RELATING\nTO THE SAME SUBJECT-MATTER\n1. \nSubject to Article 103 of the Charter of the United Nations, the rights and \nobligations of States parties to successive treaties relating to the same subject-matter \nshall be determined in accordance with the following paragraphs.\n2. \nWhen a treaty specifies that it is subject to, or that it is not to be considered \nas incompatible with, an earlier or later treaty, the provisions of that other treaty \nprevail.\n3. \nWhen all the parties to the earlier treaty are parties also to the later treaty \nbut the earlier treaty is not terminated or suspended in operation under article 59, the \nearlier treaty applies only to the extent that its provisions are compatible with those \nof the later treaty.\n4. \nWhen the parties to the later treaty do not include all the parties to the \nearlier one:\n(a) As between States parties to both treaties the same rule applies as in paragraph 3; \n(o) As between a State party to both treaties and a State party to only one of the\ntreaties, the treaty to which both States are parties governs their mutual rights\nand obligations.\n5. \nParagraph 4 is without prejudice to article 41, or to any question of the ter \nmination or suspension of the operation of a treaty under article 60 or to any ques-\ntion of responsibility which may arise for a State from the conclusion or application \nof a treaty the provisions of which are incompatible with its obligations towards \nanother State under another treaty.\nSECTION 3. \nINTERPRETATION OF TREATIES\n",
+      "text_sha256": "2bfad83a5ed644e7b5ba2cbfa3492f616c8da5b066923f4b58611801c56b0c69"
+    },
+    {
+      "article": "31",
+      "paragraphs": [
+        "1ffaaedd76306e1b7d8f43effbb1f443c5273da57a0f647a4fe9b32162cc708d",
+        "595b6b726b833a1a1457e1d5d21791a819741d42c06cb50db5a59866107dd177",
+        "11485bf8f388d7562954fab752ab26c0525d4f66e73540266a40f0c7f8694d0e",
+        "115dfdac3e3cd7c52d9dcc3bf786a90d1c5b99c9d72b152594ff0a1070bc8cdb"
+      ],
+      "text": "Article 31, \nGENERAL RULE OF INTERPRETATION\n1. \nA treaty shall be interpreted in good faith in accordance with the ordinary \nmeaning to be given to the terms of the treaty in their context and in the light of its \nobject and purpose.\n2. The context for the purpose of the interpretation of a treaty shall comprise, \nin addition to the text, including its preamble and annexes:\n(a) Any agreement relating to the treaty which was made between all the parties in \nconnexion with the conclusion of the treaty;\n(b) Any instrument which was made by one or more parties in connexion with the \nconclusion of the treaty and accepted by the other parties as an instrument \nrelated to the treaty.\n3. There shall be taken into account, together with the context:\n(a) Any subsequent agreement between the parties regarding the interpretation of \nthe treaty or the application of its provisions;\n(b) Any subsequent practice in the application of the treaty which establishes the \nagreement of the parties regarding its interpretation;\n(c) Any relevant rules of international law applicable in the relations between the \nparties.\n4. \nA special meaning shall be given to a term if it is established that the parties \nso intended.\n",
+      "text_sha256": "621b0663b48e430dda1ab2a8ce0160a84a3e26454e484c8c4159e8bae206a058"
+    },
+    {
+      "article": "32",
+      "paragraphs": [
+        "4f7a67a21546ed06fcce92336b01693ff620bad1733d6cec2facb02a85e8067d"
+      ],
+      "text": "Article 32. \nSUPPLEMENTARY MEANS OF INTERPRETATION \nRecourse may be had to supplementary means of interpretation, including the \npreparatory work of the treaty and the circumstances of its conclusion, in order to \nconfirm the meaning resulting from the application of article 31, or to determine the \nmeaning when the interpretation according to article 31 :\n(a) \nLeaves the meaning ambiguous or obscure; or\n(b) Leads to a result which is manifestly absurd or unreasonable.\n",
+      "text_sha256": "4f7a67a21546ed06fcce92336b01693ff620bad1733d6cec2facb02a85e8067d"
+    },
+    {
+      "article": "33",
+      "paragraphs": [
+        "d54783336b74aef84149fcd581dfa440fdcc27e283bc6439320e60754a187052",
+        "8824ec15618afdee37f777cea12b1eaff9075858d9e75d87e68bdb6335fa918e",
+        "e6868b20411f70c626b9f902793a443f5f21f6857aa246a14550f1056753663a",
+        "1494ded3e324372eb0ec7601c6b5dadcb86bf6fdc4d57b747c9ae47227fdc539"
+      ],
+      "text": "Article 33. \nINTERPRETATION OF TREATIES AUTHENTICATED\nIN TWO OR MORE LANGUAGES\n1. \nWhen a treaty has been authenticated in two or more languages, the text is \nequally authoritative in each language, unless the treaty provides or the parties agree \nthat, in case of divergence, a particular text shall prevail.\n2. \nA version of the treaty in a language other than one of those in which the \ntext was authenticated shall be considered an authentic text only if the treaty so pro \nvides or the parties so agree.\n3. \nThe terms of the treaty are presumed to have the same meaning in each \nauthentic text.\n4. \nExcept where a particular text prevails in accordance with paragraph 1, \nwhen a comparison of the authentic texts discloses a difference of meaning which the \napplication of articles 31 and 32 does not remove, the meaning which best reconciles \nthe texts, having regard to the object and purpose of the treaty, shall be adopted.\nSECTION 4. \nTREATIES AND THIRD STATES\n",
+      "text_sha256": "0dc535a41f38f2f87786f6f134584f1dbb296fecbd1abec964d884ab7515090e"
+    },
+    {
+      "article": "34",
+      "paragraphs": [
+        "3b38b411ebbd7a3281f291a78c989157d853dc1b31817ce6d9f3219f44d3fe60"
+      ],
+      "text": "Article 34. \nGENERAL RULE REGARDING THIRD STATES\nA treaty does not create either obligations or rights for a third State without its \nconsent.\n",
+      "text_sha256": "3b38b411ebbd7a3281f291a78c989157d853dc1b31817ce6d9f3219f44d3fe60"
+    },
+    {
+      "article": "35",
+      "paragraphs": [
+        "6072d4cabb198e930978b43d1a822686d159b6ac94566ee86021f66922ffb1f0"
+      ],
+      "text": "Article 35. \nTREATIES PROVIDING FOR OBLIGATIONS FOR THIRD STATES \nAn obligation arises for a third State from a provision of a treaty if the parties to \nthe treaty intend the provision to be the means of establishing the obligation and the \nthird State expressly accepts that obligation in writing.\n",
+      "text_sha256": "6072d4cabb198e930978b43d1a822686d159b6ac94566ee86021f66922ffb1f0"
+    },
+    {
+      "article": "36",
+      "paragraphs": [
+        "8cafcd709cdb58487b99cd4a9619f46911dfbed2a2bdaede670f2c4a0754c4d2",
+        "cdb9b767bc1e35dac2c9c6376f70a279ae611aae3d0114952b5cc1624a9095d9"
+      ],
+      "text": "Article 36. \nTREATIES PROVIDING FOR RIGHTS FOR THIRD STATES\n1. \nA right arises for a third State from a provision of a treaty if the parties to \nthe treaty intend the provision to accord that right either to the third State, or to a \ngroup of States to which it belongs, or to all States, and the third State assents \nthereto. Its assent shall be presumed so long as the contrary is not indicated, unless \nthe treaty otherwise provides.\n2. A State exercising a right in accordance with paragraph 1 shall comply with \nthe conditions for its exercise provided for in the treaty or established in conformity \nwith the treaty.\n",
+      "text_sha256": "2f3cc55e1e81141c4dd0df797ecdaa4e9906e0ec361a99f2bd4be8878e570a39"
+    },
+    {
+      "article": "37",
+      "paragraphs": [
+        "a7b66d58239f7784fd122902247c157e4c26336c324a46e41511bb914b0b4199",
+        "827da3874851b25489b1c18dc3a98269e9ea5babf9b7d0d2762496e86a2fe198"
+      ],
+      "text": "Article 37. \nREVOCATION OR MODIFICATION OF OBLIGATIONS\nOR RIGHTS OF THIRD STATES\n1. \nWhen an obligation has arisen for a third State in conformity with arti \ncle 35, the obligation may be revoked or modified only with the consent of the parties \nto the treaty and of the third State, unless it is established that they had otherwise \nagreed.\n2. \nWhen a right has arisen for a third State in conformity with article 36, the \nright may not be revoked or modified by the parties if it is established that the right \nwas intended not to be revocable or subject to modification without the consent of \nthe third State.\n",
+      "text_sha256": "71019dacc20e91192638e248cb58d23c7d9d6b706cd455e7f30c6bc494813f22"
+    },
+    {
+      "article": "38",
+      "paragraphs": [
+        "9819ed7ec0101754f172ffa77dc94182d67b60ee67c4f46087b9184589f002da"
+      ],
+      "text": "Article 38. \nRULES IN A TREATY BECOMING BINDING ON THIRD STATES\nTHROUGH INTERNATIONAL CUSTOM\nNothing in articles 34 to 37 precludes a rule set forth in a treaty from becoming \nbinding upon a third State as a customary rule of international law, recognized as \nsuch.\nPART iv. AMENDMENT AND MODIFICATION OF TREATIES \n",
+      "text_sha256": "9819ed7ec0101754f172ffa77dc94182d67b60ee67c4f46087b9184589f002da"
+    },
+    {
+      "article": "39",
+      "paragraphs": [
+        "210b88c80cdf180b76c95e3d67b5204f8fce69aa9d3787474cd4c41bf83977be"
+      ],
+      "text": "Article 39. \nGENERAL RULE REGARDING THE AMENDMENT OF TREATIES \nA treaty may be amended by agreement between the parties. The rules laid down \nin Part II apply to such an agreement except in so far as the treaty may otherwise pro \nvide.\n",
+      "text_sha256": "210b88c80cdf180b76c95e3d67b5204f8fce69aa9d3787474cd4c41bf83977be"
+    },
+    {
+      "article": "40",
+      "paragraphs": [
+        "1952c1c9284db644b565e5541296742626a5cd444d4212c4d7b14bf3f571479d",
+        "3baf47b73bb282015b4a3435bda8c63f864535094f2e2c5351a02be1a3201053",
+        "9661368e0f1f99e4084857402d14be6aba504a18969bfdab4ac68dc6553b08a1",
+        "b55a9931ed9b442fb8d2be5f1530acac83a6e93b941ce6f8e54e538daf2cadac",
+        "2d99eccda392d88f5b709978c0fc3555f728b7e4d2fb6de1f75649096978422b"
+      ],
+      "text": "Article 40. \nAMENDMENT OF MULTILATERAL TREATIES\n1. \nUnless the treaty otherwise provides, the amendment of multilateral treaties \nshall be governed by the following paragraphs.\n2. Any proposal to amend a multilateral treaty as between all the parties must \nbe notified to all the contracting States, each one of which shall have the right to take \npart in:\n(a) The d cision as 10 the action to be iaken in regara to suen proposal;\n(b) The negotiation and conclusion of any agreement for the amendment of the \ntreaty.\n3. \nEvery State entitled to become a party to the treaty shall also be entitled to \nbecome a party to the treaty as amended.\n4. \nThe amending agreement does not bind any State already a party to the treaty \nwhich does not become a party to the amending agreement; article 30, paragraph 4(6), \napplies in relation to such State.\n5. \nAny State which becomes a party to the treaty after the entry into force of \nthe amending agreement shall, failing an expression of a different intention by that \nState:\n(a) \nbe considered as a party to the treaty as amended; and\n(b) \nbe considered as a party to the unamended treaty in relation to any party to the \ntreaty not bound by the amending agreement.\n",
+      "text_sha256": "b9b1b216e91f3e98772afff9b48669de5af4465ce309367c97fcf49ea144431b"
+    },
+    {
+      "article": "41",
+      "paragraphs": [
+        "3653ca6a6dfd8369ddf259b0ce2f5918eedb571a4cad5ab678308a52b47dfe69",
+        "c5cf9d5bafae3be8a23f99b51dd59a792fd5dc972334c8cb9adbbc5e7e1e851d"
+      ],
+      "text": "Article 4L \nAGREEMENTS TO MODIFY MULTILATERAL TREATIES\nBETWEEN CERTAIN OF THE PARTIES ONLY\n1. \nTwo or more of the parties to a multilateral treaty may conclude an agree \nment to modify the treaty as between themselves alone if:\n(a) The possibility of such a modification is provided for by the treaty; or\n(b) The modification in question is not prohibited by the treaty and:\n(i) \nDoes not affect the enjoyment by the other parties of their rights under the\ntreaty or the performance of their obligations;\n(ii) \nDoes not relate to a provision, derogation from which is incompatible \nwith the effective execution of the object and purpose of the treaty as a \nwhole.\n2. \nUnless in a case falling under paragraph l(a) the treaty otherwise provides, \nthe parties in question shall notify the other parties of their intention to conclude the \nagreement and of the modification to the treaty for which it provides.\nPART v. \nINVALIDITY, TERMINATION AND SUSPENSION \nOF THE OPERATION OF TREATIES\nSECTION i. \nGENERAL PROVISIONS\n",
+      "text_sha256": "8e67a5667de5f94dcfaa3b765b14535fb28baf3345518457d35b4ef7e5c59327"
+    },
+    {
+      "article": "42",
+      "paragraphs": [
+        "19e66e73dfa79fa585d712c08c024c4a60f5bf92fa1346f8e42553ab741d4971",
+        "0e5962b537b86d2c66b9e22d2cca3fef83e283f583be18a6ee0942953adaad56"
+      ],
+      "text": "Article 42. \nVALIDITY AND CONTINUANCE IN FORCE OF TREATIES\n1. \nThe validity of a treaty or of the consent of a State to be bound by a treaty \nmay be impeached only through the application of the present Convention.\n2. \nThe termination of a treaty, its denunciation or the withdrawal of a party, \nmay take place only as a result of the application of the provisions of the treaty or of \nthe present Convention. The same rule applies to suspension of the operation of a \ntreaty.\n",
+      "text_sha256": "f60c702ab40ac1abbb37738fa457d6297f3b064e0113dade97d9fda6fc000402"
+    },
+    {
+      "article": "43",
+      "paragraphs": [
+        "3a6d4cce4e82569e270c7d25ecefefe2d931f87f812ff3bc9b3a382069d23a87"
+      ],
+      "text": "Article 43. \nOBLIGATIONS IMPOSED BY INTERNATIONAL LAW\nINDEPENDENTLY OF A TREATY\nThe invalidity, termination or denunciation of a treaty, the withdrawal of a party \nfrom it, or the suspension of its operation, as a result of the application of the present \nConvention or of the provisions of the treaty, shall not in any way impair the duty of \nany State to fulfil any obligation embodied in the treaty to which it would be subject \nunder international law independently of the treaty.\n",
+      "text_sha256": "3a6d4cce4e82569e270c7d25ecefefe2d931f87f812ff3bc9b3a382069d23a87"
+    },
+    {
+      "article": "44",
+      "paragraphs": [
+        "270f602bb618c53f2ac4788837a751b3731f0282a8e186e09d6670150d870abf",
+        "6feaa93eb56778fff61b174eac3028d4794b6b7d937f62d8872f10c8916d8cbb",
+        "ecb4edda2f1aa79c15227e10ce842b47dff6678ddadbdbd053e56a142c4bbfaf",
+        "f10cdc8028e5fbb00f83795f671c1d5189ff4eb07013996ef1d15eb8e8531a9b",
+        "130d4b98275f0e3392ade0e73924d569b4d412dd812ce85721d651dd3454874b"
+      ],
+      "text": "Article 44. \nSEPARABILITY OF TREATY PROVISIONS\n1. \nA right of a party, provided for in a treaty or arising under article 56, to de \nnounce, withdraw from or suspend the operation of the treaty may be exercised only \nwith respect to the whole treaty unless the treaty otherwise provides or the parties \notherwise agree.\n2. A ground for invalidating, terminating, withdrawing from or suspending \nthe operation of a treaty recognized in the present Convention may be invoked only \nwith respect to the whole treaty except as provided in the following paragraphs or in \narticle 60.\n3. \nIf the ground relates solely to particular clauses, it may be invoked only with \nrespect to those clauses where:\n(a) The said clauses are separable from the remainder of the treaty with regard to \ntheir application;\n(b) It appears from the treaty or is otherwise established that acceptance of those \nclauses was not an essential basis of the consent of the other party or parties to \nbe bound by the treaty as a whole; and\n(c) Continued performance of the remainder of the treaty would not be unjust.\n4. \nIn cases falling under articles 49 and 50 the State entitled to invoke the fraud \nor corruption may do so with respect either to the whole treaty or, subject to \nparagraph 3, to the particular clauses alone.\n5. \nIn cases falling under articles 51, 52 and 53, no separation of the provisions \nof the treaty is permitted.\n",
+      "text_sha256": "c928fa4f06f3e414cdad5949c5ce5d8a459ced1c8e02c9633d54d22276350409"
+    },
+    {
+      "article": "45",
+      "paragraphs": [
+        "716f73ada76f3136c35f34aa0bd2c8b3646ec555b9e38c8a7d7f03a900a3d66f"
+      ],
+      "text": "Article 45. \nLoss OF A RIGHT TO INVOKE A GROUND FOR INVALIDATING,\nTERMINATING, WITHDRAWING FROM OR SUSPENDING THE OPERATION OF A TREATY\nA State may no longer invoke a ground for invalidating, terminating, with \ndrawing from or suspending the operation of a treaty under articles 46 to 50 or ar \nticles 60 and 62 if, after becoming aware of the facts:\n(a) It shall have expressly agreed that the treaty is valid or remains in force or con \ntinues in operation, as the case may be; or\n(b) \nIt must by reason of its conduct be considered as having acquiesced in the validity \nof the treaty or in its maintenance in force or in operation, as the case may be.\nSECTION 2. \nINVALIDITY OF TREATIES \n",
+      "text_sha256": "716f73ada76f3136c35f34aa0bd2c8b3646ec555b9e38c8a7d7f03a900a3d66f"
+    },
+    {
+      "article": "46",
+      "paragraphs": [
+        "127f50b3a1c57fab56a3e476c8a0cbfd799707ea06e1daca3b426ba9f0175f67",
+        "cf59323190c01940dbcf668bc15357d7955723ee6b71a207a5a9de786e9253ac"
+      ],
+      "text": "Article 46. \nPROVISIONS OF INTERNAL LAW REGARDING\nCOMPETENCE TO CONCLUDE TREATIES\n1. A State may not invoke the fact that its consent to be bound by a treaty has \nbeen expressed in violation of a provision of its internal law regarding competence to \nconclude treaties as invalidating its consent unless that violation was manifest and \nconcerned a rule of its internal law of fundamental importance.\n2. A violation is manifest if it would be objectively evident to any State con \nducting itself in the matter in accordance with normal practice and in good faith.\n",
+      "text_sha256": "fbd7d92c0a5a2656e78d3bf6904c72d207a199fc847eff01cbbddc4ef5b0d2cd"
+    },
+    {
+      "article": "47",
+      "paragraphs": [
+        "1f962973b5f5ef355e8df0a9f9614f8893f540ed9cde70448c1a160f7a3bd11e"
+      ],
+      "text": "Article 47. \nSPECIFIC RESTRICTIONS ON AUTHORITY TO EXPRESS\nTHE CONSENT OF A STATE\nIf the authority of a representative to express the consent of a State to be bound \nby a particular treaty has been made subject to a specific restriction, his omission to\nobserve that restriction may not be invoked as invalidating the consent expressed by \nhim unless the restriction was notified to the other negotiating States prior to his ex \npressing such consent.\n",
+      "text_sha256": "1f962973b5f5ef355e8df0a9f9614f8893f540ed9cde70448c1a160f7a3bd11e"
+    },
+    {
+      "article": "48",
+      "paragraphs": [
+        "494292a16ab8bdca0e64612e57b83c7032c5a0052dc5ea20c6972fe3ba7c1e12",
+        "ff470851d32fa0fc3495e441b9d304c57d045a64af8052c10bf9838d334a1793",
+        "bbe8339cda49a6ce65f52290180bfc2d0d1a729b1ccad2c2b7261a8f31215633"
+      ],
+      "text": "Article 48. \nERROR\n1. \nA State may invoke an error in a treaty as invalidating its consent to be \nbound by the treaty if the error relates to a fact or situation which was assumed by \nthat State to exist at the time when the treaty was concluded and formed an essential \nbasis of its consent to be bound by the treaty.\n2. \nParagraph 1 shall not apply if the State in question contributed by its own \nconduct to the error or if the circumstances were such as to put that State on notice of \na possible error.\n3. \nAn error relating only to the wording of the text of a treaty does not affect \nits validity; article 79 then applies.\n",
+      "text_sha256": "07e647050666b8675df6b351079007ce98cf5cb5b264d3c6fb96915c1b487e83"
+    },
+    {
+      "article": "49",
+      "paragraphs": [
+        "f3fb0bafad8ecfb9adcd370fc58d2dea3464e28d1ab753c50914493757725daf"
+      ],
+      "text": "Article 49. \nFRAUD\nIf a State has been induced to conclude a treaty by the fraudulent conduct of \nanother negotiating State, the State may invoke the fraud as invalidating its consent \nto be bound by the treaty.\n",
+      "text_sha256": "f3fb0bafad8ecfb9adcd370fc58d2dea3464e28d1ab753c50914493757725daf"
+    },
+    {
+      "article": "50",
+      "paragraphs": [
+        "bd8c2cff6d4bb4dcb16a1c62319a059740ee2a7076b9ed9056050dbbdf21d30e"
+      ],
+      "text": "Article 50. \nCORRUPTION OF A REPRESENTATIVE OF A STATE \nIf the expression of a State's consent to be bound by a treaty has been procured \nthrough the corruption of its representative directly or indirectly by another \nnegotiating State, the State may invoke such corruption as invalidating its consent to \nbe bound by the treaty.\n",
+      "text_sha256": "bd8c2cff6d4bb4dcb16a1c62319a059740ee2a7076b9ed9056050dbbdf21d30e"
+    },
+    {
+      "article": "51",
+      "paragraphs": [
+        "4dd981ec89d7d17bc64a8db4987626143e18426c0b6a3a80956462dbb8737b7b"
+      ],
+      "text": "Article 51. \nCOERCION OF A REPRESENTATIVE OF A STATE \nThe expression of a State's consent to be bound by a treaty which has been pro \ncured by the coercion of its representative through acts or threats directed against \nhim shall be without any legal effect.\n",
+      "text_sha256": "4dd981ec89d7d17bc64a8db4987626143e18426c0b6a3a80956462dbb8737b7b"
+    },
+    {
+      "article": "52",
+      "paragraphs": [
+        "1cc7aacc76c52d9b0f266a43705620e52664f5eb2e3736d61f2d4fdbfc347957"
+      ],
+      "text": "Article 52. \nCOERCION OF A STATE BY THE THREAT OR USE OF FORCE \nA treaty is void if its conclusion has been procured by the threat or use of force \nin violation of the principles of international law embodied in the Charter of the \nUnited Nations.\n",
+      "text_sha256": "1cc7aacc76c52d9b0f266a43705620e52664f5eb2e3736d61f2d4fdbfc347957"
+    },
+    {
+      "article": "53",
+      "paragraphs": [
+        "8a82c70a2c1cb456c94d791bc56e6cd02b1a2ea4b0775b25552b45c32bbeca07"
+      ],
+      "text": "Article 53. \nTREATIES CONFLICTING WITH A PEREMPTORY NORM\nOF GENERAL INTERNATIONAL LAW (\"JUS COGENS\")\nA treaty is void if, at the time of its conclusion, it conflicts with a peremptory \nnorm of general international law. For the purposes of the present Convention, a \nperemptory norm of general international law is a norm accepted and recognized by \nthe international community of States as a whole as a norm from which no deroga \ntion is permitted and which can be modified only by a subsequent norm of general in \nternational law having the same character.\nSECTION 3. \nTERMINATION AND SUSPENSION OF THE OPERATION OF TREATIES \n",
+      "text_sha256": "8a82c70a2c1cb456c94d791bc56e6cd02b1a2ea4b0775b25552b45c32bbeca07"
+    },
+    {
+      "article": "54",
+      "paragraphs": [
+        "727635eb6ac16c5b68e0008057197c54e59e9c6548dbaf3634f7663f77a63a87"
+      ],
+      "text": "Article 54. \nTERMINATION OF OR WITHDRAWAL FROM A TREATY\nUNDER ITS PROVISIONS OR BY CONSENT OF THE PARTIES\nThe termination of a treaty or the withdrawal of a party may take place: \n(a) \nIn conformity with the provisions of the treaty; or\n(6) At any time by consent of all the parties after consultation with the other con \ntracting States.\n",
+      "text_sha256": "727635eb6ac16c5b68e0008057197c54e59e9c6548dbaf3634f7663f77a63a87"
+    },
+    {
+      "article": "55",
+      "paragraphs": [
+        "6a6e5595fe8fe3a5f4e5216cac9604179e4411595c76af22a0731068e99d9fa1"
+      ],
+      "text": "Article 55. \nREDUCTION OF THE PARTIES TO A MULTILATERAL TREATY\nBELOW THE, NUMBER NECESSARY FOR ITS ENTRY INTO FORCE\nUnless the treaty otherwise provides, a multilateral treaty does not terminate by \nreason only of the fact that the number of the parties falls below the number \nnecessary for its entry into force.\n",
+      "text_sha256": "6a6e5595fe8fe3a5f4e5216cac9604179e4411595c76af22a0731068e99d9fa1"
+    },
+    {
+      "article": "56",
+      "paragraphs": [
+        "c6fc863db9af8b3d425d140fb957cf1aa7daf79cfb746c24c8e9b95d90cf2645",
+        "0d44ab81eee9954ad81ce8a3bf480fb911f489849688f48f97efabb2d70e18ad"
+      ],
+      "text": "Article 56. \nDENUNCIATION OF OR WITHDRAWAL FROM A TREATY CONTAINING\nNO PROVISION REGARDING TERMINATION, DENUNCIATION OR WITHDRAWAL\n1. \nA treaty which contains no provision regarding its termination and which \ndoes not provide for denunciation or withdrawal is not subject to denunciation or \nwithdrawal unless:\n(à) \nIt is established that the parties intended to admit the possibility of denuncia \ntion or withdrawal; or \n(6) A right of denunciation or withdrawal may be implied by the nature of the treaty.\n2. \nA party shall give not less than twelve months' notice of its intention to de \nnounce or withdraw from a treaty under paragraph 1.\n",
+      "text_sha256": "18fda6171afaecce62d1d61c74f5d169ed5840ab3e123bca1523f6dcab975c6a"
+    },
+    {
+      "article": "57",
+      "paragraphs": [
+        "823220f211c524cf6eeae5b79fb3f94d9d266f0154e538cf9aba007d54427e04"
+      ],
+      "text": "Article 57. \nSUSPENSION OF THE OPERATION OF A TREATY UNDER\nITS PROVISIONS OR BY CONSENT OF THE PARTIES\nThe operation of a treaty in regard to all the parties or to a particular party may \nbe suspended:\n(a) In conformity with the provisions of the treaty; or\n(b) At any time by consent of all the parties after consultation with the other con \ntracting States.\n",
+      "text_sha256": "823220f211c524cf6eeae5b79fb3f94d9d266f0154e538cf9aba007d54427e04"
+    },
+    {
+      "article": "58",
+      "paragraphs": [
+        "3123c188b90c6f3277f55ce95cb2333b293fb459cf8a0f2b6103c5f59be1d759",
+        "5daa20af1e8629490bc7b4a4a754ee89746a529a540ba02b86576d8ffe65b6f4"
+      ],
+      "text": "Article 58. \nSUSPENSION OF THE OPERATION OF A MULTILATERAL TREATY\nBY AGREEMENT BETWEEN CERTAIN OF THE PARTIES ONLY\n1. \nTwo or more parties to a multilateral treaty may conclude an agreement to \nsuspend the operation of provisions of the treaty, temporarily and as between \nthemselves alone, if:\n(a) The possibility of such a suspension is provided for by the treaty; or\n(b) The suspension in question is not prohibited by the treaty and:\n(i) \nDoes not affect the enjoyment by the other parties of their rights under the\ntreaty or the performance of their obligations; \n(ii) \nIs not incompatible with the object and purpose of the treaty. \n2. \nUnless in a case falling under paragraph \\(a) the treaty otherwise provides, \nthe parties in question shall notify the other parties of their intention to conclude the \nagreement and of those provisions of the treaty the operation of which they intend to \nsuspend.\n",
+      "text_sha256": "6015f965c3c2dfaaeac7e50a72a4850ddc387d2e4142bc427c91abed297e50ec"
+    },
+    {
+      "article": "59",
+      "paragraphs": [
+        "3d53f41b273a97fb6b42f4caa4b8a6f930829f8300e23dd7c25c60ce3aaec789",
+        "c36cc64ecaec7dee3edfec26dfc192e5bcabcfdade93304f9936a394d3cbaf26"
+      ],
+      "text": "Article 59. \nTERMINATION OR SUSPENSION OF THE OPERATION\nOF A TREATY IMPLIED BY CONCLUSION OF A LATER TREATY\n1. \nA treaty shall be considered as terminated if all the parties to it conclude a\nlater treaty relating to the same subject-matter and:\n(a) \nIt appears from the later treaty or is otherwise established that the parties in \ntended that the matter should be governed by that treaty; or\n(b) The provisions of the later treaty are so far incompatible with those of the \nearlier one that the two treaties are not capable of being applied at the same \ntime.\n2. \nThe earlier treaty shall be considered as only suspended in operation if it ap \npears from the later treaty or is otherwise established that such was the intention of \nthe parties.\n",
+      "text_sha256": "2aaad33dbcf279f0ed47343a2e30f201015cd16ee45f47250b7d713f7a5a1c57"
+    },
+    {
+      "article": "60",
+      "paragraphs": [
+        "fc5f551069ebeefb5926183ed045af583b826284c07e177995436a4919ca9839",
+        "50936118af5db3a25f4229bd0a0716d527ae98dcbbb8db1a233199774bd35eeb",
+        "892aef5ec008cd610a3d94bc25f7bd5e6e6ad8cc73c0802de5fcf9a5614a5c6e",
+        "783e2607049bdc6119929bcfb8ce4010a0dc31e771b09d0df545aebcae6f5dfa",
+        "57bad1be588e8d33f2ffee0ab040c749120167766a4987b175667749cd54142e"
+      ],
+      "text": "Article 60. \nTERMINATION OR SUSPENSION OF THE OPERATION\nOF A TREATY AS A CONSEQUENCE OF ITS BREACH\n1. \nA material breach of a bilateral treaty by one of the parties entitles the other \nto invoke the breach as a ground for terminating the treaty or suspending its opera \ntion in whole or in part.\n2. \nA material breach of a multilateral treaty by one of the parties entitles:\n(a) The other parties by unanimous agreement to suspend the operation of the \ntreaty in whole or in part or to terminate it either: \n(i) \nIn the relations between themselves and the defaulting State, or \n(ii) \nAs between all the parties;\n(b) A party specially affected by the breach to invoke it as a ground for suspending \nthe operation of the treaty in whole or in part in the relations between itself and \nthe defaulting State;\n(c) Any party other than the defaulting State to invoke the breach as a ground for \nsuspending the operation of the treaty in whole or in part with respect to itself if \nthe treaty is of such a character that a material breach of its provisions by one \nparty radically changes the position of every party with respect to the further \nperformance of its obligations under the treaty.\n3. \nA material breach of a treaty, for the purposes of this article, consists in:\n(a) A repudiation of the treaty not sanctioned by the present Convention; or\n(b) The violation of a provision essential to the accomplishment of the object or \npurpose of the treaty.\n4. \nThe foregoing paragraphs are without prejudice to any provision in the \ntreaty applicable in the event of a breach.\n5. \nParagraphs 1 to 3 do not apply to provisions relating to the protection of the \nhuman person contained in treaties of a humanitarian character, in particular to pro \nvisions prohibiting any form of reprisals against persons protected by such treaties.\n",
+      "text_sha256": "6e1818aee9b35a2d28becbe6c48682fca814fb9775d4cabcc4ba5bc596ed8a02"
+    },
+    {
+      "article": "61",
+      "paragraphs": [
+        "3831232bfd3687d0e6c380d63481586bde6b2fa7092c57be9bd07789355491ba",
+        "b5ef7d7664c142b68e2ecb64c8444778c94ea8e8a250825eb2713833bd5d98c4"
+      ],
+      "text": "Article 61. \nSUPERVENING IMPOSSIBILITY OF PERFORMANCE\n1. \nA party may invoke the impossibility of performing a treaty as a ground for \nterminating or withdrawing from it if the impossibility results from the permanent \ndisappearance or destruction of an object indispensable for the execution of the treaty. \nIf the impossibility is temporary, it may be invoked only as a ground for suspending \nthe operation of the treaty.\n2. \nImpossibility of performance may not be invoked by a party as a ground for \nterminating, withdrawing from or suspending the operation of a treaty if the im \npossibility is the result of a breach by that party either of an obligation under the \ntreaty or of any other international obligation owed to any other party to the treaty.\n",
+      "text_sha256": "66e9c853504a38db2255652f5302678710313e314cf92717c15916c5685768f1"
+    },
+    {
+      "article": "62",
+      "paragraphs": [
+        "849ea2ee8131c300f42a68a95e373c17f6ff79a07f52e07b014efcabaa26faf9",
+        "faff31324d1d944faa60e4b570c52366ac340cd76e66aa5743df6f9af64a0363",
+        "48f014898b06850f905d5df2af7cdb98c6a4d538ab18f8b67e192ae748e055f7"
+      ],
+      "text": "Article 62. \nFUNDAMENTAL CHANGE OF CIRCUMSTANCES\n1. \nA fundamental change of circumstances which has occurred with regard to \nthose existing at the time of the conclusion of a treaty, and which was not foreseen by \nthe parties, may not be invoked as a ground for terminating or withdrawing from the \ntreaty unless:\n(a) The existence of those circumstances constituted an essential basis of the con \nsent of the parties to be bound by the treaty; and\n(b) The effect of the change is radically to transform the extent of obligations still \nto be performed under the treaty.\n2. \nA fundamental change of circumstances may not be invoked as a ground \nfor terminating or withdrawing from a treaty:\n(a) If the treaty establishes a boundary; or\n(b) If the fundamental change is the result of a breach by the party invoking it \neither of an obligation under the treaty or of any other international obligation \nowed to any other party to the treaty.\n3. \nIf, under the foregoing paragraphs, a party may invoke a fundamental \nchange of circumstances as a ground for terminating or withdrawing from a treaty it \nmay also invoke the change as a ground for suspending the operation of the treaty.\n",
+      "text_sha256": "c21a78cba685d5b00a687a31cd1c5b81f9fd5ecce99b4cc9b40be372bb7b1e05"
+    },
+    {
+      "article": "63",
+      "paragraphs": [
+        "bd21d9c3f2b2c99441c42f3c2485e383307da06dfd60593372e68c466196c304"
+      ],
+      "text": "Article 63. \nSEVERANCE OF DIPLOMATIC OR CONSULAR RELATIONS \nThe severance of diplomatic or consular relations between parties to a treaty \ndoes not affect the legal relations established between them by the treaty except in so \nfar as the existence of diplomatic or consular relations is indispensable for the appli \ncation of the treaty.\n",
+      "text_sha256": "bd21d9c3f2b2c99441c42f3c2485e383307da06dfd60593372e68c466196c304"
+    },
+    {
+      "article": "64",
+      "paragraphs": [
+        "a7db04e389eda066f2c6e3b46059d7f9f171d2fc86f68dbaf212c5959e1071d6"
+      ],
+      "text": "Article 64. \nEMERGENCE OF A NEW PEREMPTORY NORM OF GENERAL\nINTERNATIONAL LAW (\"JUS COGENS\")\nIf a new peremptory norm of general international law emerges, any existing \ntreaty which is in conflict with that norm becomes void and terminates.\nSECTION 4. \nPROCEDURE \n",
+      "text_sha256": "a7db04e389eda066f2c6e3b46059d7f9f171d2fc86f68dbaf212c5959e1071d6"
+    },
+    {
+      "article": "65",
+      "paragraphs": [
+        "4abf6fa1e204c1a5437c1021fb5184abc1308056c2165519f546565836c78dfd",
+        "dc306760d3242aa175f69ec68605f1ee003db90c3070c695d0aaabf9c5ba31ab",
+        "02be38c96214805ca0bb324a49cb3544eb2dde7863c4a8cc42ad164b6881da83",
+        "f201857ac5c7458bf9f24ade1d0c59d9fe6db77bc9f6b060a738d7119ecd002d",
+        "e6c26ed4c24f10c94deb82aa509ec6c839942dcc22763a43601ddaf18131fa5f"
+      ],
+      "text": "Article 65. \nPROCEDURE TO BE FOLLOWED WITH RESPECT TO INVALIDITY,\nTERMINATION, WITHDRAWAL FROM OR SUSPENSION OF THE OPERATION OF A TREATY\n1. \nA party which, under the provisions of the present Convention, invokes \neither a defect in its consent to be bound by a treaty or a ground for impeaching the \nvalidity of a treaty, terminating it, withdrawing from it or suspending its operation, \nmust notify the other parties of its claim. The notification shall indicate the measure \nproposed to be taken with respect to the treaty and the reasons therefor.\n2. \nIf, after the expiry of a period which, except in cases of special urgency, \nshall not be less than three months after the receipt of the notification, no party has \nraised any objection, the party making the notification may carry out in the manner \nprovided in article 67 the measure which it has proposed.\n3. \nIf, however, objection has been raised by any other party, the parties shall \nseek a solution through the means indicated in Article 33 of the Charter of the United \nNations.\n4. \nNothing in the foregoing paragraphs shall affect the rights or obligations of \nthe parties under any provisions in force binding the parties with regard to the settle \nment of disputes.\n5. Without prejudice to article 45, the fact that a State has not previously made \nthe notification prescribed in paragraph 1 shall not prevent it from making such \nnotification in answer to another party claiming performance of the treaty or alleging \nits violation.\n",
+      "text_sha256": "2d1bff9d72977fe3203bc725bda2c37f31c12e69085891a16fa97ea8e8529b3c"
+    },
+    {
+      "article": "66",
+      "paragraphs": [
+        "88108a75e2fa8957c95b39ff028e73943a47ddca239964d53a1760bb43d25036"
+      ],
+      "text": "Article 66, \nPROCEDURES FOR JUDICIAL SETTLEMENT, ARBITRATION\nAND CONCILIATION\nIf, under paragraph 3 of article 65, no solution has been reached within a period \nof twelve months following the date on which the objection was raised, the following \nprocedures shall be followed:\n(a) Any one of the parties to a dispute concerning the application or the interpreta \ntion of article 53 or 64 may, by a written application, submit it to the Interna \ntional Court of Justice for a decision unless the parties by common consent \nagree to submit the dispute to arbitration;\n(b) Any one of the parties to a dispute concerning the application or the interpreta \ntion of any of the other articles in Part V of the present Convention may set in \nmotion the procedure specified in the Annex to the Convention by submitting a \nrequest to that effect to the Secretary-General of the United Nations.\n",
+      "text_sha256": "88108a75e2fa8957c95b39ff028e73943a47ddca239964d53a1760bb43d25036"
+    },
+    {
+      "article": "67",
+      "paragraphs": [
+        "3501d78d544d6508de254052a33f2646b293f7d70f28bb421f23e5d09f5613d9",
+        "7fd4a0d37ac40ccaa64da070cff0d246d48039c60b09ee42975a8a5a6ff4000b"
+      ],
+      "text": "Article 67. \nINSTRUMENTS FOR DECLARING INVALID, TERMINATING,\nWITHDRAWING FROM OR SUSPENDING THE OPERATION OF A TREATY\n1. \nThe notification provided for under article 65, paragraph 1 must be made in \nwriting.\n2. \nAny act declaring invalid, terminating, withdrawing from or suspending the \noperation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 \nof article 65 shall be carried out through an instrument communicated to the other \nparties. If the instrument is not signed by the Head of State, Head of Government or \nMinister for Foreign Affairs, the representative of the State communicating it may be \ncalled upon to produce full powers.\n",
+      "text_sha256": "a77cde751cf4fb3aebdeb393c43ba89d705067185f252ba1804e6fcbe2698182"
+    },
+    {
+      "article": "68",
+      "paragraphs": [
+        "53800118342fe27ce4c1c163796f9ce96fb5b9897fbd05c6d4428a47ba6e6818"
+      ],
+      "text": "Article 68. \nREVOCATION OF NOTIFICATIONS AND INSTRUMENTS\nPROVIDED FOR IN ARTICLES 65 AND 67\nA notification or instrument provided for in article 65 or 67 may be revoked at \nany time before it takes effect.\nSECTION 5. \nCONSEQUENCES OF THE INVALIDITY, TERMINATION OR SUSPENSION \nOF THE OPERATION OF A TREATY\n",
+      "text_sha256": "53800118342fe27ce4c1c163796f9ce96fb5b9897fbd05c6d4428a47ba6e6818"
+    },
+    {
+      "article": "69",
+      "paragraphs": [
+        "a047a20a920d981057585dc36e1b4ee1a6759bd3f7d1f69365f8ae5385c2d81c",
+        "509cf4c33b1f7a94ddc49dc70db18a44e9d3e83176b69541693922c107ef52ce",
+        "9636b0a9755de800f23602bd0a575a6f29fb19d61f086da25877988e406ca984",
+        "91aa98ee0dfa77aebef7d3ea7a80ca96608b592340a6124ba5eea10828178cd1"
+      ],
+      "text": "Article 69. \nCONSEQUENCES OF THE INVALIDITY OF A TREATY\n1. \nA treaty the invalidity of which is established under the present Convention \nis void. The provisions of a void treaty have no legal force.\n2. \nIf acts have nevertheless been performed in reliance on such a treaty:\n(a) \nEach party may require any other party to establish as far as possible in their \nmutual relations the position that would have existed if the acts had not been \nperformed;\n(b) Acts performed in good faith before the invalidity was invoked are not \nrendered unlawful by reason only of the invalidity of the treaty.\n3. \nIn cases falling under articles 49, 50, 51 or 52, paragraph 2 does not apply \nwith respect to the party to which the fraud, the act of corruption or the coercion is \nimputable.\n4. \nIn the case of the invalidity of a particular State's consent to be bound by a \nmultilateral treaty, the foregoing rules apply in the relations between that State and \nthe parties to the treaty,\n",
+      "text_sha256": "cc4b65993bc7e2080c26b9bdaf9444e253614c27564965846cf062063f46ac74"
+    },
+    {
+      "article": "70",
+      "paragraphs": [
+        "739c87d074d5194094408087a14a64c27bfd09896ed2f777d80ccc8ce6e42189",
+        "ccb1d66656eb7d9a1d9a15e1f88516916c338431cb994638cc27503d6e29d6f8"
+      ],
+      "text": "Article 70. \nCONSEQUENCES OF THE TERMINATION OF A TREATY\n1. \nUnless the treaty otherwise provides or the parties otherwise agree, the ter \nmination of a treaty under its provisions or in accordance with the present Conven \ntion:\n(a) \nReleases the parties from any obligation further to perform the treaty;\n(b) Does not affect any right, obligation or legal situation of the parties created \nthrough the execution of the treaty prior to its termination.\n2. \nIf a State denounces or withdraws from a multilateral treaty, paragraph 1 \napplies in the relations between that State and each of the other parties to the treaty \nfrom the date when such denunciation or withdrawal takes effect.\n",
+      "text_sha256": "f63db5ab2059dd6c31a0c751b0b7055e53a3cb4b423578eafbd854735d493c73"
+    },
+    {
+      "article": "71",
+      "paragraphs": [
+        "812714e0ef29a9452bcf96e13dc17e2823a5abcbdfe19648530749f52a09f24d",
+        "3b2b2058ff4058b705058072d8ed92616a8aacf3f9b39251d8addc79faf6adf8"
+      ],
+      "text": "Article 71. \nCONSEQUENCES OF THE INVALIDITY OF A TREATY WHICH\nCONFLICTS WITH A PEREMPTORY NORM OF GENERAL INTERNATIONAL LAW\n1. \nIn the case of a treaty which is void under article 53 the parties shall:\n(a) Eliminate as far as possible the consequences of any act performed in reliance \non any provision which conflicts with the peremptory norm of general interna \ntional law; and\n(b) Bring their mutual relations into conformity with the peremptory norm of \ngeneral international law.\n2. \nIn the case of a treaty which becomes void and terminates under article 64, \nthe termination of the treaty:\n(a) \nReleases the parties from any obligation further to perform the treaty;\n(b) \nDoes not affect any right, obligation or legal situation of the parties created \nthrough the execution of the treaty prior to its termination, provided that those \nrights, obligations or situations may thereafter be maintained only to the extent \nthat their maintenance is not in itself in conflict with the new peremptory norm \nof general international law.\n",
+      "text_sha256": "4278a38cb9037fe4dea6f7d748f15c92d49650782a9ff777b7c901b657cd1323"
+    },
+    {
+      "article": "72",
+      "paragraphs": [
+        "d3e112417ef6e548e1a196f86349945e44caf18d46b0fc63bd0c72364f1b9474",
+        "bd600f50c8ebb6b2c291db5937e76eb210be3592f2f804ebff9b9db87275616b"
+      ],
+      "text": "Article 72. \nCONSEQUENCES OF THE SUSPENSION\nOF THE OPERATION OF A TREATY\n1. \nUnless the treaty otherwise provides or the parties otherwise agree, the \nsuspension of the operation of a treaty under its provisions or in accordance with the \npresent Convention:\n(a) \nReleases the parties between which the operation of the treaty is suspended \nfrom the obligation to perform the treaty in their mutual relations during the \nperiod of the suspension;\n(b) \nDoes not otherwise affect the legal relations between the parties established by \nthe treaty.\n2. \nDuring the period of the suspension the parties shall refrain from acts tend \ning to obstruct the resumption of the operation of the treaty.\nPART vi. MISCELLANEOUS PROVISIONS \n",
+      "text_sha256": "4acf0d0d394d2a507eb6de90d3984cf5be2191e3810564413220cf0ce0977036"
+    },
+    {
+      "article": "73",
+      "paragraphs": [
+        "cac7642db074b20e6a8596d77d541e69b58db9a17400e8d3372f417a5a4fc7fe"
+      ],
+      "text": "Article 73. \nCASES OF STATE SUCCESSION, STATE RESPONSIBILITY\nAND OUTBREAK OF HOSTILITIES\nThe provisions of the present Convention shall not prejudge any question that \nmay arise in regard to a treaty from a succession of States or from the international \nresponsibility of a State or from the outbreak of hostilities between States.\n",
+      "text_sha256": "cac7642db074b20e6a8596d77d541e69b58db9a17400e8d3372f417a5a4fc7fe"
+    },
+    {
+      "article": "74",
+      "paragraphs": [
+        "74591f8273c286dd64c6004cc9633c31ecfcb83533fcb27c1a225a65d613bcb2"
+      ],
+      "text": "Article 74. \nDIPLOMATIC AND CONSULAR RELATIONS\nAND THE CONCLUSION OF TREATIES\nThe severance or absence of diplomatic or consular relations between two or \nmore States does not prevent the conclusion of treaties between those States. The \nconclusion of a treaty does not in itself affect the situation in regard to diplomatic or \nconsular relations.\n",
+      "text_sha256": "74591f8273c286dd64c6004cc9633c31ecfcb83533fcb27c1a225a65d613bcb2"
+    },
+    {
+      "article": "75",
+      "paragraphs": [
+        "8308caeb1089362a907ed4bafeef680154a3274be99609dbaf07ff9fc4a5a57a"
+      ],
+      "text": "Article 75. \nCASE OF AN AGGRESSOR STATE\nThe provisions of the present Convention are without prejudice to any obliga \ntion in relation to a treaty which may arise for an aggressor State in consequence of \nmeasures taken in conformity with the Charter of the United Nations with reference \nto that State's aggression.\nPART vu. DEPOSITARIES, NOTIFICATIONS, CORRECTIONS \nAND REGISTRATION\n",
+      "text_sha256": "8308caeb1089362a907ed4bafeef680154a3274be99609dbaf07ff9fc4a5a57a"
+    },
+    {
+      "article": "76",
+      "paragraphs": [
+        "ca56443b672e1e2550ab162d8a2e1b21f85688a74e5da4bf902696e394c8be01",
+        "92d2c517b5d700b130b0d190621a6ef084f99c3efac10b29599f2f9032e3e49c"
+      ],
+      "text": "Article 76. \nDEPOSITARIES OF TREATIES\n1. \nThe designation of the depositary of a treaty may be made by the \nnegotiating States, either in the treaty itself or in some other manner. The depositary \nmay be one or more States, an international organization or the chief administrative \nofficer of the organization.\n2. \nThe functions of the depositary of a treaty are international in character \nand the depositary is under an obligation to act impartially in their performance. In \nparticular, the fact that a treaty has not entered into force between certain of the par \nties or that a difference has appeared between a State and a depositary with regard to \nthe performance of the latter's functions shall not affect that obligation.\n",
+      "text_sha256": "4f3f77388fc494438287dbdea74073582081491dc77377c3708fedd1d4b6a038"
+    },
+    {
+      "article": "77",
+      "paragraphs": [
+        "1becd5c9ca47bcd0ecc21568225df28d3a58d71431ba4741c6e6adfe3aa6451c",
+        "122b5db43d09d27ae4500467aa9fc7697cf84fdf06022ff6a9c0aa5f1460c057"
+      ],
+      "text": "Article 77. \nFUNCTIONS OF DEPOSITARIES\n1. \nThe functions of a depositary, unless otherwise provided in the treaty or \nagreed by the contracting States, comprise in particular:\n(a) Keeping custody of the original text of the treaty and of any full powers \ndelivered to the depositary;\n(b) \nPreparing certified copies of the original text and preparing any further text of \nthe treaty in such additional languages as may be required by the treaty and \ntransmitting them to the parties and to the States entitled to become parties to \nthe treaty;\n(c) \nReceiving any signatures to the treaty and receiving and keeping custody of any \ninstruments, notifications and communications relating to it;\n(d) Examining whether the signature or any instrument, notification or com \nmunication relating to the treaty is in due and proper form and, if need be, \nbringing the matter to the attention of the State in question;\n(e) \nInforming the parties and the States entitled to become parties to the treaty of \nacts, notifications and communications relating to the treaty;\n(/) Informing the States entitled to become parties to the treaty when the number \nof signatures or of instruments of ratification, acceptance, approval or acces \nsion required for the entry into force of the treaty has been received or \ndeposited;\n(g) \nRegistering the treaty with the Secretariat of the United Nations; \n(h) \nPerforming the functions specified in other provisions of the present Conven \ntion.\n2. \nIn the event of any difference appearing between a State and the depositary \nas to the performance of the latter's functions, the depositary shall bring the question \nto the attention of the signatory States and the contracting States or, where appro \npriate, of the competent organ of the international organization concerned.\n",
+      "text_sha256": "21bc96b97e1195fe35a6718741df82e3fac1f020247c0fd9b3aab812fc8118bf"
+    },
+    {
+      "article": "78",
+      "paragraphs": [
+        "044ca44f53179eb89ef0822b7e46440048e98c2f3cd64a74371b22125d4da48f"
+      ],
+      "text": "Article 78. \nNOTIFICATIONS AND COMMUNICATIONS\nExcept as the treaty or the present Convention otherwise provide, any notifica \ntion or communication to be made by any State under the present Convention shall:\n(a) If there is no depositary, be transmitted direct to the States for which it is in \ntended, or if there is a depositary, to the latter;\n(b) Be considered as having been made by the State in question only upon its \nreceipt by the State to which it was transmitted or, as the case may be, upon its \nreceipt by the depositary;\n(c) If transmitted to a depositary, be considered as received by the State for which \nit was intended only when the latter State has been informed by the depositary \nin accordance with article 77, paragraph \\(e).\n",
+      "text_sha256": "044ca44f53179eb89ef0822b7e46440048e98c2f3cd64a74371b22125d4da48f"
+    },
+    {
+      "article": "79",
+      "paragraphs": [
+        "0c38f228406a1430b4689d8e0e5f5eb01cb736d90ccf3b11de5cf22d7a14b3d7",
+        "496a446e6e308f131f2d65e7064f4aaa5033fe99dc9fccbc413edfc8cb8694b8",
+        "b47897e37c46e4edbf720b695b243ddb91bb003da90a8110f9053163fecd7675",
+        "97bf17d882cc8523658782b0cade33d18e0f901374a25fae96ed6525299caf14",
+        "5beb73ee77aaf87d96b13323ffaaa979c985a62c743707a06e9f363a4a23014e",
+        "bff1b2d07f601a3805e08ae9f446afc984f0b7cf0f5a53700eb868fdf125902a"
+      ],
+      "text": "Article 79. \nCORRECTION OF ERRORS IN TEXTS\nOR IN CERTIFIED COPIES OF TREATIES\n1. \nWhere, after the authentication of the text of a treaty, the signatory States \nand the contracting States are agreed that it contains an error, the error shall, unless \nthey decide upon some other means of correction, be corrected: \n(à) \nBy having the appropriate correction made in the text and causing the correc \ntion to be initialled by duly authorized representatives;\n(b) \nBy executing or exchanging an instrument or instruments setting out the correc \ntion which it has been agreed to make; or\n(c) \nBy executing a corrected text of the whole treaty by the same procedure as in \nthe case of the original text.\n2. \nWhere the treaty is one for which there is a depositary, the latter shall notify \nthe signatory States and the contracting States of the error and of the proposal to cor \nrect it and shall specify an appropriate time-limit within which objection to the pro \nposed correction may be raised. If, on the expiry of the time-limit: \n(a) No objection has been raised, the depositary shall make and initial the correc \ntion in the text and shall execute a proc s-verbal of the rectification of the text \nand communicate a copy of it to the parties and to the States entitled to become \nparties to the treaty;\n(6) An objection has been raised, the depositary shall communicate the objection \nto the signatory States and to the contracting States.\n3. The rules in paragraphs 1 and 2 apply also where the text has been authen \nticated in two or more languages and it appears that there is a lack of concordance \nwhich the signatory States and the contracting States agree should be corrected.\n4. \nThe corrected text replaces the defective text ab initia, unless the signatory \nStates and the contracting States otherwise decide.\n5. \nThe correction of the text of a treaty that has been registered shall be \nnotified to the Secretariat of the United Nations.\n6. \nWhere an error is discovered in a certified copy of a treaty, the depositary \nshall execute a proc s-verbal specifying the rectification and communicate a copy of \nit to the signatory States and to the contracting States.\n",
+      "text_sha256": "c52cecdcc6f65041d667f18a410c2cad317d1f2cf9d510a0eef49afe654af67b"
+    },
+    {
+      "article": "80",
+      "paragraphs": [
+        "3b8ce2fa245120216c13b6ef5fd58365b9f014f25208dd242ac0168f5f67c395",
+        "e5040e3804ffc015fc7634ef1fc82fd499e9d5f482afa36d982d135e5fb39f40"
+      ],
+      "text": "Article 80. \nREGISTRATION AND PUBLICATION OF TREATIES\n1. \nTreaties shall, after their entry into force, be transmitted to the Secretariat \nof the United Nations for registration or filing and recording, as the case may be, and \nfor publication.\n2. \nThe designation of a depositary shall constitute authorization for it to per \nform the acts specified in the preceding paragraph.\nPART vin. \nFINAL PROVISIONS\n",
+      "text_sha256": "279a515ed1998d0c5644a0c99f0d3da95e01e2e7e7488d3bafb291933f0a8cdd"
+    },
+    {
+      "article": "81",
+      "paragraphs": [
+        "c25556891c62afbf921deba7eadfbe459c395f030ad34ace8a8d76d993c5f946"
+      ],
+      "text": "Article 81. \nSIGNATURE\nThe present Convention shall be open for signature by all States Members of the \nUnited Nations or of any of the specialized agencies or of the International Atomic \nEnergy Agency or parties to the Statute of the International Court of Justice, and by \nany other State invited by the General Assembly of the United Nations to become a \nparty to the Convention, as follows: until 30 November 1969, at the Federal Ministry \nfor Foreign Affairs of the Republic of Austria, and subsequently, until 30 April 1970, \nat United Nations Headquarters, New York.\n",
+      "text_sha256": "c25556891c62afbf921deba7eadfbe459c395f030ad34ace8a8d76d993c5f946"
+    },
+    {
+      "article": "82",
+      "paragraphs": [
+        "3cb704f9a0679417481e62860c5d4e0ed5f419460feff1f9ef8a8410cb4c69e9"
+      ],
+      "text": "Article 82. \nRATIFICATION\nThe present Convention is subject to ratification. The instruments of ratification \nshall be deposited with the Secretary-General of the United Nations.\n",
+      "text_sha256": "3cb704f9a0679417481e62860c5d4e0ed5f419460feff1f9ef8a8410cb4c69e9"
+    },
+    {
+      "article": "83",
+      "paragraphs": [
+        "33b6499d5070d6e1c64842c5f804562b82e331b789d535a4011c2a4127c3a213"
+      ],
+      "text": "Article 83. \nACCESSION\nThe present Convention shall remain open for accession by any State belonging \nto any of the categories mentioned in article 81. The instruments of accession shall be \ndeposited with the Secretary-General of the United Nations.\n",
+      "text_sha256": "33b6499d5070d6e1c64842c5f804562b82e331b789d535a4011c2a4127c3a213"
+    },
+    {
+      "article": "84",
+      "paragraphs": [
+        "48963550dcbcdbc3357345b21a0d1ab576721271cc1d8cab2d01e59b7c382ab0",
+        "c521946df1948dd339fa4c6b3072f462a6de63d96f7f6a03e96de969a8d99c74"
+      ],
+      "text": "Article 84. \nENTRY INTO FORCE\n1. \nThe present Convention shall enter into force on the thirtieth day following \nthe date of deposit of the thirty-fifth instrument of ratification or accession.\n2. For each State ratifying or acceding to the Convention after the deposit of \nthe thirty-fifth instrument of ratification or accession, the Convention shall enter into \nforce on the thirtieth day after deposit by such State of its instrument of ratification \nor accession.\n",
+      "text_sha256": "a0e60907b8261367c3ac10b8eabc59f2463183b8eaa7fad792c335e0be8b6bcb"
+    },
+    {
+      "article": "85",
+      "paragraphs": [
+        "22dc94427f77548de07e90d81d3c3548f95a42cfb3d0a025f955aa9cad5e1c8d"
+      ],
+      "text": "Article 85. \nAUTHENTIC TEXTS\nThe original of the present Convention, of which the Chinese, English, French, \nRussian and Spanish texts are equally authentic, shall be deposited with the \nSecretary-General of the United Nations.\nIN WITNESS WHEREOF the undersigned Plenipotentiaries, being duly authorized \nthereto by their respective Governments, have signed the present Convention.\nDONE at Vienna, this twenty-third day of May, one thousand nine hundred and \nsixty-nine.\n",
+      "text_sha256": "22dc94427f77548de07e90d81d3c3548f95a42cfb3d0a025f955aa9cad5e1c8d"
+    },
+    {
+      "article": "annex",
+      "paragraphs": [
+        "9d2058db8f20ff8a3ba33c090476384fdac3dd77ab425f26014507fc5197d877",
+        "69fe7e22613311ac0adc0cf9d20ba5d95713cb0d5f5a6a33bf7b9a0a0d1d4d96",
+        "092b242b77fe25563b3a8f158747a375e0d13f66dcc35addc63eb874771d2d6d",
+        "7867fe32d71971737c330c2403dd15888b5ed0540a278d0d7832dd86b1102169",
+        "abd2e08033822c796b9fd918d7ab8c5911d506aefa237bab62c6ad3753fd82da",
+        "3de7ec0833dc2bcd6121d5795751ca8c4e2e1edda5d037d008bc36f6b64ef7db",
+        "9462e12f8ae07818594cef291a1e3cc0fb94d08d430b8c42dde551c6be051fa7"
+      ],
+      "text": "ANNEX\n1. \nA list of conciliators consisting of qualified jurists shall be drawn up and maintained \nby the Secretary-General of the United Nations. To this end, every State which is a Member of \nthe United Nations or a party to the present Convention shall be invited to nominate two con \nciliators, and the names of the persons so nominated shall constitute the list. The term of a con \nciliator, including that of any conciliator nominated to fill a casual vacancy, shall be five years \nand may be renewed. A conciliator whose term expires shall continue to fulfil any function for \nwhich he shall have been chosen under the following paragraph.\n2. \nWhen a request has been made to the Secretary-General under article 66, the \nSecretary-General shall bring the dispute before a conciliation commission constituted as \nfollows:\nThe State or States constituting one of the parties to the dispute shall appoint:\n(a) \nOne conciliator of the nationality of that State or of one of those States, who may or \nmay not be chosen from the list referred to in paragraph 1 ; and\n(b) One conciliator not of the nationality of that State or of any of those States, who shall be \nchosen from the list.\nThe State or States constituting the other party to the dispute shall appoint two con \nciliators in the same way. The four conciliators chosen by the parties shall be appointed within \nsixty days following the date on which the Secretary-General receives the request.\nThe four conciliators shall, within sixty days following the date of the last of their own ap \npointments, appoint a fifth conciliator chosen from the list, who shall be chairman.\nIf the appointment of the chairman or of any of the other conciliators has not been made \nwithin the period prescribed above for such appointment, it shall be made by the Secretary- \nGeneral within sixty days following the expiry of that period. The appointment of the chairman \nmay be made by the Secretary-General either from the list or from the membership of the Inter \nnational Law Commission. Any of the periods within which appointments must be made may \nbe extended by agreement between the parties to the dispute.\nAny vacancy shall be filled in the manner prescribed for the initial appointment.\n3. \nThe Conciliation Commission shall decide its own procedure. The Commission, with \nthe consent of the parties to the dispute, may invite any party to the treaty to submit to it its \nviews orally or in writing. Decisions and recommendations of the Commission shall be made by \na majority vote of the five members.\n4. \nThe Commission may draw the attention of the parties to the dispute to any measures \nwhich might facilitate an amicable settlement.\n5. \nThe Commission shall hear the parties, examine the claims and objections, and make \nproposals to the parties with a view to reaching an amicable settlement of the dispute.\n6. \nThe Commission shall report within twelve months of its constitution. Its report shall \nbe deposited with the Secretary-General and transmitted to the parties to the dispute. The \nreport of the Commission, including any conclusions stated therein regarding the facts or ques \ntions of law, shall not be binding upon the parties and it shall have no other character than that \nof recommendations submitted for the consideration of the parties in order to facilitate an \namicable settlement of the dispute.\n7. \nThe Secretary-General shall provide the Commission with such assistance and facil \nities as it may require. The expenses of the Commission shall be borne by the United Nations.\n",
+      "text_sha256": "4454e867c2d3fa41084b7d736689d8a1182fdeb2943f3f06bda679a971cc1665"
+    }
+  ]
+}

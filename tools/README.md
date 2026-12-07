@@ -5,14 +5,33 @@ library only, and none of them downloads the source PDF.
 
 | Tool | Purpose |
 | --- | --- |
-| `build_site.py` | Regenerate `site/` from `corpus/manifest.json` and the JSONL units. `--check` reports drift and runs the site integrity check. |
-| `check_site.py` | Check every generated page: internal links, fragments, orphan pages, sitemap and `llms.txt` coverage. |
+| `build_site.py` | Regenerate `site/` from `corpus/manifest.json` and the JSONL units, including the changelog, data files and provenance hashes. `--check` reports drift and runs the site integrity check. |
+| `check_site.py` | Check every generated page: internal links, fragments, orphan pages, sitemap and `llms.txt` coverage, plus the corpus JSON unit and paragraph counts. |
+| `snapshot.py` | Write, check or diff `corpus/snapshot.json`: a SHA-256 per unit and per paragraph, with the text needed for line-level diffs. |
 | `provenance.py` | Verify the declared source and JSONL SHA-256 values. `--check` fails on a mismatch and reports an absent source PDF without failing. |
 | `query.py` | Print a unit, an article paragraph (`41.2`) or a citation URL (`--cite`) from a JSONL corpus. |
 | `validate.py` | Validate the JSONL against the schema and the manifest (fields, types, source, SHA-256, unit count). |
 | `check_citations.py` | Check that citations in text and Markdown files resolve to real articles and paragraphs. |
 | `citations.py` | Shared citation reader: form, article, paragraph, sub-paragraph, range and citing sentence. Used by `check_citations.py` and `build_crossrefs.py`. |
 | `build_crossrefs.py` | Extract internal references between articles into `corpus/crossrefs.json`; `--check` reports drift. |
+
+## snapshot.py
+
+`corpus/snapshot.json` is the fixed reference for detecting changes to the
+JSONL. For each unit it stores the SHA-256 of the full text, the SHA-256 of
+each top-level paragraph, and the text itself so that `diff` can print changed
+lines without needing an old copy of the JSONL.
+
+```
+python3 tools/snapshot.py write
+python3 tools/snapshot.py --check
+python3 tools/snapshot.py diff --old OLD.json --new NEW.json
+```
+
+`write` regenerates the reference after an intentional corpus change; `--check`
+fails when it does not match the current JSONL. `diff` lists added, removed and
+modified articles, and for a modified article prints a unified diff with zero
+context lines. The tool uses only the Python standard library.
 
 ## check_citations.py
 

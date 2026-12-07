@@ -33,8 +33,13 @@
         <tr><th>Corpus JSON SHA-256 (computed)</th>
           <td><code>c0aa4aee9b23481d962823f9ba9e575f4b895d73951a1cd2170f571635ab714a</code></td></tr>
         <tr><th>Corpus index</th>
-          <td><a href="data/index.json">data/index.json</a> &middot;
-              <a href="data/schema.md">schema</a></td></tr>
+          <td><a href="data/index.json">data/index.json</a></td></tr>
+        <tr><th>Corpus index SHA-256 (computed)</th>
+          <td><code>6ca751f101576f00fc125e79f2ff686740f945b5232c02a8bc4075daa9cc37f1</code></td></tr>
+        <tr><th>Data schema</th>
+          <td><a href="data/schema.md">data/schema.md</a></td></tr>
+        <tr><th>Data schema SHA-256 (computed)</th>
+          <td><code>116605ea726e8234a1505e021c5af37accbfe783db226899fae73f603067b3ee</code></td></tr>
         <tr><th>Units</th><td>87</td></tr>
         <tr><th>Characters</th><td>61,467</td></tr>
       </tbody>
@@ -42,11 +47,12 @@
     <p>The source PDF is deliberately not stored in the repository. The
     declared source hash is the value the build checks after download; this
     page cannot verify it without the PDF. The JSONL SHA-256, the corpus JSON
-    SHA-256, the unit count and the character count are computed from the
-    committed files when this page is built. Characters are the sum of the
-    <code>text</code> fields of the 87 records. The corpus JSON is the
-    complete machine-readable corpus; <code>data/index.json</code> is its
-    lightweight index, and <code>data/schema.md</code> documents both.</p>
+    SHA-256, the index SHA-256, the schema SHA-256, the unit count and the
+    character count are computed from the committed files when this page is
+    built. Characters are the sum of the <code>text</code> fields of the
+    87 records. The corpus JSON is the complete machine-readable corpus;
+    <code>data/index.json</code> is its lightweight index, and
+    <code>data/schema.md</code> documents both.</p>
 
     <h2>Verify in five minutes</h2>
     <p>Run these commands from the repository root. Each expected value is
