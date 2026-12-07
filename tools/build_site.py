@@ -20,6 +20,7 @@ Output layout:
         method.html                 methodology page (from manifest)
         citing.html                 how to cite an article or a paragraph
         provenance.html             source, extraction and hash trail
+        search.html                 browser search with an embedded index
         changelog.html              commits that changed the JSONL
         data/                       corpus.json, index.json and schema.md
         <instrument>/
@@ -45,7 +46,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
-from citations import find_references  # noqa: E402
+from citations import find_references, search_aliases  # noqa: E402
 from provenance import jsonl_stats, sha256_file  # noqa: E402
 
 SITE_DIR = REPO_ROOT / "site"
@@ -359,7 +360,9 @@ def _build_index(instruments: list[dict]) -> str:
     this site is regenerated from the JSONL by <code>tools/build_site.py</code>.
     No text is hand-written and no unit is modified.</p>
     <p>To cite an article or a paragraph, start with
-    <a href="citing.html">How to cite the Convention</a>.</p>
+    <a href="citing.html">How to cite the Convention</a>. To find a word or
+    a citation such as <code>41(2)</code>, use
+    <a href="search.html">Search the Convention</a>.</p>
     <p>The source PDF, the extraction run and the hash trail are on
     <a href="provenance.html">Provenance</a>.</p>
     <p>Machine-readable data: <a href="data/corpus.json">corpus.json</a>
@@ -887,6 +890,11 @@ def _build_citing_page(manifest: dict) -> str:
     <p>The text of reference remains the United Nations text at
     <a href="{html_escape(source_url)}">{html_escape(source_url)}</a>. If the
     corpus and that text differ, the United Nations text prevails.</p>
+
+    <h2>Search by word or citation</h2>
+    <p><a href="search.html">Search the Convention</a> by a word or by a
+    citation such as <code>41(2)</code>. The search index is embedded in that
+    page, so the browser makes no request to another site.</p>
 
     <h2>How this is checked</h2>
     <p>The addresses on this page are generated from the corpus by
@@ -1485,6 +1493,7 @@ def _build_llms_txt(manifest: dict) -> str:
         "- [How to cite](citing.html)",
         "- [Provenance](provenance.html)",
         "- [Cross-references](crossrefs.html)",
+        "- [Search](search.html)",
         "- [Changelog](changelog.html)",
         "",
         "## Data",
@@ -1506,6 +1515,245 @@ def _build_llms_txt(manifest: dict) -> str:
                     f"({slug}/{_article_filename(article_id)})"
                 )
     return "\n".join(lines) + "\n"
+
+
+def _build_search_page(data_files: dict[str, str]) -> str:
+    """Build the browser search page with an embedded, local-only index."""
+    corpus = json.loads(data_files["data/corpus.json"])
+    aliases: dict[str, dict[str, object]] = {}
+    units = []
+    for unit in corpus.get("units", []):
+        article = unit["article"]
+        page = unit["page"]
+        paragraphs = [
+            {
+                "number": paragraph["number"],
+                "anchor": paragraph["anchor"],
+                "text": paragraph["text"],
+            }
+            for paragraph in unit.get("paragraphs", [])
+        ]
+        units.append(
+            {
+                "article": article,
+                "title": unit["title"],
+                "page": page,
+                "paragraphs": paragraphs,
+            }
+        )
+
+        def add_alias(alias: str, target: dict[str, object]) -> None:
+            key = " ".join(alias.split()).lower()
+            previous = aliases.get(key)
+            if previous is not None and previous != target:
+                raise SystemExit(
+                    f"BUILD FAILED: search alias {key!r} is ambiguous"
+                )
+            aliases[key] = target
+
+        for alias in search_aliases(article):
+            add_alias(alias, {
+                "article": article,
+                "paragraph": None,
+                "anchor": None,
+                "page": page,
+            })
+        for paragraph in paragraphs:
+            for alias in search_aliases(article, paragraph["number"]):
+                add_alias(alias, {
+                    "article": article,
+                    "paragraph": paragraph["number"],
+                    "anchor": paragraph["anchor"],
+                    "page": page,
+                })
+
+    index = {
+        "instrument": corpus.get("instrument", ""),
+        "label": corpus.get("label", ""),
+        "units": units,
+        "aliases": aliases,
+    }
+    index_json = json.dumps(
+        index, ensure_ascii=False, separators=(",", ":")
+    ).replace("</", "<\\/")
+    label = html_escape(corpus.get("label", "the corpus"))
+    unit_count = len(units)
+    paragraph_count = sum(len(unit["paragraphs"]) for unit in units)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Search — International Law Corpus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Search the Convention</h1>
+    <p class="lede">Search the {unit_count} units and {paragraph_count}
+    paragraphs of {label}. Results stay in this page: the index is embedded
+    below and no request leaves the browser.</p>
+    <form id="search-form" class="search-form" role="search">
+      <label for="search-input">Search articles and paragraphs</label>
+      <input id="search-input" type="search" name="q" autocomplete="off"
+             spellcheck="false" autocapitalize="off"
+             placeholder="Try 41(2), art. 44(2), or a word">
+    </form>
+    <p class="search-hint">Type to search. Enter opens the first result.
+    Escape clears.</p>
+    <p id="search-status" class="search-status" aria-live="polite"></p>
+    <ul id="search-results" class="search-results" aria-live="polite"></ul>
+    <noscript><p>This search needs JavaScript. The article pages and the
+    <a href="data/corpus.json">corpus JSON</a> work without it.</p></noscript>
+  </main>
+  <footer>
+    <p><a href="index.html">Corpus index</a> &middot;
+       <a href="citing.html">Citing</a> &middot;
+       <a href="method.html">Method</a> &middot;
+       <a href="provenance.html">Provenance</a> &middot;
+       <a href="crossrefs.html">Cross-references</a> &middot;
+       <a href="changelog.html">Changelog</a></p>
+    <p>Generated by <code>tools/build_site.py</code> from
+    <code>corpus/manifest.json</code> and the JSONL units.</p>
+  </footer>
+  <script type="application/json" id="search-index">{index_json}</script>
+  <script>
+  (function () {{
+    "use strict";
+    var data = JSON.parse(document.getElementById("search-index").textContent);
+    var form = document.getElementById("search-form");
+    var input = document.getElementById("search-input");
+    var results = document.getElementById("search-results");
+    var status = document.getElementById("search-status");
+    var byArticle = {{}};
+    data.units.forEach(function (unit) {{ byArticle[unit.article] = unit; }});
+
+    function normalize(value) {{
+      return value.trim().toLowerCase().replace(/\\s+/g, " ");
+    }}
+
+    function snippet(text, query) {{
+      var lines = text.split(/\\r?\\n/).filter(function (line) {{
+        return line.trim() !== "";
+      }});
+      var start = 0;
+      if (query) {{
+        var match = lines.findIndex(function (line) {{
+          return normalize(line).indexOf(query) !== -1;
+        }});
+        if (match > 0) {{ start = match; }}
+      }}
+      return lines.slice(start, start + 2).join("\\n");
+    }}
+
+    function appendHighlighted(parent, text, query) {{
+      if (!query) {{
+        parent.appendChild(document.createTextNode(text));
+        return;
+      }}
+      var lower = text.toLowerCase();
+      var position = 0;
+      var found = lower.indexOf(query, position);
+      while (found !== -1) {{
+        parent.appendChild(document.createTextNode(text.slice(position, found)));
+        var mark = document.createElement("mark");
+        mark.textContent = text.slice(found, found + query.length);
+        parent.appendChild(mark);
+        position = found + query.length;
+        found = lower.indexOf(query, position);
+      }}
+      parent.appendChild(document.createTextNode(text.slice(position)));
+    }}
+
+    function resultItem(unit, paragraph, query) {{
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      link.href = unit.page + (paragraph ? "#" + paragraph.anchor : "");
+      var meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = paragraph
+        ? "Article " + unit.article + ", paragraph " + paragraph.number
+        : "Article " + unit.article;
+      var excerpt = document.createElement("span");
+      excerpt.className = "search-result-text";
+      appendHighlighted(
+        excerpt,
+        snippet(paragraph ? paragraph.text : unit.title, query),
+        query
+      );
+      link.appendChild(meta);
+      link.appendChild(excerpt);
+      item.appendChild(link);
+      return item;
+    }}
+
+    function directResult(query) {{
+      var target = data.aliases[query];
+      if (!target) {{ return null; }}
+      var unit = byArticle[target.article];
+      if (!unit) {{ return null; }}
+      if (target.paragraph === null) {{ return resultItem(unit, null, query); }}
+      var paragraph = unit.paragraphs.find(function (item) {{
+        return item.number === target.paragraph;
+      }});
+      return paragraph ? resultItem(unit, paragraph, query) : null;
+    }}
+
+    function search(query) {{
+      var normalized = normalize(query);
+      if (!normalized) {{ return []; }}
+      var direct = directResult(normalized);
+      if (direct) {{ return [direct]; }}
+      var found = [];
+      data.units.forEach(function (unit) {{
+        var paragraphs = unit.paragraphs.filter(function (paragraph) {{
+          return normalize(paragraph.text).indexOf(normalized) !== -1;
+        }});
+        if (paragraphs.length) {{
+          paragraphs.forEach(function (paragraph) {{
+            found.push(resultItem(unit, paragraph, normalized));
+          }});
+        }} else if (normalize(unit.title + " " + unit.article).indexOf(normalized) !== -1) {{
+          found.push(resultItem(unit, null, normalized));
+        }}
+      }});
+      return found;
+    }}
+
+    function render() {{
+      var normalized = normalize(input.value);
+      results.replaceChildren();
+      if (!normalized) {{
+        status.textContent = "Type to search the corpus.";
+        return;
+      }}
+      var found = search(normalized);
+      found.forEach(function (item) {{ results.appendChild(item); }});
+      status.textContent = found.length
+        ? found.length + (found.length === 1 ? " result" : " results")
+        : "No results.";
+    }}
+
+    form.addEventListener("submit", function (event) {{
+      event.preventDefault();
+    }});
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", function (event) {{
+      if (event.key === "Enter") {{
+        event.preventDefault();
+        var first = results.querySelector("a");
+        if (first) {{ window.location.href = first.getAttribute("href"); }}
+      }} else if (event.key === "Escape") {{
+        input.value = "";
+        render();
+        input.focus();
+      }}
+    }});
+    render();
+  }})();
+  </script>
+</body>
+</html>"""
 
 
 def _build_changelog_page() -> str:
@@ -1583,6 +1831,7 @@ def _build_sitemap(instruments: list[dict]) -> str:
         "citing.html",
         "provenance.html",
         "crossrefs.html",
+        "search.html",
         "changelog.html",
         "data/corpus.json",
         "data/index.json",
@@ -1695,6 +1944,25 @@ li { margin-bottom: 0.25rem; }
 .example-label { font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0.25rem; }
 .example pre { margin: 0 0 0.75rem; }
 .example-text { white-space: pre-wrap; }
+.search-form { margin: 1rem 0 0.5rem; }
+.search-form label { display: block; font-weight: bold; margin-bottom: 0.35rem; }
+.search-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+.search-hint, .search-status { color: var(--muted); font-size: 0.9rem; }
+.search-results { list-style: none; padding: 0; margin: 1rem 0; }
+.search-results li { border-bottom: 1px solid var(--border); margin: 0; }
+.search-results a { display: block; padding: 0.7rem 0; text-decoration: none; color: var(--text); }
+.search-results a:hover, .search-results a:focus { color: var(--link); }
+.search-result-meta { display: block; color: var(--link); font-weight: bold; font-size: 0.9rem; }
+.search-result-text { display: block; white-space: pre-wrap; font-size: 0.95rem; }
+mark { background: #ffe58a; color: inherit; }
 """
 
 
@@ -1779,6 +2047,10 @@ def build() -> dict:
     for name, content in data_files.items():
         _write_file(SITE_DIR / name, content)
         summary["pages"].append(name)
+
+    # Browser search with an embedded index
+    _write_file(SITE_DIR / "search.html", _build_search_page(data_files))
+    summary["pages"].append("search.html")
 
     # Provenance
     _write_file(
@@ -1877,6 +2149,7 @@ def check() -> list[str]:
                 "provenance.html": _build_provenance_page(manifest, data_files),
                 "crossrefs.html": _build_crossrefs_page(crossrefs),
                 "changelog.html": _build_changelog_page(),
+                "search.html": _build_search_page(data_files),
                 "llms.txt": _build_llms_txt(manifest),
                 "sitemap.xml": _build_sitemap(instruments),
                 **data_files,

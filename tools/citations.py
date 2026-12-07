@@ -71,6 +71,12 @@ AFTER_RE = re.compile(
 )
 RANGE_RE = re.compile(r"(?:to|through)\b", re.IGNORECASE)
 SEPARATOR_RE = re.compile(r"(?:,|\band\b|\bor\b)", re.IGNORECASE)
+# A search box may receive the bare form "41(2)" or "41"; the shared reader
+# only recognises forms with an article token, so this query-only pattern
+# fills that gap for the search index.
+BARE_QUERY_RE = re.compile(
+    r"^\s*(?P<article>\d{1,3})(?:\s*\(\s*(?P<paragraph>\d{1,3})\s*\))?\s*$"
+)
 CHARTER_RE = re.compile(r"^\s+of\s+(?:the\s+)?Charter\b", re.IGNORECASE)
 
 
@@ -304,6 +310,89 @@ def _parse_citation(text: str, start: int, position: int) -> list[dict]:
             }
         )
     return records
+
+
+def find_search_references(text: str) -> list[dict]:
+    """Read a search query, including the bare form "41(2)" or "41".
+
+    Standard citation forms are delegated to ``find_references``. A whole
+    query that is just an article number, optionally followed by a paragraph
+    in parentheses, is returned as one article record. This is for the site
+    search index; it does not change the citation scanner used on documents.
+    """
+    records = find_references(text)
+    if records:
+        return records
+    match = BARE_QUERY_RE.fullmatch(text)
+    if not match:
+        return []
+    article = match.group("article")
+    paragraph_text = match.group("paragraph")
+    paragraph = int(paragraph_text) if paragraph_text is not None else None
+    printed = " ".join(text.split())
+    return [
+        {
+            "form": "article",
+            "article": article,
+            "paragraph": paragraph,
+            "subparagraph": None,
+            "range": None,
+            "text": printed,
+            "sentence": printed,
+            "line": 1,
+            "column": 1,
+            "heading": False,
+        }
+    ]
+
+
+def search_aliases(article: str, paragraph: int | None = None) -> list[str]:
+    """Return validated query forms for one article or paragraph.
+
+    Every generated form is parsed by ``find_search_references`` and is kept
+    only when it resolves to the requested article and paragraph. The site
+    search embeds these forms as a lookup table; the browser does not parse
+    citations itself.
+    """
+    if not article.isdigit():
+        if paragraph is not None:
+            return []
+        if article == "preamble":
+            return ["preamble", "the preamble"]
+        if article == "annex":
+            return ["annex", "the annex"]
+        return [article.lower()]
+
+    if paragraph is None:
+        forms = [
+            article,
+            f"art. {article}",
+            f"article {article}",
+        ]
+    else:
+        forms = [
+            f"{article}({paragraph})",
+            f"{article} ({paragraph})",
+            f"art. {article}({paragraph})",
+            f"article {article}({paragraph})",
+            f"art. {article} par. {paragraph}",
+            f"article {article}, paragraph {paragraph}",
+            f"paragraph {paragraph} of article {article}",
+            f"art. {article}.{paragraph}",
+        ]
+
+    aliases: list[str] = []
+    for form in forms:
+        records = find_search_references(form)
+        if (
+            len(records) == 1
+            and records[0]["article"] == article
+            and records[0]["paragraph"] == paragraph
+        ):
+            normalized = " ".join(form.split()).lower()
+            if normalized not in aliases:
+                aliases.append(normalized)
+    return aliases
 
 
 def find_references(text: str) -> list[dict]:

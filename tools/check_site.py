@@ -16,7 +16,9 @@ link (href and src), and verifies that:
 - every sitemap and llms.txt entry points to an existing file (HTML pages must
   be generated pages; data files are allowed);
 - `site/data/corpus.json` and `site/data/index.json` exist, contain valid
-  JSON, and each contains the number of units declared by the manifest.
+  JSON, and each contains the number of units declared by the manifest;
+- `site/search.html` exists, has no external URL, and its embedded index has
+  every corpus unit and the `41(2)` alias for `art-41-para-2`.
 
 The page list is discovered from the files under `site/`, never from a
 hand-written list. Exit status is 0 when the site is intact and 1 when any
@@ -38,6 +40,10 @@ SITE_DIR = REPO_ROOT / "site"
 from build_site import CANONICAL_BASE_URL  # noqa: E402
 
 LLMS_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+SEARCH_INDEX_RE = re.compile(
+    r'<script\b[^>]*\bid="search-index"[^>]*>(.*?)</script>', re.DOTALL
+)
+EXTERNAL_URL_RE = re.compile(r"https?://", re.IGNORECASE)
 
 
 class _PageParser(HTMLParser):
@@ -283,6 +289,109 @@ def _check_data(site_dir: Path) -> tuple[list[str], dict[str, int]]:
     return errors, stats
 
 
+def _check_search(site_dir: Path) -> tuple[list[str], dict[str, int]]:
+    """Check the local-only search page and its embedded unit index."""
+    errors: list[str] = []
+    stats = {"search_units": 0, "search_paragraphs": 0}
+    path = site_dir / "search.html"
+    if not path.is_file():
+        return ["search.html is missing"], stats
+    try:
+        html = path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return [f"search.html cannot be read: {exc}"], stats
+    if EXTERNAL_URL_RE.search(html):
+        errors.append("search.html contains an external URL")
+    match = SEARCH_INDEX_RE.search(html)
+    if not match:
+        return errors + ["search.html has no embedded search-index"], stats
+    try:
+        index = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        return errors + [f"search.html embedded index is not valid JSON: {exc}"], stats
+    if not isinstance(index, dict):
+        return errors + ["search.html embedded index is not an object"], stats
+    units = index.get("units")
+    if not isinstance(units, list):
+        return errors + ["search.html embedded index has no units array"], stats
+    ids = []
+    paragraphs = 0
+    for position, unit in enumerate(units, start=1):
+        if not isinstance(unit, dict) or not isinstance(unit.get("article"), str):
+            errors.append(f"search.html: indexed unit {position} has no article")
+            continue
+        ids.append(unit["article"])
+        unit_paragraphs = unit.get("paragraphs")
+        if isinstance(unit_paragraphs, list):
+            paragraphs += len(unit_paragraphs)
+        else:
+            errors.append(f"search.html: unit {unit['article']!r} has no paragraphs")
+    if len(set(ids)) != len(ids):
+        errors.append("search.html: duplicate article in embedded index")
+    stats["search_units"] = len(units)
+    stats["search_paragraphs"] = paragraphs
+
+    corpus_path = site_dir / "data" / "corpus.json"
+    if corpus_path.is_file():
+        try:
+            corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+            corpus_ids = [
+                unit.get("article")
+                for unit in corpus.get("units", [])
+                if isinstance(unit, dict)
+            ]
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            corpus_ids = []
+        if corpus_ids and set(ids) != set(corpus_ids):
+            errors.append(
+                "search.html embedded index does not contain the same articles "
+                "as data/corpus.json"
+            )
+
+    aliases = index.get("aliases")
+    if not isinstance(aliases, dict):
+        errors.append("search.html embedded index has no aliases object")
+    else:
+        direct = aliases.get("41(2)")
+        if (
+            not isinstance(direct, dict)
+            or direct.get("article") != "41"
+            or direct.get("paragraph") != 2
+            or direct.get("anchor") != "art-41-para-2"
+        ):
+            errors.append("search.html does not map 41(2) to art-41-para-2")
+        for alias, target in aliases.items():
+            if not isinstance(target, dict):
+                errors.append(f"search.html: alias {alias!r} has no target")
+                continue
+            article = target.get("article")
+            paragraph = target.get("paragraph")
+            anchor = target.get("anchor")
+            unit = next(
+                (
+                    item
+                    for item in units
+                    if isinstance(item, dict) and item.get("article") == article
+                ),
+                None,
+            )
+            if unit is None:
+                errors.append(f"search.html: alias {alias!r} points to unknown article")
+            elif paragraph is None:
+                if anchor is not None:
+                    errors.append(f"search.html: alias {alias!r} has an unexpected anchor")
+            else:
+                paragraphs = unit.get("paragraphs")
+                anchors = {
+                    item.get("anchor")
+                    for item in (paragraphs if isinstance(paragraphs, list) else [])
+                    if isinstance(item, dict)
+                }
+                if anchor not in anchors:
+                    errors.append(f"search.html: alias {alias!r} points to a missing anchor")
+    return errors, stats
+
+
 def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
     """Return (errors, counts) for the generated site."""
     errors: list[str] = []
@@ -293,6 +402,8 @@ def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
         "llms_entries": 0,
         "data_units": 0,
         "data_paragraphs": 0,
+        "search_units": 0,
+        "search_paragraphs": 0,
     }
     if not site_dir.is_dir():
         return [f"site directory not found: {site_dir}"], stats
@@ -361,6 +472,10 @@ def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
     data_errors, data_stats = _check_data(site_dir)
     errors.extend(data_errors)
     stats.update(data_stats)
+
+    search_errors, search_stats = _check_search(site_dir)
+    errors.extend(search_errors)
+    stats.update(search_stats)
     return errors, stats
 
 
@@ -387,7 +502,9 @@ def main(argv: list[str] | None = None) -> int:
         f"{stats['sitemap_entries']} sitemap entries, "
         f"{stats['llms_entries']} llms.txt entries, "
         f"{stats['data_units']} data units, "
-        f"{stats['data_paragraphs']} paragraphs checked."
+        f"{stats['data_paragraphs']} paragraphs, "
+        f"{stats['search_units']} search units, "
+        f"{stats['search_paragraphs']} search paragraphs checked."
     )
     return 0
 

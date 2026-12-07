@@ -17,7 +17,11 @@ REPO_ROOT = HERE.parents[1]
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from citations import find_references  # noqa: E402
+from citations import (  # noqa: E402
+    find_references,
+    find_search_references,
+    search_aliases,
+)
 
 
 def shape(references: list[dict]) -> list[tuple]:
@@ -184,6 +188,27 @@ def test_cases() -> int:
     return failures
 
 
+def test_search_query_forms() -> int:
+    failures = 0
+    bare = find_search_references("41(2)")
+    aliases = search_aliases("41", 2)
+    if (
+        len(bare) == 1
+        and bare[0]["article"] == "41"
+        and bare[0]["paragraph"] == 2
+        and bare[0]["heading"] is False
+        and "41(2)" in aliases
+        and "art. 41(2)" in aliases
+    ):
+        print("PASS search query forms and bare 41(2)")
+    else:
+        failures += 1
+        print("FAIL search query forms and bare 41(2)")
+        print(f"  bare:    {bare}")
+        print(f"  aliases: {aliases}")
+    return failures
+
+
 def test_metadata() -> int:
     failures = 0
     text = "Intro line.\nThe rule is in article 62 now."
@@ -205,8 +230,8 @@ def test_metadata() -> int:
 
 
 def main() -> int:
-    failures = test_cases() + test_metadata()
-    total = len(CASES) + 1
+    failures = test_cases() + test_search_query_forms() + test_metadata()
+    total = len(CASES) + 2
     print()
     print(f"{total - failures}/{total} tests passed")
     return 1 if failures else 0

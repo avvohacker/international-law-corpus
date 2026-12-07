@@ -86,3 +86,22 @@ li { margin-bottom: 0.25rem; }
 .example-label { font-size: 0.85rem; color: var(--muted); margin: 0.75rem 0 0.25rem; }
 .example pre { margin: 0 0 0.75rem; }
 .example-text { white-space: pre-wrap; }
+.search-form { margin: 1rem 0 0.5rem; }
+.search-form label { display: block; font-weight: bold; margin-bottom: 0.35rem; }
+.search-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+.search-hint, .search-status { color: var(--muted); font-size: 0.9rem; }
+.search-results { list-style: none; padding: 0; margin: 1rem 0; }
+.search-results li { border-bottom: 1px solid var(--border); margin: 0; }
+.search-results a { display: block; padding: 0.7rem 0; text-decoration: none; color: var(--text); }
+.search-results a:hover, .search-results a:focus { color: var(--link); }
+.search-result-meta { display: block; color: var(--link); font-weight: bold; font-size: 0.9rem; }
+.search-result-text { display: block; white-space: pre-wrap; font-size: 0.95rem; }
+mark { background: #ffe58a; color: inherit; }
