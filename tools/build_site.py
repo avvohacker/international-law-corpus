@@ -49,20 +49,22 @@ CANONICAL_BASE_URL = "https://github.com/avvohacker/international-law-corpus/blo
 
 # Paragraph segmentation.
 #
-# A top-level paragraph begins on a line that is only a number and a period,
-# optionally followed by whitespace: "1.", "2. ". Sub-paragraph markers such
-# as "(a)" or "(i)" stay inside their paragraph and never start a new one.
-# The marker line belongs to the paragraph it opens, so joining the paragraph
-# texts in order reproduces the unit text byte for byte.
-PARA_MARKER_RE = re.compile(r"^[0-9]+\.\s*$")
+# A top-level paragraph begins on a line that starts with a number and a
+# period: either the marker alone ("1.", "2. ") or the marker followed by the
+# paragraph text on the same line ("1. A State may not ..."). Sub-paragraph
+# markers such as "(a)" or "(i)" stay inside their paragraph and never start a
+# new one. The marker belongs to the paragraph it opens, so joining the
+# paragraph texts in order reproduces the unit text byte for byte.
+PARA_MARKER_RE = re.compile(r"^[0-9]+\.(\s|$)")
 
 
-def _split_paragraphs(text: str) -> list[str]:
+def split_paragraphs(text: str) -> list[str]:
     """Split an article's text into its top-level numbered paragraphs.
 
     A paragraph starts at a line matching PARA_MARKER_RE and runs until the
-    line before the next such marker. Anchors are numbered by order of
-    appearance (para-1, para-2, ...), not by the number printed in the text.
+    line before the next such marker. The marker may share its line with the
+    paragraph text. Anchors are numbered by order of appearance (para-1,
+    para-2, ...), not by the number printed in the text.
     A unit with no marker is returned as one paragraph.
 
     The concatenation of the returned paragraphs must equal the input text
@@ -118,9 +120,10 @@ def _segmentation_doubts(manifest: dict) -> list[dict]:
                         "instrument": instrument,
                         "article": rec.get("article", ""),
                         "reason": (
-                            "no top-level paragraph marker (a line that is only "
-                            "a number and a period, such as \"1.\"); kept as a "
-                            "single block with anchor para-1"
+                            "no top-level paragraph marker (a line beginning "
+                            "with a number and a period, alone or followed by "
+                            "the paragraph text); kept as a single block with "
+                            "anchor para-1"
                         ),
                     }
                 )
@@ -317,7 +320,7 @@ def _build_article_page(inst: dict, rec: dict) -> str:
 
     # Paragraph segmentation: stable in-page anchors for each top-level
     # paragraph, numbered by order of appearance.
-    paragraphs = _split_paragraphs(text)
+    paragraphs = split_paragraphs(text)
     if len(paragraphs) > 1:
         nav_items = "\n".join(
             f'          <li><a href="#art-{html_escape(aid)}-para-{i}">{i}</a></li>'
@@ -520,15 +523,17 @@ def _build_method_page(manifest: dict) -> str:
       file.</li>
     </ul>
     <h2>Segmentation doubts</h2>
-    <p>Article pages split a unit into paragraphs where a line is only a number
-    and a period (for example <code>1.</code>). Letters such as <code>(a)</code>
-    and roman numerals such as <code>(i)</code> stay inside the paragraph and do
-    not start a new one. Anchors follow the order of appearance
-    (<code>art-41-para-1</code>, <code>art-41-para-2</code>), not the number
-    printed in the text, and the paragraph texts joined in order are checked at
-    build time to reproduce the unit text exactly. The units below have no such
-    marker, so they remain a single block with anchor <code>para-1</code> and
-    are listed here rather than split on a guess.</p>
+    <p>Article pages split a unit into paragraphs where a line begins with a
+    number and a period: the marker may stand alone (for example
+    <code>1.</code>) or be followed by the paragraph text on the same line
+    (for example <code>1. A State may not...</code>). Letters such as
+    <code>(a)</code> and roman numerals such as <code>(i)</code> stay inside the
+    paragraph and do not start a new one. Anchors follow the order of
+    appearance (<code>art-41-para-1</code>, <code>art-41-para-2</code>), not the
+    number printed in the text, and the paragraph texts joined in order are
+    checked at build time to reproduce the unit text exactly. The units below
+    have no such marker, so they remain a single block with anchor
+    <code>para-1</code> and are listed here rather than split on a guess.</p>
 {doubts_body}
   </main>
   <footer>
