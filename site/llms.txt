@@ -11,6 +11,12 @@
 - [Provenance](provenance.html)
 - [Cross-references](crossrefs.html)
 
+## Data
+
+- [Corpus JSON](data/corpus.json)
+- [Corpus index JSON](data/index.json)
+- [Data schema](data/schema.md)
+
 ## Vienna Convention on the Law of Treaties (1969)
 
 - [All articles](vienna-1969/index.html)
