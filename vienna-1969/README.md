@@ -14,4 +14,18 @@ texts (French, Chinese, Russian, Spanish) — each is a separate instrument or t
 (https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf,
 SHA-256 `7d5b98cc735797f6af66f53ba71894fc9b4f59931d3ba00e4229141fc5d0b14c`), verifies
 the hash, extracts the text with PyMuPDF, regenerates `units.jsonl`, and fails if the
-result differs byte-for-byte from the committed file.
+result differs byte-for-byte from the committed file. The build downloads the PDF and
+is intentionally manual: a slow network must not block commits.
+
+**Automated check:** `.github/workflows/check.yml` runs on every push and pull request
+to `main` on a clean runner. It runs `python tools/validate.py corpus/manifest.json`,
+which validates every `units.jsonl` against the SPEC.md schema and the manifest — required
+fields and types, unique non-empty article, identical source across all rows, no control
+characters in text, expected unit count, and JSONL SHA-256 — without re-downloading the
+PDF. The full build (with PDF download) is the manual `bash build.sh`.
+
+**Query and validate:** `python tools/query.py vienna-1969/units.jsonl <article|search>`
+searches the corpus by article id or by words in the text and prints the matching unit(s)
+with their source descriptor. `python tools/validate.py corpus/manifest.json` validates
+every instrument in the manifest; `python tools/validate.py vienna-1969/units.jsonl`
+validates one corpus. Both live in `tools/`, read-only over the JSONL.

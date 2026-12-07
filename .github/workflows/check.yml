@@ -1,0 +1,32 @@
+name: corpus check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: check out the repository
+        uses: actions/checkout@v4
+
+      - name: set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: validate corpus schema and manifest
+        run: |
+          python tools/validate.py corpus/manifest.json
+
+      - name: report
+        run: |
+          echo "corpus check passed: every units.jsonl validates against the schema and the manifest (required fields, types, unique article, identical source, no control characters, expected unit count, JSONL SHA-256)."
