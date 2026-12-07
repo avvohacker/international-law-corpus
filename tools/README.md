@@ -33,7 +33,7 @@ An optional instrument prefix, an article number, and an optional paragraph:
 | Form | Example |
 | --- | --- |
 | Article with paragraph in parentheses | `Vienna 1969 art. 41(2)` |
-| Article with paragraph after a period | `art. 41.2` |
+| Article with paragraph after a period (same line) | `art. 41.2` |
 | Article with `par.` / `para.` / `paragraph` | `art. 41 par. 2`, `Article 41, paragraph 2` |
 | Article without a paragraph | `art. 41` |
 
@@ -51,6 +51,13 @@ Limits worth knowing:
 
 - Sub-paragraph letters are not validated: `art. 41(2)(b)` checks paragraph 2
   and ignores `(b)`.
+- The checker does not identify the instrument. `Article 3(2) of the DSU` is
+  read as article 3, paragraph 2 of this corpus. On documents that cite
+  several treaties, most reported errors are this misattribution, not bad
+  citations.
+- The period form must stay on one line: `art. 41.2`. A number that starts the
+  next line (`article 31.` followed by `77.`) is a footnote or paragraph
+  number, not a paragraph of the article.
 - The file is scanned literally, code blocks and URLs included.
 - Only the forms above are recognised. `art. 41, 2` (bare number after a comma)
   is read as an article citation, because `art. 41, 42` would otherwise look
@@ -159,6 +166,33 @@ python3 tests/citations/test_check_citations.py
 ```
 
 The same command runs in the `corpus check` workflow.
+
+### Measured on real documents (2026-12-07)
+
+Three public documents were checked against the corpus: the WTO report on
+US - Gasoline (WT/DS2/9), the UK Supreme Court judgment in Fimbank v KCH
+Shipping ([2024] UKSC 38) and the UK Supreme Court judgment in Spain v
+Infrastructure Services ([2026] UKSC 9). The PDFs, the extracted texts, the
+source URLs and both SHA-256 digests are in `tests/fixtures/sources.json`.
+The text was extracted with pypdf 7.3.0, page by page; the `.txt` files are
+committed so the run does not need a PDF library. `tests/fixtures/diagnosis.md`
+explains every error line by line.
+
+| Document | References | `ok` | `article missing` | `paragraph missing` | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WTO, US - Gasoline (WT/DS2/9) | 46 | 41 | 0 | 5 | 1 |
+| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 1 |
+| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 136 | 82 | 1 | 53 | 1 |
+| **Total** | **185** | **125** | **1** | **59** | |
+
+The first run, before the period-form fix, found 6 and 54 paragraph missing in
+the WTO and Spain documents. The two extra rows were footnote numbers read as
+paragraphs. The remaining errors are not defects in the documents or in the
+corpus: they are citations to other instruments (the DSU, the TBT Agreement,
+the ICSID Convention, the Energy Charter Treaty, the TFEU, the Vienna
+Convention on Diplomatic Relations 1961 and the Hague Rules) that the checker
+reads as citations to this corpus. The `ok` column is contaminated in the same
+way, so the table measures the checker, not the documents.
 
 ## build_crossrefs.py
 
