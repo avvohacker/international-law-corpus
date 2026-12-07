@@ -24,8 +24,13 @@ fields and types, unique non-empty article, identical source across all rows, no
 characters in text, expected unit count, and JSONL SHA-256 — without re-downloading the
 PDF. The full build (with PDF download) is the manual `bash build.sh`.
 
-**Query and validate:** `python tools/query.py vienna-1969/units.jsonl <article|search>`
-searches the corpus by article id or by words in the text and prints the matching unit(s)
-with their source descriptor. `python tools/validate.py corpus/manifest.json` validates
-every instrument in the manifest; `python tools/validate.py vienna-1969/units.jsonl`
-validates one corpus. Both live in `tools/`, read-only over the JSONL.
+**Query:** `python tools/query.py vienna-1969/units.jsonl 41` searches by article id
+(here article 41); `python tools/query.py vienna-1969/units.jsonl "pacta sunt"` searches
+by words (all must match) and prints every matching unit with its source descriptor. The
+first argument is always the path to the JSONL corpus; the rest is one article id or one or
+more search words. `python tools/query.py vienna-1969/units.jsonl` with no arguments prints
+usage.
+
+**Validate:** `python tools/validate.py corpus/manifest.json` validates every instrument in
+the manifest; `python tools/validate.py vienna-1969/units.jsonl` validates one corpus.
+Both live in `tools/`, read-only over the JSONL.
