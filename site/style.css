@@ -51,6 +51,11 @@ code {
   background: #f0efec;
   padding: 0.1rem 0.2rem;
 }
+.treaty-paragraph { white-space: pre-wrap; }
+.paragraph-nav { font-size: 0.85rem; margin: 0 0 1rem; }
+.paragraph-nav p { margin: 0 0 0.25rem; color: var(--muted); }
+.paragraph-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding-left: 0; margin: 0; }
+.paragraph-nav li { margin: 0; }
 .article-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
 .citation { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 .citation br { margin-bottom: 0.2rem; }

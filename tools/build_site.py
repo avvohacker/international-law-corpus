@@ -47,6 +47,89 @@ MANIFEST_PATH = REPO_ROOT / "corpus" / "manifest.json"
 CANONICAL_BASE_URL = "https://github.com/avvohacker/international-law-corpus/blob/main/site/"
 
 
+# Paragraph segmentation.
+#
+# A top-level paragraph begins on a line that is only a number and a period,
+# optionally followed by whitespace: "1.", "2. ". Sub-paragraph markers such
+# as "(a)" or "(i)" stay inside their paragraph and never start a new one.
+# The marker line belongs to the paragraph it opens, so joining the paragraph
+# texts in order reproduces the unit text byte for byte.
+PARA_MARKER_RE = re.compile(r"^[0-9]+\.\s*$")
+
+
+def _split_paragraphs(text: str) -> list[str]:
+    """Split an article's text into its top-level numbered paragraphs.
+
+    A paragraph starts at a line matching PARA_MARKER_RE and runs until the
+    line before the next such marker. Anchors are numbered by order of
+    appearance (para-1, para-2, ...), not by the number printed in the text.
+    A unit with no marker is returned as one paragraph.
+
+    The concatenation of the returned paragraphs must equal the input text
+    exactly; the build fails otherwise.
+    """
+    paragraphs: list[str] = []
+    current: list[str] = []
+    for line in text.split("\n"):
+        if PARA_MARKER_RE.match(line) and current:
+            paragraphs.append("\n".join(current))
+            current = [line]
+        else:
+            current.append(line)
+    if current:
+        paragraphs.append("\n".join(current))
+
+    # Text before the first marker (for example the article heading) is not a
+    # paragraph of its own: it belongs to the first paragraph, so that anchors
+    # line up with the numbering printed in the text (para-1 is paragraph "1.").
+    if len(paragraphs) > 1 and not any(
+        PARA_MARKER_RE.match(line) for line in paragraphs[0].split("\n")
+    ):
+        paragraphs[1] = paragraphs[0] + "\n" + paragraphs[1]
+        del paragraphs[0]
+
+    rebuilt = "\n".join(paragraphs)
+    if rebuilt != text:
+        raise SystemExit(
+            "BUILD FAILED: paragraph segmentation does not reproduce the unit "
+            "text byte for byte"
+        )
+    return paragraphs
+
+
+def _segmentation_doubts(manifest: dict) -> list[dict]:
+    """Units with no top-level paragraph marker.
+
+    Such a unit cannot be segmented by the corpus rule, so it is kept as one
+    anchored block and listed on the method page for review instead of being
+    split on a guess.
+    """
+    doubts = []
+    for inst in manifest.get("instruments", []):
+        instrument = inst.get("instrument", "")
+        jsonl_path = REPO_ROOT / inst.get("path", "")
+        if not instrument or not jsonl_path.is_file():
+            continue
+        for rec in _load_jsonl(jsonl_path):
+            text = rec.get("text", "")
+            if not any(PARA_MARKER_RE.match(line) for line in text.split("\n")):
+                doubts.append(
+                    {
+                        "instrument": instrument,
+                        "article": rec.get("article", ""),
+                        "reason": (
+                            "no top-level paragraph marker (a line that is only "
+                            "a number and a period, such as \"1.\"); kept as a "
+                            "single block with anchor para-1"
+                        ),
+                    }
+                )
+    return doubts
+
+
+# End of paragraph segmentation.
+
+
 def _load_jsonl(path: Path) -> list[dict]:
     records = []
     with path.open("r", encoding="utf-8") as f:
@@ -231,7 +314,29 @@ def _build_article_page(inst: dict, rec: dict) -> str:
     if first_line and first_line != aid:
         title = f"{aid} — {first_line[:120]}"
     header = _build_header(instrument, label, source, aid, title)
-    escaped_text = html_escape(text)
+
+    # Paragraph segmentation: stable in-page anchors for each top-level
+    # paragraph, numbered by order of appearance.
+    paragraphs = _split_paragraphs(text)
+    if len(paragraphs) > 1:
+        nav_items = "\n".join(
+            f'          <li><a href="#art-{html_escape(aid)}-para-{i}">{i}</a></li>'
+            for i in range(1, len(paragraphs) + 1)
+        )
+        paragraph_nav = f"""    <nav class="paragraph-nav" aria-label="Paragraphs">
+      <p>Paragraphs on this page:</p>
+      <ul>
+{nav_items}
+      </ul>
+    </nav>"""
+    else:
+        paragraph_nav = ""
+    paragraph_blocks = "\n".join(
+        f'      <p class="treaty-paragraph" id="art-{html_escape(aid)}-para-{i}">'
+        f"{html_escape(para)}</p>"
+        for i, para in enumerate(paragraphs, start=1)
+    )
+
     # Citation line ready to copy:
     #   Vienna Convention on the Law of Treaties (1969), art. 41 — text and source: <URL>
     # For preamble: Vienna Convention on the Law of Treaties (1969), preamble — text and source: <URL>
@@ -269,7 +374,8 @@ def _build_article_page(inst: dict, rec: dict) -> str:
     </div>
     <article class="full-text">
       <h2>Full text</h2>
-      <pre>{escaped_text}</pre>
+{paragraph_nav}
+{paragraph_blocks}
     </article>
   </main>
   <footer>
@@ -346,6 +452,26 @@ def _build_method_page(manifest: dict) -> str:
       </tr>"""
         )
     body = "\n".join(rows)
+    doubts = _segmentation_doubts(manifest)
+    if doubts:
+        doubt_rows = "\n".join(
+            f"""      <tr>
+        <td>{html_escape(d['instrument'])}</td>
+        <td><a href="{html_escape(_slugify(d['instrument']) + '/' + _article_filename(d['article']))}">{html_escape(d['article'])}</a></td>
+        <td>{html_escape(d['reason'])}</td>
+      </tr>"""
+            for d in doubts
+        )
+        doubts_body = f"""    <table>
+      <thead>
+        <tr><th>Instrument</th><th>Unit</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+{doubt_rows}
+      </tbody>
+    </table>"""
+    else:
+        doubts_body = "    <p>No unit currently lacks a paragraph marker.</p>"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -393,6 +519,17 @@ def _build_method_page(manifest: dict) -> str:
       the JSONL; it fails if the result differs byte-for-byte from the committed
       file.</li>
     </ul>
+    <h2>Segmentation doubts</h2>
+    <p>Article pages split a unit into paragraphs where a line is only a number
+    and a period (for example <code>1.</code>). Letters such as <code>(a)</code>
+    and roman numerals such as <code>(i)</code> stay inside the paragraph and do
+    not start a new one. Anchors follow the order of appearance
+    (<code>art-41-para-1</code>, <code>art-41-para-2</code>), not the number
+    printed in the text, and the paragraph texts joined in order are checked at
+    build time to reproduce the unit text exactly. The units below have no such
+    marker, so they remain a single block with anchor <code>para-1</code> and
+    are listed here rather than split on a guess.</p>
+{doubts_body}
   </main>
   <footer>
     <p>Generated by <code>tools/build_site.py</code> from
@@ -456,6 +593,11 @@ code {
   background: #f0efec;
   padding: 0.1rem 0.2rem;
 }
+.treaty-paragraph { white-space: pre-wrap; }
+.paragraph-nav { font-size: 0.85rem; margin: 0 0 1rem; }
+.paragraph-nav p { margin: 0 0 0.25rem; color: var(--muted); }
+.paragraph-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding-left: 0; margin: 0; }
+.paragraph-nav li { margin: 0; }
 .article-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
 .citation { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 .citation br { margin-bottom: 0.2rem; }
