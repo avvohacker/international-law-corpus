@@ -1,6 +1,6 @@
 name: deploy corpus site to GitHub Pages
 
-"on":
+on:
   push:
     branches: [main]
   workflow_dispatch:
@@ -15,27 +15,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: check out the repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: build the static site
-        run: |
-          python tools/build_site.py
-
+        run: python tools/build_site.py
       - name: verify the site was built
         run: |
           if [ ! -d site ]; then
@@ -48,15 +40,28 @@ jobs:
             echo "::error::site/ is empty or nearly empty. The build may have failed silently."
             exit 1
           fi
-
       - name: setup Pages
         uses: actions/configure-pages@v5
-
       - name: upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 10
+      - name: deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
