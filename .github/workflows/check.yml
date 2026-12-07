@@ -31,6 +31,14 @@ jobs:
         run: |
           python tests/citations/test_check_citations.py
 
+      - name: check the cross-reference graph is current
+        run: |
+          python tools/build_crossrefs.py --check
+
+      - name: check the generated site is current
+        run: |
+          python tools/build_site.py --check
+
       - name: report
         run: |
           echo "corpus check passed: every units.jsonl validates against the schema and the manifest (required fields, types, unique article, identical source, no control characters, expected unit count, JSONL SHA-256)."

@@ -9,6 +9,7 @@ library only, and none of them downloads the source PDF.
 | `query.py` | Print a unit, an article paragraph (`41.2`) or a citation URL (`--cite`) from a JSONL corpus. |
 | `validate.py` | Validate the JSONL against the schema and the manifest (fields, types, source, SHA-256, unit count). |
 | `check_citations.py` | Check that citations in text and Markdown files resolve to real articles and paragraphs. |
+| `build_crossrefs.py` | Extract internal references between articles into `corpus/crossrefs.json`; `--check` reports drift. |
 
 ## check_citations.py
 
@@ -158,3 +159,75 @@ python3 tests/citations/test_check_citations.py
 ```
 
 The same command runs in the `corpus check` workflow.
+
+## build_crossrefs.py
+
+The treaty cites itself constantly: article 41 refers to article 62, article 53
+to article 64. This tool records those internal references, with the sentence
+that contains each one, so a brief can check where an article is cited.
+
+### Usage
+
+```
+python3 tools/build_crossrefs.py                # write corpus/crossrefs.json
+python3 tools/build_crossrefs.py --check        # fail if the committed file is stale
+python3 tools/build_crossrefs.py --corpus PATH --output PATH
+```
+
+The site page `site/crossrefs.html` is generated from this JSON by
+`tools/build_site.py`; after regenerating the JSON, rebuild the site.
+
+### Recognised forms
+
+| Form | Example |
+| --- | --- |
+| Single article | `article 62` |
+| Range | `articles 19 to 23` |
+| List | `articles 51, 52 and 53` |
+| Article with paragraph | `article 7, paragraph 2` |
+| Paragraph before article | `paragraph 3 of article 65` |
+| Continuation | `article 53 or 64` |
+
+Rules that keep the reading literal:
+
+- A range or a list is expanded to one record per article, all with the same
+  citation and sentence.
+- A paragraph is attached only when the citation names a single article. After a
+  list or a range, a following `, paragraph 2` is read as the citing article's
+  own paragraph (article 69: "articles 49, 50, 51 or 52, paragraph 2 does not
+  apply"), so it is not attached to each target.
+- References qualified as `of the Charter` are references to the Charter of the
+  United Nations, not to this Convention, and are not recorded.
+- The article heading ("Article 41.") is the unit naming itself, not a
+  cross-reference; it is skipped.
+- Sub-paragraph letters are not recorded: `article 77, paragraph (e)` is a
+  reference to article 77 without a paragraph.
+
+### Output
+
+```json
+{
+  "instrument": "vienna-1969",
+  "source": "vienna-1969/units.jsonl",
+  "source_sha256": "…",
+  "counts": {"references": 60, "articles_with_references": 22, "invalid": 0},
+  "articles": {
+    "41": [{"to": "62", "paragraph": 2, "text": "article 62, paragraph 2", "sentence": "…"}]
+  },
+  "invalid": []
+}
+```
+
+`articles` is keyed by the citing unit and holds its references in reading
+order. `to` is the cited article, `paragraph` is null when the text does not
+declare one, `text` is the citation as printed, and `sentence` is the sentence
+that contains it (normalised to single spaces).
+
+### Errors and exit status
+
+A cited article that is not in the corpus is an error: it means the reading is
+wrong or the text is damaged. The tool prints it, records it under `invalid`
+(and keeps it out of `articles`), and exits non-zero even though it writes the
+file. With `--check` it exits 1 when the committed JSON differs from a fresh
+extraction, so the CI keeps the file honest. Exit status: 0 success, 1 invalid
+target or stale file, 2 usage or file error.
