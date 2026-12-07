@@ -55,6 +55,7 @@ SOURCE = {
     "authentic_texts": ["English", "French", "Chinese", "Russian", "Spanish"],
     "concluded": "23 May 1969, Vienna",
     "entry_into_force": "27 January 1980 (article 84(1))",
+    "binding": "treaty in force",
 }
 
 # --- Anchors (all verified against the extracted PDF text) ---

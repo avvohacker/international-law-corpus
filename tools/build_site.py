@@ -640,6 +640,8 @@ def _build_method_page(manifest: dict) -> str:
     <a href="provenance.html">Provenance</a>. Known scan defects that are
     reproduced rather than corrected are recorded on
     <a href="text-defects.html">Text defects</a>.</p>
+    <p><code>tools/check_nature.py</code> fails if a generated page cites a
+    non-binding instrument without the recorded nature phrase.</p>
     <h2>Instruments</h2>
     <table>
       <tbody>
@@ -2385,6 +2387,60 @@ def _write_file(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def _instrument_nature_pending(manifest: dict) -> list[tuple[list[str], str]]:
+    """Return [(tokens, nature)] for every non-binding instrument that has
+    a recorded nature."""
+    pending = []
+    for inst in manifest.get("instruments", []):
+        source = inst.get("source", {}) or {}
+        if source.get("binding") != "non-binding text":
+            continue
+        nature = source.get("nature", "")
+        if not nature:
+            continue
+        tokens = [inst.get("instrument", ""), inst.get("label", "")]
+        pending.append((tokens, nature))
+    return pending
+
+
+def _apply_instrument_natures_to_html(html: str, manifest: dict) -> str:
+    """Insert the recorded nature of non-binding instruments into an HTML
+    string, for every non-binding instrument the string mentions (by id or
+    label) but does not already contain the nature phrase.
+
+    The check for this lives in tools/check_nature.py: a page that cites a
+    non-binding instrument must contain the recorded nature phrase.
+    """
+    pending = _instrument_nature_pending(manifest)
+    if not pending:
+        return html
+    notes = []
+    for tokens, nature in pending:
+        if nature in html:
+            continue
+        if any(t and t in html for t in tokens):
+            notes.append(
+                f'    <p class="instrument-nature">Nature of {tokens[0]}: {nature}</p>\n'
+            )
+    if not notes:
+        return html
+    block = "".join(notes)
+    idx = html.rfind("</main>")
+    if idx == -1:
+        idx = html.find("</body>")
+    if idx == -1:
+        return html
+    return html[:idx] + block + html[idx:]
+
+
+def _apply_instrument_natures(site_dir: Path, manifest: dict) -> None:
+    for path in sorted(site_dir.rglob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        new_html = _apply_instrument_natures_to_html(html, manifest)
+        if new_html != html:
+            path.write_text(new_html, encoding="utf-8")
+
+
 def _check_filename_collisions(instruments: list[dict]) -> list[str]:
     """Check whether two units across all instruments would produce the same
     article file path (instrument slug + filename). Returns a list of collision
@@ -2525,6 +2581,10 @@ def build() -> dict:
             _write_file(art_path, _build_article_page(inst, rec))
             summary["pages"].append(f"{slug}/{filename}")
 
+    # Pages that mention a non-binding instrument must also state its
+    # recorded nature (checked by tools/check_nature.py).
+    _apply_instrument_natures(SITE_DIR, manifest)
+
     return summary
 
 
@@ -2537,26 +2597,30 @@ def check() -> list[str]:
     manifest = _load_manifest()
     instruments = manifest.get("instruments", [])
 
+    def expected_with_natures(content: str) -> str:
+        """Apply the non-binding instrument nature pass to a page content."""
+        return _apply_instrument_natures_to_html(content, manifest)
+
     # Build in memory and compare against committed files
     style_expected = _build_style()
     style_actual_path = SITE_DIR / "style.css"
     if not style_actual_path.is_file():
         errors.append("missing site/style.css")
-    elif style_actual_path.read_text(encoding="utf-8") != style_expected:
+    elif style_actual_path.read_text(encoding="utf-8") != expected_with_natures(style_expected):
         errors.append("site/style.css differs from current corpus+manifest")
 
     index_expected = _build_index(instruments)
     index_actual_path = SITE_DIR / "index.html"
     if not index_actual_path.is_file():
         errors.append("missing site/index.html")
-    elif index_actual_path.read_text(encoding="utf-8") != index_expected:
+    elif index_actual_path.read_text(encoding="utf-8") != expected_with_natures(index_expected):
         errors.append("site/index.html differs from current corpus+manifest")
 
     method_expected = _build_method_page(manifest)
     method_actual_path = SITE_DIR / "method.html"
     if not method_actual_path.is_file():
         errors.append("missing site/method.html")
-    elif method_actual_path.read_text(encoding="utf-8") != method_expected:
+    elif method_actual_path.read_text(encoding="utf-8") != expected_with_natures(method_expected):
         errors.append("site/method.html differs from current corpus+manifest")
 
     if not CROSSREFS_PATH.is_file():
@@ -2583,7 +2647,7 @@ def check() -> list[str]:
                 path = SITE_DIR / name
                 if not path.is_file():
                     errors.append(f"missing site/{name}")
-                elif path.read_text(encoding="utf-8") != expected:
+                elif path.read_text(encoding="utf-8") != expected_with_natures(expected):
                     errors.append(
                         f"site/{name} differs from current corpus+manifest"
                     )
@@ -2604,7 +2668,7 @@ def check() -> list[str]:
         inst_actual_path = inst_dir / "index.html"
         if not inst_actual_path.is_file():
             errors.append(f"missing site/{slug}/index.html")
-        elif inst_actual_path.read_text(encoding="utf-8") != inst_expected:
+        elif inst_actual_path.read_text(encoding="utf-8") != expected_with_natures(inst_expected):
             errors.append(f"site/{slug}/index.html differs from current corpus+manifest")
 
         for rec in records:
@@ -2615,7 +2679,7 @@ def check() -> list[str]:
                 errors.append(
                     f"missing site/{slug}/{_article_filename(aid)}"
                 )
-            elif art_actual_path.read_text(encoding="utf-8") != art_expected:
+            elif art_actual_path.read_text(encoding="utf-8") != expected_with_natures(art_expected):
                 errors.append(
                     f"site/{slug}/{_article_filename(aid)} differs "
                     f"(article {aid!r} of {instrument!r})"

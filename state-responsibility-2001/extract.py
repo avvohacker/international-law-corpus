@@ -61,6 +61,7 @@ SOURCE = {
     "authentic_texts": ["English"],
     "concluded": "53rd session, 2001 (Commission adoption)",
     "entry_into_force": "Not applicable (draft articles, not a treaty)",
+    "binding": "non-binding text",
 }
 
 # --- Anchors (all verified against the extracted PDF text) ---
