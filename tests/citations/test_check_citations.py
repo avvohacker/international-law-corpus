@@ -11,6 +11,8 @@ The fixtures cover the three states the checker can report:
     paragraph-missing.md          the paragraph is out of range
     single-block-paragraph.md     an article without numbered paragraphs is
                                   cited with a paragraph number
+    heading-and-ranges.md         a heading is excluded and a list and a range
+                                  are expanded
     mixed.md                      one valid and one invalid reference, so the
                                   whole file must fail
 
@@ -62,6 +64,7 @@ def test_good_file_is_all_ok() -> None:
         "ok": 7,
         "article_missing": 0,
         "paragraph_missing": 0,
+        "excluded_headings": 0,
         "errors": 0,
     }, summary
     assert set(states(result)) == {"ok"}, states(result)
@@ -138,6 +141,37 @@ def test_footnote_number_after_a_full_stop_is_not_a_paragraph() -> None:
     assert references[0]["state"] == "ok", references[0]
 
 
+def test_heading_is_excluded_and_ranges_expand() -> None:
+    result = run("--json", HERE / "heading-and-ranges.md")
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload_ = payload(result)
+    assert payload_["summary"] == {
+        "files": 1,
+        "references": 5,
+        "ok": 5,
+        "article_missing": 0,
+        "paragraph_missing": 0,
+        "excluded_headings": 1,
+        "errors": 0,
+    }, payload_["summary"]
+    assert [reference["article"] for reference in payload_["references"]] == [
+        "41",
+        "41",
+        "5",
+        "6",
+        "7",
+    ]
+    assert payload_["excluded"] == [
+        {
+            "file": "tests/citations/heading-and-ranges.md",
+            "line": 3,
+            "column": 1,
+            "article": "2",
+            "text": "Article 2",
+        }
+    ]
+
+
 def test_file_without_references_is_ok() -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
         handle.write("# No citations here\n\nNothing to check.\n")
@@ -159,6 +193,7 @@ TESTS = [
     test_mixed_file_fails_on_one_error,
     test_fix_hint_for_out_of_range_paragraph,
     test_footnote_number_after_a_full_stop_is_not_a_paragraph,
+    test_heading_is_excluded_and_ranges_expand,
     test_human_output_reports_location_and_summary,
     test_file_without_references_is_ok,
 ]

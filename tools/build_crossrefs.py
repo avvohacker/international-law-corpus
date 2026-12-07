@@ -9,7 +9,9 @@ Usage:
                                                 a fresh extraction
     python tools/build_crossrefs.py --corpus PATH --output PATH
 
-Recognised forms, all as printed in the text:
+The reading is done by ``tools/citations.py``, the same module that
+``check_citations.py`` uses, so the two tools cannot recognise different
+forms. The forms are listed in that module and include:
 
     article 62
     articles 19 to 23           (range, expanded to every article)
@@ -28,11 +30,10 @@ the citing article's own paragraph (for example article 69: "articles 49, 50,
 References qualified as "of the Charter" are references to the Charter of the
 United Nations, not to this Convention, and are not cross-references.
 
-Nothing is interpreted: the tool records the article, the paragraph when the
-text declares one, the citation as printed, and the sentence that contains it.
-The article heading "Article 41." is not a reference to itself and is skipped.
-A target article that is not in the corpus is reported as an error: it means
-the reading is wrong or the text is damaged.
+The article heading "Article 41." is not a reference to itself: the shared
+reader returns it as a heading, and this tool skips headings. A target article
+that is not in the corpus is reported as an error: it means the reading is
+wrong or the text is damaged.
 
 Exit status: 0 on success, 1 if any target is missing or (with --check) the
 committed file differs, 2 for usage or file errors.
@@ -51,40 +52,14 @@ REPO_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 from build_site import PARA_MARKER_RE  # noqa: E402
+from citations import find_references  # noqa: E402
 
 DEFAULT_CORPUS = REPO_ROOT / "vienna-1969" / "units.jsonl"
 DEFAULT_OUTPUT = REPO_ROOT / "corpus" / "crossrefs.json"
 
-NUMBER = r"\d{1,3}"
-# "article" and "articles", tolerant of the line-break splits of the source
-# extraction ("ar ticles", "arti cles").
-ARTICLE_TOKEN = r"ar\s*ti\s*cles?"
-
-GROUP_RE = re.compile(
-    rf"\b(?P<token>{ARTICLE_TOKEN})\s+(?P<first>{NUMBER})"
-    rf"(?:\s+(?:to|through)\s+(?P<last>{NUMBER}))?"
-    rf"(?P<rest>(?:\s*(?:,|and|or)\s*{NUMBER}"
-    rf"(?:\s+(?:to|through)\s*{NUMBER})?)*)",
-    re.IGNORECASE,
-)
-PARAGRAPHS_BEFORE_RE = re.compile(
-    rf"\bparagraphs?\s+(?P<paragraphs>{NUMBER}"
-    rf"(?:\s*(?:,|and|or)\s*{NUMBER})*)\s+of\s*$",
-    re.IGNORECASE,
-)
-PARAGRAPHS_AFTER_RE = re.compile(
-    rf"^\s*,?\s*paragraphs?\s+(?P<paragraph>{NUMBER})(?![\d])",
-    re.IGNORECASE,
-)
-CHARTER_RE = re.compile(r"^\s+of\s+(?:the\s+)?Charter\b", re.IGNORECASE)
-RANGE_RE = re.compile(
-    rf"^({NUMBER})(?:\s+(?:to|through)\s+({NUMBER}))?$", re.IGNORECASE
-)
-REST_SEPARATOR_RE = re.compile(r"\s*(?:,|and|or)\s*", re.IGNORECASE)
-
 
 def normalize(text: str) -> str:
-    """Collapse the source line breaks and repeated spaces for matching."""
+    """Collapse line breaks and repeated spaces for the heading title."""
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -100,7 +75,8 @@ def split_heading(text: str) -> tuple[str, str]:
 
     The heading is the "Article N." line plus the upper-case title lines that
     follow it. The body starts at the first paragraph marker or the first line
-    that reads as ordinary sentence case. Preamble and annex have no heading.
+    that reads as ordinary sentence case. This is segmentation, not citation
+    parsing: the citation forms are read by tools/citations.py.
     """
     lines = text.split("\n")
     start = None
@@ -124,93 +100,33 @@ def split_heading(text: str) -> tuple[str, str]:
     return "\n".join(lines[start:end]), "\n".join(lines[end:])
 
 
-def sentence_at(section: str, start: int) -> str:
-    """Return the sentence of section that contains the character position."""
-    left = 0
-    for boundary in re.finditer(r"[.!?]\s", section[:start]):
-        left = boundary.end()
-    end_match = re.search(r"[.!?](\s|$)", section[start:])
-    right = start + end_match.end() if end_match else len(section)
-    return section[left:right].strip()
-
-
-def expand_targets(match: re.Match) -> list[int]:
-    first = int(match.group("first"))
-    if match.group("last"):
-        targets = list(range(first, int(match.group("last")) + 1))
-    else:
-        targets = [first]
-    rest = (match.group("rest") or "").strip(" ,")
-    if rest:
-        for part in REST_SEPARATOR_RE.split(rest):
-            piece = RANGE_RE.match(part)
-            if not piece:
-                continue
-            if piece.group(2):
-                targets.extend(range(int(piece.group(1)), int(piece.group(2)) + 1))
-            else:
-                targets.append(int(piece.group(1)))
-    return targets
-
-
-def references_in(section: str) -> list[dict]:
-    """Return the citations in one normalized section, in reading order."""
-    references = []
-    for match in GROUP_RE.finditer(section):
-        after = section[match.end():]
-        if CHARTER_RE.match(after):
-            continue
-
-        targets = expand_targets(match)
-        paragraphs: list[int] = []
-        citation_start, citation_end = match.start(), match.end()
-
-        before_start = max(0, match.start() - 40)
-        before = section[before_start:match.start()]
-        before_match = PARAGRAPHS_BEFORE_RE.search(before)
-        if before_match:
-            paragraphs = [
-                int(number) for number in re.findall(NUMBER, before_match.group("paragraphs"))
-            ]
-            citation_start = before_start + before_match.start()
-        else:
-            after_match = PARAGRAPHS_AFTER_RE.match(after)
-            # After a list or a range, the paragraph belongs to the citing
-            # article, not to every cited article: do not attach it.
-            if after_match and len(targets) == 1:
-                paragraphs = [int(after_match.group("paragraph"))]
-                citation_end = match.end() + after_match.end()
-
-        citation = section[citation_start:citation_end].strip()
-        sentence = sentence_at(section, match.start())
-        for paragraph in paragraphs or [None]:
-            for target in targets:
-                references.append(
-                    {
-                        "to": str(target),
-                        "paragraph": paragraph,
-                        "text": citation,
-                        "sentence": sentence,
-                    }
-                )
-    return references
-
-
-def extract(text: str, article_id: str) -> list[dict]:
+def extract(text: str, source: str) -> list[dict]:
+    """Return the cross-references of one unit, in reading order."""
     heading, body = split_heading(text)
-    references = []
+    citations = []
     if heading:
-        # The heading line "Article 41." names the unit itself, not a reference.
+        # The heading line "Article 41." names the unit itself. The title
+        # lines may still refer to other articles (article 67 cites 65).
         heading_text = re.sub(
             r"^\s*Article\s+\S+\s*[.,]?\s*", "", normalize(heading), flags=re.IGNORECASE
         )
-        references.extend(
+        citations.extend(
             reference
-            for reference in references_in(heading_text)
-            if reference["to"] != article_id
+            for reference in find_references(heading_text)
+            if not reference["heading"] and reference["article"] != source
         )
-    references.extend(references_in(normalize(body)))
-    return references
+    citations.extend(
+        reference for reference in find_references(body) if not reference["heading"]
+    )
+    return [
+        {
+            "to": reference["article"],
+            "paragraph": reference["paragraph"],
+            "text": reference["text"],
+            "sentence": reference["sentence"],
+        }
+        for reference in citations
+    ]
 
 
 def load_corpus(path: Path) -> list[dict]:

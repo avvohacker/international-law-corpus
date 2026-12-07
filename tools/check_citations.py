@@ -21,6 +21,11 @@ For every reference the tool reports one of three states:
     paragraph missing  the paragraph does not exist, or the article has no
                        numbered paragraphs at all
 
+A line that contains only an article heading is not a citation: it is
+reported separately as "excluded as heading" and does not affect the exit
+status. The citation forms are read by tools/citations.py, shared with
+build_crossrefs.py.
+
 Exit status: 0 if every reference is ok, 1 if at least one reference is an
 error, 2 for usage or file errors.
 
@@ -32,7 +37,6 @@ multi-paragraph unit.
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -42,32 +46,13 @@ REPO_ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 from build_site import PARA_MARKER_RE, split_paragraphs  # noqa: E402
+from citations import find_references  # noqa: E402
 
 DEFAULT_CORPUS = REPO_ROOT / "vienna-1969" / "units.jsonl"
 
 STATE_OK = "ok"
 STATE_ARTICLE_MISSING = "article missing"
 STATE_PARAGRAPH_MISSING = "paragraph missing"
-
-NUMBER = r"\d{1,3}"
-ARTICLE_WORD = r"art(?:icle)?\.?"
-
-# Recognised citation forms. The instrument prefix is optional, so both
-# "Vienna 1969 art. 41(2)" and "art. 41(2)" match. The paragraph may be given
-# in parentheses, after a period on the same line, or with
-# "par."/"para."/"paragraph". The period form stays on one line: a number
-# that starts the next line is a footnote or paragraph number, not a
-# paragraph of the article.
-CITATION_RE = re.compile(
-    rf"(?P<prefix>\bvienna(?:\s+convention)?\s+1969\s*,?\s*)?"
-    rf"\b{ARTICLE_WORD}\s*(?P<article>{NUMBER})"
-    rf"(?:\s*(?:"
-    rf"\(\s*(?P<paren>{NUMBER})\s*\)"
-    rf"|\.[ \t]*(?P<dot>{NUMBER})(?![\d])"
-    rf"|(?:,\s*)?par(?:a(?:graph)?)?\.?\s*(?P<word>{NUMBER})(?![\d])"
-    rf"))?",
-    re.IGNORECASE,
-)
 
 EXCERPT_LENGTH = 160
 
@@ -115,35 +100,18 @@ def excerpt(text: str) -> str:
     return collapsed[: EXCERPT_LENGTH - 3].rstrip() + "..."
 
 
-def find_references(text: str) -> list[dict]:
-    """Return every recognised citation in text with its source position."""
-    references = []
-    for match in CITATION_RE.finditer(text):
-        paragraph = match.group("paren") or match.group("dot") or match.group("word")
-        start = match.start()
-        line = text.count("\n", 0, start) + 1
-        column = start - text.rfind("\n", 0, start)
-        references.append(
-            {
-                "raw": match.group(0).strip(),
-                "article": match.group("article"),
-                "paragraph": int(paragraph) if paragraph else None,
-                "line": line,
-                "column": column,
-            }
-        )
-    return references
-
-
 def check_reference(
     reference: dict, corpus: dict[str, str], with_fix_hint: bool
 ) -> dict:
     """Classify one reference as ok, article missing or paragraph missing."""
     article = reference["article"]
     result = {
-        "raw": reference["raw"],
+        "raw": reference["text"],
         "article": article,
         "paragraph": reference["paragraph"],
+        "subparagraph": reference["subparagraph"],
+        "range": reference["range"],
+        "sentence": reference["sentence"],
         "line": reference["line"],
         "column": reference["column"],
         "state": STATE_OK,
@@ -223,6 +191,7 @@ def build_payload(
     files: list[Path], corpus_path: Path, corpus: dict[str, str], with_fix_hint: bool
 ) -> dict:
     references = []
+    excluded = []
     unreadable = []
     for path in files:
         try:
@@ -231,6 +200,17 @@ def build_payload(
             unreadable.append((path, exc))
             continue
         for reference in find_references(text):
+            if reference["heading"]:
+                excluded.append(
+                    {
+                        "file": display_path(path),
+                        "line": reference["line"],
+                        "column": reference["column"],
+                        "article": reference["article"],
+                        "text": reference["text"],
+                    }
+                )
+                continue
             result = check_reference(reference, corpus, with_fix_hint)
             result["file"] = display_path(path)
             references.append(result)
@@ -253,12 +233,14 @@ def build_payload(
         "ok": ok,
         "article_missing": article_missing,
         "paragraph_missing": paragraph_missing,
+        "excluded_headings": len(excluded),
         "errors": len(references) - ok,
     }
     return {
         "corpus": display_path(corpus_path),
         "files": [display_path(p) for p in files],
         "references": references,
+        "excluded": excluded,
         "summary": summary,
     }
 
@@ -277,13 +259,23 @@ def print_human(payload: dict, with_fix_hint: bool) -> None:
         print(line)
         if with_fix_hint and reference["fix_hint"]:
             print(f"    fix hint: {reference['fix_hint']}")
+    if payload["excluded"]:
+        print()
+        print("excluded as heading:")
+        for item in payload["excluded"]:
+            print(
+                f"{item['file']}:{item['line']}:{item['column']}  {item['text']}"
+            )
     summary = payload["summary"]
     print()
-    print(
+    message = (
         f"{summary['files']} file(s), {summary['references']} reference(s): "
         f"{summary['ok']} ok, {summary['article_missing']} article missing, "
         f"{summary['paragraph_missing']} paragraph missing"
     )
+    if summary["excluded_headings"]:
+        message += f", {summary['excluded_headings']} excluded as heading"
+    print(message)
 
 
 def main(argv: list[str] | None = None) -> int:
