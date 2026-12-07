@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Run check_citations.py against the fixtures in this directory.
+
+Usage:
+    python3 tests/citations/test_check_citations.py
+
+The fixtures cover the three states the checker can report:
+
+    good.md                       every reference is ok
+    article-missing.md            the article is not in the corpus
+    paragraph-missing.md          the paragraph is out of range
+    single-block-paragraph.md     an article without numbered paragraphs is
+                                  cited with a paragraph number
+    mixed.md                      one valid and one invalid reference, so the
+                                  whole file must fail
+
+The script exits non-zero if any assertion fails, and is run by the "corpus
+check" workflow on every push and pull request to main.
+"""
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+TOOL = REPO_ROOT / "tools" / "check_citations.py"
+
+
+def run(*args: str | Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(TOOL), *[str(a) for a in args]],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+
+
+def payload(result: subprocess.CompletedProcess) -> dict:
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise AssertionError(
+            f"invalid JSON output: {exc}\n"
+            f"stdout: {result.stdout}\nstderr: {result.stderr}"
+        )
+
+
+def states(result: subprocess.CompletedProcess) -> list[str]:
+    return [reference["state"] for reference in payload(result)["references"]]
+
+
+def test_good_file_is_all_ok() -> None:
+    result = run("--json", HERE / "good.md")
+    assert result.returncode == 0, result.stdout + result.stderr
+    summary = payload(result)["summary"]
+    assert summary == {
+        "files": 1,
+        "references": 7,
+        "ok": 7,
+        "article_missing": 0,
+        "paragraph_missing": 0,
+        "errors": 0,
+    }, summary
+    assert set(states(result)) == {"ok"}, states(result)
+
+
+def test_article_missing_is_an_error() -> None:
+    result = run("--json", HERE / "article-missing.md")
+    assert result.returncode == 1, result.stdout + result.stderr
+    summary = payload(result)["summary"]
+    assert summary["article_missing"] == 2, summary
+    assert set(states(result)) == {"article missing"}, states(result)
+    assert all(
+        "not in the corpus" in reference["message"]
+        for reference in payload(result)["references"]
+    )
+
+
+def test_paragraph_missing_is_an_error() -> None:
+    result = run("--json", HERE / "paragraph-missing.md")
+    assert result.returncode == 1, result.stdout + result.stderr
+    summary = payload(result)["summary"]
+    assert summary["paragraph_missing"] == 2, summary
+    assert set(states(result)) == {"ok", "paragraph missing"}, states(result)
+
+
+def test_single_block_article_with_paragraph_is_an_error() -> None:
+    result = run("--json", "--fix-hint", HERE / "single-block-paragraph.md")
+    assert result.returncode == 1, result.stdout + result.stderr
+    broken = [
+        reference
+        for reference in payload(result)["references"]
+        if reference["state"] == "paragraph missing"
+    ]
+    assert len(broken) == 2, broken
+    assert all("no numbered paragraphs" in reference["message"] for reference in broken)
+    assert all(
+        reference["fix_hint"] and "art. 6" in reference["fix_hint"]
+        for reference in broken
+    ), broken
+
+
+def test_mixed_file_fails_on_one_error() -> None:
+    result = run("--json", HERE / "mixed.md")
+    assert result.returncode == 1, result.stdout + result.stderr
+    summary = payload(result)["summary"]
+    assert summary["ok"] == 1 and summary["errors"] == 1, summary
+    assert set(states(result)) == {"ok", "paragraph missing"}, states(result)
+
+
+def test_fix_hint_for_out_of_range_paragraph() -> None:
+    result = run("--json", "--fix-hint", HERE / "paragraph-missing.md")
+    hints = [
+        reference["fix_hint"]
+        for reference in payload(result)["references"]
+        if reference["state"] == "paragraph missing"
+    ]
+    assert hints and all(hint and "1..2" in hint for hint in hints), hints
+
+
+def test_human_output_reports_location_and_summary() -> None:
+    result = run(HERE / "good.md")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "tests/citations/good.md:3:20" in result.stdout, result.stdout
+    assert "7 ok, 0 article missing, 0 paragraph missing" in result.stdout, result.stdout
+
+
+def test_file_without_references_is_ok() -> None:
+    with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
+        handle.write("# No citations here\n\nNothing to check.\n")
+        path = Path(handle.name)
+    try:
+        result = run("--json", path)
+        assert result.returncode == 0, result.stdout + result.stderr
+        summary = payload(result)["summary"]
+        assert summary["references"] == 0 and summary["errors"] == 0, summary
+    finally:
+        path.unlink()
+
+
+TESTS = [
+    test_good_file_is_all_ok,
+    test_article_missing_is_an_error,
+    test_paragraph_missing_is_an_error,
+    test_single_block_article_with_paragraph_is_an_error,
+    test_mixed_file_fails_on_one_error,
+    test_fix_hint_for_out_of_range_paragraph,
+    test_human_output_reports_location_and_summary,
+    test_file_without_references_is_ok,
+]
+
+
+def main() -> int:
+    failures = 0
+    for test in TESTS:
+        try:
+            test()
+        except AssertionError as exc:
+            failures += 1
+            print(f"FAIL {test.__name__}: {exc}")
+        else:
+            print(f"PASS {test.__name__}")
+    print()
+    print(f"{len(TESTS) - failures}/{len(TESTS)} tests passed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

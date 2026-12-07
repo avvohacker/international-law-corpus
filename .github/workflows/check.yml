@@ -27,6 +27,10 @@ jobs:
         run: |
           python tools/validate.py corpus/manifest.json
 
+      - name: run the citation checker tests
+        run: |
+          python tests/citations/test_check_citations.py
+
       - name: report
         run: |
           echo "corpus check passed: every units.jsonl validates against the schema and the manifest (required fields, types, unique article, identical source, no control characters, expected unit count, JSONL SHA-256)."
