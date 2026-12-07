@@ -54,6 +54,16 @@ code {
 .article-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
 .citation { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 .citation br { margin-bottom: 0.2rem; }
+.copy-citation {
+  background: #eef3f8;
+  border: 1px dashed var(--border);
+  padding: 0.6rem 0.75rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+}
+.copy-label { color: var(--muted); font-style: italic; margin-right: 0.4rem; }
+.copy-line { color: var(--text); }
+.copy-line a { color: var(--link); word-break: break-all; }
 .instrument-path { font-size: 0.85rem; color: var(--muted); }
 footer { margin-top: 2rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
 footer a { color: var(--muted); }

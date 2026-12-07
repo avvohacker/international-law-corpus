@@ -64,9 +64,21 @@ def _slugify(s: str) -> str:
     return s or "instrument"
 
 
-def _article_id_anchor(article_id: str) -> str:
-    slug = _slugify(article_id)
-    return f"article-{slug}"
+def _article_filename(article_id: str) -> str:
+    """Return the article page filename for a given article id.
+
+    The filename is article-<id>.html where <id> is the article id exactly as
+    it appears in the JSONL (for example article-41.html, article-preamble.html,
+    article-annex.html). The word "article" is not added when the id already
+    contains it.
+    """
+    return f"article-{article_id}.html"
+
+
+def _article_anchor_id(article_id: str) -> str:
+    """Return the in-page anchor id for an article, consistent with the
+    filename: #article-41, #article-preamble, #article-annex."""
+    return f"article-{article_id}"
 
 
 def _citation_text(source: dict) -> str:
@@ -164,9 +176,8 @@ def _build_instrument_page(inst: dict, records: list[dict]) -> str:
     for rec in records:
         aid = rec.get("article", "")
         text = rec.get("text", "")
-        anchor = _article_id_anchor(aid)
         article_rows.append(
-            f'        <li><a href="article-{anchor}.html">{html_escape(aid)}</a></li>'
+            f'        <li><a href="{_article_filename(aid)}">{html_escape(aid)}</a></li>'
         )
     body = "\n".join(article_rows)
     return f"""<!DOCTYPE html>
@@ -200,7 +211,7 @@ def _build_article_page(inst: dict, rec: dict) -> str:
     label = inst.get("label", instrument)
     aid = rec.get("article", "")
     text = rec.get("text", "")
-    anchor = _article_id_anchor(aid)
+    filename = _article_filename(aid)
     source = rec.get("source", {})
     # Derive a title from the article text's first heading line, if any.
     title = aid
@@ -214,6 +225,20 @@ def _build_article_page(inst: dict, rec: dict) -> str:
         title = f"{aid} — {first_line[:120]}"
     header = _build_header(instrument, label, source, aid, title)
     escaped_text = html_escape(text)
+    # Citation line ready to copy: article number, treaty name, year, article id,
+    # and the URL of this page.
+    treaty_short = re.sub(r"\s*\(.*?\)\s*", "", label)
+    concluded = source.get('concluded', '')
+    # Extract the year from the concluded field (e.g. "23 May 1969, Vienna" -> 1969).
+    year_match = re.search(r"\b(19\d{2}|20\d{2})\b", concluded)
+    year = year_match.group(1) if year_match else "1969"
+    citation_line = (
+        f"Article {html_escape(aid)}, {html_escape(treaty_short)} "
+        f"({html_escape(year)}), {html_escape(aid)} — "
+        f"full text and source: "
+        f"<a href=\"{html_escape(instrument + '/' + filename)}\">"
+        f"{html_escape(instrument + '/' + filename)}</a>"
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -221,11 +246,15 @@ def _build_article_page(inst: dict, rec: dict) -> str:
   <title>{html_escape(title)} — {html_escape(label)}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../style.css">
-  <link rel="canonical" href="{html_escape(instrument)}/{html_escape('article-' + anchor + '.html')}">
+  <link rel="canonical" href="{html_escape(instrument + '/' + filename)}">
 </head>
 <body>
   {header}
   <main>
+    <div class="copy-citation">
+      <p><span class="copy-label">To cite this article, copy:</span>
+      <span class="copy-line">{citation_line}</span></p>
+    </div>
     <article class="full-text">
       <h2>Full text</h2>
       <pre>{escaped_text}</pre>
@@ -418,6 +447,16 @@ code {
 .article-header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
 .citation { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 .citation br { margin-bottom: 0.2rem; }
+.copy-citation {
+  background: #eef3f8;
+  border: 1px dashed var(--border);
+  padding: 0.6rem 0.75rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+}
+.copy-label { color: var(--muted); font-style: italic; margin-right: 0.4rem; }
+.copy-line { color: var(--text); }
+.copy-line a { color: var(--link); word-break: break-all; }
 .instrument-path { font-size: 0.85rem; color: var(--muted); }
 footer { margin-top: 2rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
 footer a { color: var(--muted); }
@@ -431,11 +470,52 @@ def _write_file(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def _check_filename_collisions(instruments: list[dict]) -> list[str]:
+    """Check whether two units across all instruments would produce the same
+    article filename. Returns a list of collision descriptions (empty = none)."""
+    seen: dict[str, list[tuple[str, str]]] = {}  # filename -> [(instrument, article_id)]
+    collisions: list[str] = []
+    for inst in instruments:
+        instrument = inst.get("instrument", "")
+        if not instrument:
+            continue
+        jsonl_path = REPO_ROOT / inst.get("path", "")
+        if not jsonl_path.is_file():
+            continue
+        records = _load_jsonl(jsonl_path)
+        for rec in records:
+            aid = rec.get("article", "")
+            fname = _article_filename(aid)
+            key = (instrument, aid)
+            if fname in seen:
+                for other in seen[fname]:
+                    collisions.append(
+                        f"collision: {fname!r} produced by both "
+                        f"({other[0]}, {other[1]!r}) and ({instrument}, {aid!r})"
+                    )
+            seen.setdefault(fname, []).append(key)
+    return collisions
+
+
 def build() -> dict:
     """Build the site. Returns a summary of what was written."""
     manifest = _load_manifest()
     instruments = manifest.get("instruments", [])
     summary = {"pages": [], "instruments": []}
+
+    # Check for filename collisions before writing anything.
+    collisions = _check_filename_collisions(instruments)
+    if collisions:
+        print("BUILD FAILED: filename collisions detected:", file=sys.stderr)
+        for c in collisions:
+            print(f"  - {c}", file=sys.stderr)
+        sys.exit(1)
+
+    # Remove old site so stale files (e.g. article-article-1.html) are not
+    # left behind when the naming scheme changes.
+    if SITE_DIR.is_dir():
+        import shutil
+        shutil.rmtree(SITE_DIR)
 
     # Style
     style_path = SITE_DIR / "style.css"
@@ -475,11 +555,10 @@ def build() -> dict:
         # Article pages
         for rec in records:
             aid = rec.get("article", "")
-            anchor = _article_id_anchor(aid)
-            art_path = inst_dir / f"article-{anchor}.html"
-            _write_file(art_path,
-                        _build_article_page(inst, rec))
-            summary["pages"].append(f"{slug}/article-{anchor}.html")
+            filename = _article_filename(aid)
+            art_path = inst_dir / filename
+            _write_file(art_path, _build_article_page(inst, rec))
+            summary["pages"].append(f"{slug}/{filename}")
 
     return summary
 
@@ -534,9 +613,8 @@ def check() -> list[str]:
 
         for rec in records:
             aid = rec.get("article", "")
-            anchor = _article_id_anchor(aid)
             art_expected = _build_article_page(inst, rec)
-            art_actual_path = inst_dir / f"article-{anchor}.html"
+            art_actual_path = inst_dir / _article_filename(aid)
             if not art_actual_path.is_file():
                 errors.append(f"missing site/{slug}/article-{anchor}.html")
             elif art_actual_path.read_text(encoding="utf-8") != art_expected:
