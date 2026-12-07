@@ -1,0 +1,115 @@
+{
+  "instrument": "state-responsibility-2001",
+  "source": "state-responsibility-2001/units.jsonl",
+  "source_sha256": "b51b0b7869c4d406ced94f92fb71cbf1be3bc5e2e9d2271a98548c99d70c37ec",
+  "counts": {
+    "references": 15,
+    "articles_with_references": 6,
+    "invalid": 0
+  },
+  "articles": {
+    "5": [
+      {
+        "to": "4",
+        "paragraph": null,
+        "text": "article 4",
+        "sentence": "Conduct of persons or entities exercising elements of governmental authority The conduct of a person or entity which is not an organ of the State under article 4 but which is empowered by the law of that State to exercise elements of the governmental authority shall be considered an act of the State under international law, provided the person or entity is acting in that capacity in the particular instance."
+      }
+    ],
+    "10": [
+      {
+        "to": "4",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      },
+      {
+        "to": "5",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      },
+      {
+        "to": "6",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      },
+      {
+        "to": "7",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      },
+      {
+        "to": "8",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      },
+      {
+        "to": "9",
+        "paragraph": null,
+        "text": "articles 4 to 9",
+        "sentence": "This article is without prejudice to the attribution to a State of any conduct, however related to that of the movement concerned, which is to be considered an act of that State by virtue of articles 4 to 9."
+      }
+    ],
+    "41": [
+      {
+        "to": "40",
+        "paragraph": null,
+        "text": "article 40",
+        "sentence": "States shall cooperate to bring to an end through lawful means any serious breach within the meaning of article 40."
+      },
+      {
+        "to": "40",
+        "paragraph": null,
+        "text": "article 40",
+        "sentence": "No State shall recognize as lawful a situation created by a serious breach within the meaning of article 40, nor render aid or assistance in maintaining that situation."
+      }
+    ],
+    "48": [
+      {
+        "to": "30",
+        "paragraph": null,
+        "text": "article 30",
+        "sentence": "Any State entitled to invoke responsibility under paragraph 1 may claim from the responsible State: (a) cessation of the internationally wrongful act, and assurances and guarantees of non-repetition in accordance with article 30; and (b) performance of the obligation of reparation in accordance with the preceding articles, in the interest of the injured State or of the beneficiaries of the obligation breached."
+      },
+      {
+        "to": "43",
+        "paragraph": null,
+        "text": "articles 43, 44 and 45",
+        "sentence": "The requirements for the invocation of responsibility by an injured State under articles 43, 44 and 45 apply to an invocation of responsibility by a State entitled to do so under paragraph 1."
+      },
+      {
+        "to": "44",
+        "paragraph": null,
+        "text": "articles 43, 44 and 45",
+        "sentence": "The requirements for the invocation of responsibility by an injured State under articles 43, 44 and 45 apply to an invocation of responsibility by a State entitled to do so under paragraph 1."
+      },
+      {
+        "to": "45",
+        "paragraph": null,
+        "text": "articles 43, 44 and 45",
+        "sentence": "The requirements for the invocation of responsibility by an injured State under articles 43, 44 and 45 apply to an invocation of responsibility by a State entitled to do so under paragraph 1."
+      }
+    ],
+    "52": [
+      {
+        "to": "43",
+        "paragraph": null,
+        "text": "article 43",
+        "sentence": "Before taking countermeasures, an injured State shall: (a) call upon the responsible State, in accordance with article 43, to fulfil its obligations under part two; (b) notify the responsible State of any decision to take countermeasures and offer to negotiate with that State."
+      }
+    ],
+    "54": [
+      {
+        "to": "48",
+        "paragraph": 1,
+        "text": "article 48, paragraph 1",
+        "sentence": "Measures taken by States other than an injured State This chapter does not prejudice the right of any State, entitled under article 48, paragraph 1, to invoke the responsibility of another State, to take lawful measures against that State to ensure cessation of the breach and reparation in the interest of the injured State or of the beneficiaries of the obligation breached."
+      }
+    ]
+  },
+  "invalid": []
+}

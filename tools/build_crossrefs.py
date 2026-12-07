@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Build corpus/crossrefs.json: every internal reference from one article to
-another in the corpus text.
+Build one cross-reference graph per instrument: corpus/crossrefs.json for
+vienna-1969 and corpus/crossrefs-state-responsibility-2001.json for
+state-responsibility-2001.
 
 Usage:
-    python tools/build_crossrefs.py             write corpus/crossrefs.json
-    python tools/build_crossrefs.py --check     compare the committed file with
-                                                a fresh extraction
+    python tools/build_crossrefs.py --all     write both output files
+    python tools/build_crossrefs.py --all --check
+                                            compare the committed files with
+                                            fresh extractions
+    python tools/build_crossrefs.py --instrument NAME
     python tools/build_crossrefs.py --corpus PATH --output PATH
 
 The reading is done by ``tools/citations.py``, the same module that
@@ -54,8 +57,18 @@ sys.path.insert(0, str(HERE))
 from build_site import PARA_MARKER_RE  # noqa: E402
 from citations import find_references  # noqa: E402
 
-DEFAULT_CORPUS = REPO_ROOT / "vienna-1969" / "units.jsonl"
 DEFAULT_OUTPUT = REPO_ROOT / "corpus" / "crossrefs.json"
+
+INSTRUMENTS = {
+    "vienna-1969": (
+        REPO_ROOT / "vienna-1969" / "units.jsonl",
+        REPO_ROOT / "corpus" / "crossrefs.json",
+    ),
+    "state-responsibility-2001": (
+        REPO_ROOT / "state-responsibility-2001" / "units.jsonl",
+        REPO_ROOT / "corpus" / "crossrefs-state-responsibility-2001.json",
+    ),
+}
 
 
 def normalize(text: str) -> str:
@@ -154,7 +167,13 @@ def display_path(path: Path) -> str:
         return str(path)
 
 
-def build(records: list[dict], corpus_path: Path) -> dict:
+def build(records: list[dict], corpus_path: Path, instrument: str = "vienna-1969") -> dict:
+    """Build cross-references for one instrument.
+
+    Article IDs are scoped to this instrument only: a citation to "article 40"
+    in state-responsibility-2001 resolves to article 40 of that corpus, not to
+    article 40 of vienna-1969. This is what keeps the two graphs separate.
+    """
     article_ids = {str(record.get("article", "")) for record in records}
     articles: dict[str, list[dict]] = {}
     invalid: list[dict] = []
@@ -175,7 +194,7 @@ def build(records: list[dict], corpus_path: Path) -> dict:
 
     digests = hashlib.sha256(corpus_path.read_bytes()).hexdigest()
     return {
-        "instrument": "vienna-1969",
+        "instrument": instrument,
         "source": display_path(corpus_path),
         "source_sha256": digests,
         "counts": {
@@ -192,37 +211,9 @@ def render(payload: dict) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Extract internal article cross-references from the corpus.",
-        epilog=(
-            "Exit status: 0 success, 1 a missing target article or (with "
-            "--check) a stale corpus/crossrefs.json, 2 usage or file error."
-        ),
-    )
-    parser.add_argument(
-        "--corpus",
-        default=str(DEFAULT_CORPUS),
-        metavar="PATH",
-        help=f"units.jsonl to read (default: {display_path(DEFAULT_CORPUS)})",
-    )
-    parser.add_argument(
-        "--output",
-        default=str(DEFAULT_OUTPUT),
-        metavar="PATH",
-        help=f"JSON file to write (default: {display_path(DEFAULT_OUTPUT)})",
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="compare the committed output with a fresh extraction",
-    )
-    args = parser.parse_args(argv)
-
-    corpus_path = Path(args.corpus)
-    output_path = Path(args.output)
+def run_one(instrument: str, corpus_path: Path, output_path: Path, check: bool) -> int:
     records = load_corpus(corpus_path)
-    payload = build(records, corpus_path)
+    payload = build(records, corpus_path, instrument)
     rendered = render(payload)
 
     for reference in payload["invalid"]:
@@ -233,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
-    if args.check:
+    if check:
         if not output_path.is_file():
             print(f"missing {display_path(output_path)}; run tools/build_crossrefs.py",
                   file=sys.stderr)
@@ -245,9 +236,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"extraction of {display_path(corpus_path)}.",
                 file=sys.stderr,
             )
-            print("Regenerate with: python tools/build_crossrefs.py", file=sys.stderr)
             return 1
-        print(f"{display_path(output_path)} is aligned with the corpus.")
+        print(f"{display_path(output_path)} is aligned with {instrument}.")
         return 1 if payload["invalid"] else 0
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -258,6 +248,44 @@ def main(argv: list[str] | None = None) -> int:
         f"{counts['articles_with_references']} articles, {counts['invalid']} invalid."
     )
     return 1 if payload["invalid"] else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Extract internal article cross-references from the corpus.",
+        epilog=(
+            "Exit status: 0 success, 1 a missing target article or (with "
+            "--check) a stale output file, 2 usage or file error."
+        ),
+    )
+    parser.add_argument("--instrument", default="", metavar="NAME",
+                        help="instrument to read (default: vienna-1969)")
+    parser.add_argument("--all", action="store_true",
+                        help="process every instrument in INSTRUMENTS")
+    parser.add_argument("--corpus", default="", metavar="PATH",
+                        help="units.jsonl to read (overrides the per-instrument path)")
+    parser.add_argument("--output", default="", metavar="PATH",
+                        help="JSON file to write (overrides the per-instrument path)")
+    parser.add_argument("--check", action="store_true",
+                        help="compare the committed output with a fresh extraction")
+    args = parser.parse_args(argv)
+
+    if args.all:
+        status = 0
+        for name, (corpus_path, output_path) in INSTRUMENTS.items():
+            status |= run_one(name, corpus_path, output_path, args.check)
+        return status
+
+    name = args.instrument or "vienna-1969"
+    if name not in INSTRUMENTS:
+        print(f"error: unknown instrument {name!r}", file=sys.stderr)
+        return 2
+    corpus_path, output_path = INSTRUMENTS[name]
+    if args.corpus:
+        corpus_path = Path(args.corpus)
+    if args.output:
+        output_path = Path(args.output)
+    return run_one(name, corpus_path, output_path, args.check)
 
 
 if __name__ == "__main__":
