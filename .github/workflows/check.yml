@@ -1,6 +1,6 @@
 name: corpus check
 
-on:
+"on":
   push:
     branches: [main]
   pull_request:

@@ -1,0 +1,73 @@
+name: deploy corpus site to GitHub Pages
+
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: check out the repository
+        uses: actions/checkout@v4
+
+      - name: set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: check that GitHub Pages is enabled
+        run: |
+          echo "Checking whether GitHub Pages is enabled for this repository..."
+          pages_info=$(curl -s -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages" || true)
+          if echo "$pages_info" | jq -e '.message // empty' > /dev/null 2>&1; then
+            echo "::error::GitHub Pages does not appear to be enabled for this repository."
+            echo "::error::To enable it: go to Settings > Pages, set the source to the 'main' branch and the '/site' folder, then save."
+            echo "::error::The repository owner must enable Pages before this workflow can deploy."
+            exit 1
+          fi
+          echo "GitHub Pages appears to be enabled."
+
+      - name: build the static site
+        run: |
+          python tools/build_site.py
+
+      - name: verify the site was built
+        run: |
+          if [ ! -d site ]; then
+            echo "::error::site/ directory was not created. Check that tools/build_site.py ran successfully and that the corpus JSONL and manifest are present."
+            exit 1
+          fi
+          page_count=$(find site -type f | wc -l)
+          echo "site/ contains $page_count files"
+          if [ "$page_count" -lt 2 ]; then
+            echo "::error::site/ is empty or nearly empty. The build may have failed silently."
+            exit 1
+          fi
+
+      - name: setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
