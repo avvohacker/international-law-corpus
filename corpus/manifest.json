@@ -23,7 +23,7 @@
         "entry_into_force": "27 January 1980 (article 84(1))"
       },
       "extraction_date": "2026-12-07",
-      "extractor": "vienna-1969/.work/extract.py (PyMuPDF 2.2.0)",
+      "extractor": "vienna-1969/extract.py (PyMuPDF 2.2.0)",
       "citation_title": "Vienna Convention on the Law of Treaties (1969)"
     }
   ]

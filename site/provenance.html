@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Provenance — International Law Corpus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Provenance</h1>
+    <p class="lede">This page records where every byte of the corpus comes
+    from and how to check it without trusting this site. The source PDF is not
+    committed; the hashes and the commands below are the check.</p>
+
+    <h2>The chain</h2>
+    <table>
+      <tbody>
+        <tr><th>Source PDF</th>
+          <td><a href="https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf">https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf</a></td></tr>
+        <tr><th>Access date (extraction)</th><td>2026-12-07</td></tr>
+        <tr><th>Source SHA-256 (declared)</th>
+          <td><code>7d5b98cc735797f6af66f53ba71894fc9b4f59931d3ba00e4229141fc5d0b14c</code></td></tr>
+        <tr><th>Extractor</th><td><code>vienna-1969/extract.py (PyMuPDF 2.2.0)</code></td></tr>
+        <tr><th>Extraction parameters</th>
+          <td>PyMuPDF 2.2.0; <code>page.get_text("text")</code> for each page;
+          pages concatenated in order; no reflow.</td></tr>
+        <tr><th>JSONL</th><td><code>vienna-1969/units.jsonl</code></td></tr>
+        <tr><th>JSONL SHA-256 (computed)</th>
+          <td><code>8040d35c1f3e4ca9bf0689f477da198fef09a4c1e98b5e2c26acbab09ec474de</code></td></tr>
+        <tr><th>Units</th><td>87</td></tr>
+        <tr><th>Characters</th><td>61,467</td></tr>
+      </tbody>
+    </table>
+    <p>The source PDF is deliberately not stored in the repository. The
+    declared source hash is the value the build checks after download; this
+    page cannot verify it without the PDF. The JSONL SHA-256, the unit count
+    and the character count are computed from the committed file when this
+    page is built. Characters are the sum of the <code>text</code> fields of
+    the 87 records.</p>
+
+    <h2>Verify in five minutes</h2>
+    <p>Run these commands from the repository root. Each expected value is
+    written beside the command; if a line differs, stop.</p>
+    <ol>
+      <li><p>Download the source PDF.</p>
+      <pre>curl -fsSL --location \
+  --output /tmp/vclt-untc.pdf \
+  'https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf'</pre></li>
+      <li><p>Compute its SHA-256.</p>
+      <pre>sha256sum /tmp/vclt-untc.pdf
+# expected: 7d5b98cc735797f6af66f53ba71894fc9b4f59931d3ba00e4229141fc5d0b14c  /tmp/vclt-untc.pdf</pre></li>
+      <li><p>Compare it with the declared value.</p>
+      <pre>test "$(sha256sum /tmp/vclt-untc.pdf | cut -d' ' -f1)" = "7d5b98cc735797f6af66f53ba71894fc9b4f59931d3ba00e4229141fc5d0b14c" \
+  && echo "PDF hash matches"
+# expected: PDF hash matches</pre></li>
+      <li><p>Regenerate the JSONL. This downloads the PDF again, verifies the
+      hash, extracts the text, regenerates the file and compares it
+      byte-for-byte.</p>
+      <pre>bash vienna-1969/build.sh
+# expected final lines:
+#   SHA-256: 8040d35c1f3e4ca9bf0689f477da198fef09a4c1e98b5e2c26acbab09ec474de
+#   units: 87</pre></li>
+      <li><p>Compute the JSONL hash.</p>
+      <pre>sha256sum vienna-1969/units.jsonl
+# expected: 8040d35c1f3e4ca9bf0689f477da198fef09a4c1e98b5e2c26acbab09ec474de  vienna-1969/units.jsonl</pre></li>
+      <li><p>Or check both hashes and the counts in one command.</p>
+      <pre>python3 tools/provenance.py --check --pdf /tmp/vclt-untc.pdf
+# expected: provenance check passed.</pre></li>
+    </ol>
+
+    <h2>What would make this corpus wrong</h2>
+    <p>The hash chain proves that the bytes on disk are the bytes declared and
+    that the build is deterministic. It does not prove that the text is
+    faithful to the Convention, and it is not a signature.</p>
+    <table>
+      <thead>
+        <tr><th>Failure</th><th>Why this check does not catch it</th><th>What would</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A scan error that produces plausible text</td>
+          <td>The PDF hash fixes the source bytes and the extraction is
+          reproducible, but a misread glyph is copied faithfully. The known
+          <code>Article 4L</code> heading is documented; the extractor
+          corrects only the article index, not the heading text.</td>
+          <td>Compare the rendered PDF page with the extracted text, check a
+          second edition or a printed copy, and read the sentence in context;
+          keep known-text regression cases.</td>
+        </tr>
+        <tr>
+          <td>An extraction that loses a line or paragraph</td>
+          <td>If the damaged JSONL is committed with a new hash, the build and
+          the hash match it perfectly. The check proves identity, not
+          completeness. The character count (61,467) is a tripwire,
+          not a proof: it can be updated with the file.</td>
+          <td>Extract independently (for example with <code>pdftotext</code>)
+          and diff; compare page-by-page text coverage and article boundaries;
+          confirm the preamble, all 85 articles and the annex.</td>
+        </tr>
+        <tr>
+          <td>The URL serves a different PDF</td>
+          <td>The declared hash fails for a different file, unless someone
+          updates the declared hash with it. The hash has no signature and no
+          authority.</td>
+          <td>Compare with the UNTS record and another archive; keep the
+          citation metadata (volume 1155, page 331, No. 18232) in the check.</td>
+        </tr>
+        <tr>
+          <td>A changed extractor committed with a matching hash</td>
+          <td>Reproducibility shows only that the current code produces the
+          current bytes; a deterministic bug is invisible.</td>
+          <td>Review changes to <code>vienna-1969/extract.py</code>, pin the
+          engine, and keep tests for known sentences and unit boundaries.</td>
+        </tr>
+        <tr>
+          <td>The source is not the authentic text</td>
+          <td>Provenance proves which PDF was used, not that the PDF is the
+          depositary's authentic text.</td>
+          <td>Verify the UNTS citation and the depositary record; treat this
+          corpus as a reproducible copy, not a certification.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What is checked automatically</h2>
+    <p><code>python tools/provenance.py --check</code> compares the JSONL
+    SHA-256, the unit count and the JSONL source descriptor with the manifest.
+    If the source PDF is at <code>vienna-1969/.work/vclt-untc.pdf</code>, it
+    checks the PDF hash too; on a clean checkout it reports the PDF as absent
+    and still passes the JSONL check. <code>--pdf PATH</code> checks a
+    downloaded copy. The command runs in the <code>corpus check</code>
+    workflow.</p>
+  </main>
+  <footer>
+    <p><a href="index.html">Corpus index</a> &middot;
+       <a href="method.html">Method</a> &middot;
+       <a href="citing.html">Citing</a> &middot;
+       <a href="crossrefs.html">Cross-references</a></p>
+    <p>Generated by <code>tools/build_site.py</code> from
+    <code>corpus/manifest.json</code> and the JSONL units.</p>
+  </footer>
+</body>
+</html>
