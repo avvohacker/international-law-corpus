@@ -22,6 +22,10 @@ link (href and src), and verifies that:
   `art-41-para-2`;
 - `site/text-defects.html` exists, every anchor it links exists, and every
   article it cites exists in the corpus.
+- every cross-reference in `corpus/crossrefs.json` and
+  `corpus/crossrefs-state-responsibility-2001.json` points to an article
+  page that exists in the site, and every unit of an instrument has its
+  article page.
 
 The page list is discovered from the files under `site/`, never from a
 hand-written list. Exit status is 0 when the site is intact and 1 when any
@@ -647,7 +651,68 @@ def _check_text_defects(
     return errors, stats
 
 
-def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
+def _check_crossrefs(site_dir: Path) -> tuple[list[str], dict[str, dict[str, int]]]:
+    """Check cross-reference targets against the built site pages.
+
+    Reads corpus/crossrefs.json and
+    corpus/crossrefs-state-responsibility-2001.json. Every reference names a
+    target article; the target article page (``<instrument>/article-<target>.html``)
+    must exist in the site. Every unit of an instrument must also have its
+    article page.
+    """
+    errors: list[str] = []
+    report: dict[str, dict[str, int]] = {}
+    crossref_files = [
+        REPO_ROOT / "corpus" / "crossrefs.json",
+        REPO_ROOT / "corpus" / "crossrefs-state-responsibility-2001.json",
+    ]
+    manifest = json.loads(
+        (REPO_ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8")
+    )
+    units_paths = {
+        entry["instrument"]: REPO_ROOT / entry["path"]
+        for entry in manifest["instruments"]
+    }
+    for path in crossref_files:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        instrument = data["instrument"]
+        unit_ids: set[str] = set()
+        for line in units_paths[instrument].read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                unit_ids.add(json.loads(line)["article"])
+        counts = {"references": 0, "verified": 0, "broken": 0}
+        for source_article, refs in data["articles"].items():
+            for ref in refs:
+                counts["references"] += 1
+                target = ref["to"]
+                if target not in unit_ids:
+                    errors.append(
+                        f"{instrument}: reference from article {source_article!r} "
+                        f"targets unknown article {target!r}"
+                    )
+                    counts["broken"] += 1
+                    continue
+                rel = f"{instrument}/article-{target}.html"
+                if not (site_dir / rel).is_file():
+                    errors.append(
+                        f"{instrument}: missing page for referenced article "
+                        f"{target!r}: site/{rel}"
+                    )
+                    counts["broken"] += 1
+                else:
+                    counts["verified"] += 1
+        for unit_id in sorted(unit_ids):
+            rel = f"{instrument}/article-{unit_id}.html"
+            if not (site_dir / rel).is_file():
+                errors.append(
+                    f"{instrument}: missing article page for unit "
+                    f"{unit_id!r}: site/{rel}"
+                )
+        report[instrument] = counts
+    return errors, report
+
+
+def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, object]]:
     """Return (errors, counts) for the generated site."""
     errors: list[str] = []
     stats = {
@@ -738,6 +803,10 @@ def check_site(site_dir: Path = SITE_DIR) -> tuple[list[str], dict[str, int]]:
     defect_errors, defect_stats = _check_text_defects(site_dir, parsed)
     errors.extend(defect_errors)
     stats.update(defect_stats)
+
+    crossref_errors, crossref_report = _check_crossrefs(site_dir)
+    errors.extend(crossref_errors)
+    stats["crossref"] = crossref_report
     return errors, stats
 
 
@@ -757,21 +826,29 @@ def main(argv: list[str] | None = None) -> int:
             f"checked.",
             file=sys.stderr,
         )
-        return 1
-    print(
-        f"site check passed: {stats['pages']} pages, "
-        f"{stats['internal_links']} internal links, "
-        f"{stats['sitemap_entries']} sitemap entries, "
-        f"{stats['llms_entries']} llms.txt entries, "
-        f"{stats['data_units']} data units, "
-        f"{stats['data_paragraphs']} paragraphs, "
-        f"{stats['search_units']} search units, "
-        f"{stats['search_paragraphs']} search paragraphs, "
-        f"{stats['text_defects']} text defects "
-        f"({stats['text_defects_certain']} certain, "
-        f"{stats['text_defects_inferred']} inferred) checked."
-    )
-    return 0
+    else:
+        print(
+            f"site check passed: {stats['pages']} pages, "
+            f"{stats['internal_links']} internal links, "
+            f"{stats['sitemap_entries']} sitemap entries, "
+            f"{stats['llms_entries']} llms.txt entries, "
+            f"{stats['data_units']} data units, "
+            f"{stats['data_paragraphs']} paragraphs, "
+            f"{stats['search_units']} search units, "
+            f"{stats['search_paragraphs']} search paragraphs, "
+            f"{stats['text_defects']} text defects "
+            f"({stats['text_defects_certain']} certain, "
+            f"{stats['text_defects_inferred']} inferred) checked."
+        )
+    crossref_report = stats.get("crossref", {})
+    for instrument, counts in crossref_report.items():
+        print(
+            f"crossrefs {instrument}: "
+            f"{counts['references']} references, "
+            f"{counts['verified']} verified, "
+            f"{counts['broken']} broken"
+        )
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
