@@ -3,18 +3,35 @@
 Query the Vienna Convention corpus (JSONL) from the command line.
 
 Usage:
-    python tools/query.py <corpus> <article|search>
-      corpus   path to units.jsonl
-      article  article id: "preamble", "1".."85", "annex"
-      search   one or more words; units whose text contains ALL words are printed
+    python tools/query.py <corpus> <article|article.paragraph|search> [words...] [--cite]
+
+      corpus             path to units.jsonl
+      article            article id: "preamble", "1".."85", "annex"
+      article.paragraph  article id and paragraph number, for example "41.2":
+                         the second top-level paragraph, anchor art-41-para-2
+      search             one or more words; units whose text contains ALL words
+                         are printed
+      --cite             print only the citation URL for the selection: the
+                         article page, or the paragraph anchor within it
+
+Paragraphs are split by tools/build_site.py, so a paragraph number here is the
+same paragraph the article page anchors. Anchors are numbered by order of
+appearance, not by the number printed in the text.
 
 Prints the matching unit(s) as JSON (article, text, source), one per line,
-followed by a blank line. Multiple matches (search) are printed in corpus order.
+followed by a blank line. Paragraph mode prints the paragraph with its anchor.
+Multiple matches (search) are printed in corpus order.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from build_site import CANONICAL_BASE_URL, split_paragraphs  # noqa: E402
 
 
 def load_corpus(path: str) -> list[dict]:
@@ -35,6 +52,8 @@ def load_corpus(path: str) -> list[dict]:
 
 
 VALID_ARTICLES = {"preamble"} | {str(n) for n in range(1, 86)} | {"annex"}
+
+PARAGRAPH_REF_RE = re.compile(r"^([0-9]+)\.([0-9]+)$")
 
 
 def by_article(rows: list[dict], article: str) -> list[dict]:
@@ -65,24 +84,119 @@ def by_words(rows: list[dict], words: list[str]) -> list[dict]:
     return out
 
 
+def paragraph_unit(rows: list[dict], article: str, number: int) -> dict:
+    """Return one paragraph of an article with its stable anchor."""
+    units = by_article(rows, article)
+    if not units:
+        sys.exit(f"no unit for article {article!r}")
+    paragraphs = split_paragraphs(units[0].get("text", ""))
+    if not 1 <= number <= len(paragraphs):
+        sys.exit(
+            f"article {article} has {len(paragraphs)} paragraph(s); "
+            f"expected 1..{len(paragraphs)}"
+        )
+    return {
+        "article": article,
+        "paragraph": number,
+        "anchor": f"art-{article}-para-{number}",
+        "text": paragraphs[number - 1],
+    }
+
+
+def instrument_for(corpus_path: Path) -> str:
+    """Return the instrument slug for a corpus file.
+
+    The manifest maps each instrument to its corpus path; when the file is not
+    registered there, fall back to the name of its containing directory.
+    """
+    manifest_path = HERE.parent / "corpus" / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        manifest = {}
+    target = corpus_path.resolve()
+    for inst in manifest.get("instruments", []):
+        inst_path = HERE.parent / inst.get("path", "")
+        if inst_path.resolve() == target:
+            return inst.get("instrument", "")
+    return corpus_path.resolve().parent.name
+
+
+def citation_base_url() -> str:
+    """Return the base URL of the published site.
+
+    The address lives in tools/build_site.py (CANONICAL_BASE_URL). If that
+    constant is empty, fall back to the site address declared in the manifest
+    and say which one is being used.
+    """
+    if CANONICAL_BASE_URL.strip():
+        return CANONICAL_BASE_URL
+    manifest_path = HERE.parent / "corpus" / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    base = manifest.get("site_base_url", "")
+    if not base:
+        sys.exit(
+            "CANONICAL_BASE_URL is not set in tools/build_site.py and "
+            "corpus/manifest.json has no site_base_url"
+        )
+    print(
+        "note: CANONICAL_BASE_URL is not set in tools/build_site.py; "
+        "using site_base_url from corpus/manifest.json",
+        file=sys.stderr,
+    )
+    return base if base.endswith("/") else base + "/"
+
+
+def citation_url(corpus_path: Path, article: str, number: int | None) -> str:
+    url = (
+        citation_base_url()
+        + instrument_for(corpus_path)
+        + "/article-"
+        + article
+        + ".html"
+    )
+    if number is not None:
+        url += f"#art-{article}-para-{number}"
+    return url
+
+
 def print_unit(unit: dict) -> None:
     print(json.dumps(unit, ensure_ascii=False, sort_keys=True))
     print()  # blank line between units
 
 
 def main() -> None:
-    if len(sys.argv) < 3:
+    args = [a for a in sys.argv[1:] if a != "--cite"]
+    cite = len(args) != len(sys.argv) - 1
+
+    if len(args) < 2:
         sys.exit(
-            "usage: python tools/query.py <corpus> <article|search> [words...]\n"
+            "usage: python tools/query.py <corpus> <article|article.paragraph|search>"
+            " [words...] [--cite]\n"
             "\n"
-            "  article mode:  python tools/query.py units.jsonl 41\n"
-            "  search mode:   python tools/query.py units.jsonl 'pacta sunt'\n"
+            "  article mode:   python tools/query.py units.jsonl 41\n"
+            "  paragraph mode: python tools/query.py units.jsonl 41.2\n"
+            "  citation URL:   python tools/query.py units.jsonl 41.2 --cite\n"
+            "  search mode:    python tools/query.py units.jsonl 'pacta sunt'\n"
         )
 
-    corpus_path = sys.argv[1]
-    rows = load_corpus(corpus_path)
+    corpus_path = Path(args[0])
+    rows = load_corpus(args[0])
 
-    second = sys.argv[2]
+    second = args[1]
+
+    # Paragraph mode: "41.2" is the second top-level paragraph of article 41.
+    para_match = PARAGRAPH_REF_RE.match(second)
+    if para_match:
+        article, number = para_match.group(1), int(para_match.group(2))
+        # Resolve and validate the paragraph before printing a citation: an
+        # anchor must not be printed for a paragraph that does not exist.
+        paragraph = paragraph_unit(rows, article, number)
+        if cite:
+            print(citation_url(corpus_path, article, number))
+        else:
+            print_unit(paragraph)
+        return
 
     # Article mode: second argument is a single article id.
     if second in VALID_ARTICLES:
@@ -90,12 +204,18 @@ def main() -> None:
         if not units:
             print(f"no unit for article {second!r}", file=sys.stderr)
             sys.exit(0)
+        if cite:
+            print(citation_url(corpus_path, second, None))
+            return
         for u in units:
             print_unit(u)
         return
 
     # Search mode: second argument plus any further arguments are search words.
-    words = sys.argv[2:]
+    if cite:
+        sys.exit("--cite needs an article (41) or an article.paragraph (41.2), "
+                 "not a search")
+    words = args[1:]
     units = by_words(rows, words)
     if not units:
         print("no unit contains all of: " + " ".join(words), file=sys.stderr)
