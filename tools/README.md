@@ -9,13 +9,16 @@ library only, and none of them downloads the source PDF.
 | `query.py` | Print a unit, an article paragraph (`41.2`) or a citation URL (`--cite`) from a JSONL corpus. |
 | `validate.py` | Validate the JSONL against the schema and the manifest (fields, types, source, SHA-256, unit count). |
 | `check_citations.py` | Check that citations in text and Markdown files resolve to real articles and paragraphs. |
+| `citations.py` | Shared citation reader: form, article, paragraph, sub-paragraph, range and citing sentence. Used by `check_citations.py` and `build_crossrefs.py`. |
 | `build_crossrefs.py` | Extract internal references between articles into `corpus/crossrefs.json`; `--check` reports drift. |
 
 ## check_citations.py
 
 A brief can say "art. 41(2)" without anyone checking it. This tool reads the
 files you pass, finds every citation, and reports whether the article and the
-paragraph exist in the corpus and what the paragraph contains.
+paragraph exist in the corpus and what the paragraph contains. The forms are
+read by `tools/citations.py`, the same module used by `build_crossrefs.py`, so
+the two tools cannot recognise different citations.
 
 ### Usage
 
@@ -28,14 +31,20 @@ checking another registered instrument.
 
 ### Recognised syntax
 
-An optional instrument prefix, an article number, and an optional paragraph:
+An optional instrument prefix, an article number, and an optional paragraph.
+Ranges and lists are expanded to one record per article:
 
 | Form | Example |
 | --- | --- |
-| Article with paragraph in parentheses | `Vienna 1969 art. 41(2)` |
-| Article with paragraph after a period (same line) | `art. 41.2` |
-| Article with `par.` / `para.` / `paragraph` | `art. 41 par. 2`, `Article 41, paragraph 2` |
-| Article without a paragraph | `art. 41` |
+| Single article | `art. 41`, `article 62` |
+| Range | `articles 19 to 23`, `articles 19 through 23` |
+| List | `articles 51, 52 and 53`, `article 53 or 64` |
+| Paragraph in parentheses | `Vienna 1969 art. 41(2)` |
+| Paragraph after a period (same line) | `art. 41.2` |
+| Paragraph with `par.` / `para.` / `paragraph` | `art. 41 par. 2`, `Article 41, paragraph 2` |
+| Paragraphs before the article | `paragraph 3 of article 44`, `paragraphs 2 or 3 of article 65` |
+| A paragraph per list item | `articles 31(1) and 32(2)` |
+| Sub-paragraph letter | `article 41(2)(b)`, `article 77, paragraph (e)` |
 
 Matching is case-insensitive, the prefix may be omitted, and `art.` and
 `article` are both accepted (`Vienna Convention 1969` is accepted as a prefix
@@ -49,8 +58,8 @@ second anchor.
 
 Limits worth knowing:
 
-- Sub-paragraph letters are not validated: `art. 41(2)(b)` checks paragraph 2
-  and ignores `(b)`.
+- Sub-paragraph letters are recorded but not validated: `art. 41(2)(b)` checks
+  paragraph 2 and leaves `(b)` in the JSON `subparagraph` field.
 - The checker does not identify the instrument. `Article 3(2) of the DSU` is
   read as article 3, paragraph 2 of this corpus. On documents that cite
   several treaties, most reported errors are this misattribution, not bad
@@ -59,9 +68,9 @@ Limits worth knowing:
   next line (`article 31.` followed by `77.`) is a footnote or paragraph
   number, not a paragraph of the article.
 - The file is scanned literally, code blocks and URLs included.
-- Only the forms above are recognised. `art. 41, 2` (bare number after a comma)
-  is read as an article citation, because `art. 41, 42` would otherwise look
-  like a paragraph.
+- Only the forms above are recognised. `art. 41, 2` is read as the list
+  "articles 41 and 2", because `art. 41, 42` is a list; write `art. 41(2)` or
+  `art. 41 par. 2` for a paragraph.
 - Article numbers are corpus article ids, so only `1`..`85` exist here;
   `preamble` and `annex` are not numeric and are not matched.
 
@@ -78,6 +87,15 @@ Every reference gets exactly one state:
 An article without numbered paragraphs is a single block with anchor
 `art-<article>-para-1`; citing it as `art. 6(1)` is an error, because the text
 has no paragraph 1 to point at. Cite it as `art. 6`.
+
+### Excluded as heading
+
+A line that contains only an article heading (`Article 2`, `ARTICLE 31`,
+`Article 41.`) is not a citation. It is reported in a separate `excluded` list
+with its number and position, is not counted in `references`, and does not
+affect the exit status. `summary.excluded_headings` gives the count, and the
+human output prints an `excluded as heading:` block. The exclusion stays
+visible instead of disappearing silently.
 
 ### Exit status
 
@@ -101,11 +119,23 @@ has no paragraph 1 to point at. Cite it as `art. 6`.
       "raw": "art. 41(2)",
       "article": "41",
       "paragraph": 2,
+      "subparagraph": null,
+      "range": null,
+      "sentence": "The notice rule in art. 41(2) applies.",
       "state": "ok",
       "anchor": "art-41-para-2",
       "excerpt": "2. Unless in a case falling under paragraph l(a) ...",
       "message": "article 41, paragraph 2 of 2 (anchor art-41-para-2)",
       "fix_hint": null
+    }
+  ],
+  "excluded": [
+    {
+      "file": "drafts/brief.md",
+      "line": 9,
+      "column": 1,
+      "article": "2",
+      "text": "Article 2"
     }
   ],
   "summary": {
@@ -114,6 +144,7 @@ has no paragraph 1 to point at. Cite it as `art. 6`.
     "ok": 1,
     "article_missing": 0,
     "paragraph_missing": 0,
+    "excluded_headings": 1,
     "errors": 0
   }
 }
@@ -121,7 +152,9 @@ has no paragraph 1 to point at. Cite it as `art. 6`.
 
 `anchor` is `null` for an article-only reference and for errors. `excerpt` is
 empty for errors. `fix_hint` is present only when `--fix-hint` is passed; it is
-`null` for references that are already correct.
+`null` for references that are already correct. For a range, `range` is
+`{"first": 19, "last": 23}` and `raw` repeats the whole citation for every
+target article.
 
 ### --fix-hint
 
@@ -158,14 +191,16 @@ The exit status is the contract: the human output is for reading, not parsing.
 
 ### Tests
 
-`tests/citations/` holds one fixture per state plus a mixed file, and
-`tests/citations/test_check_citations.py` runs the tool against all of them:
+`tests/citations/` holds one fixture per state, a heading-and-ranges file and
+a mixed file. The shared reader has its own unit tests, one case per recognised
+form:
 
 ```
+python3 tests/citations/test_citations_module.py
 python3 tests/citations/test_check_citations.py
 ```
 
-The same command runs in the `corpus check` workflow.
+Both commands run in the `corpus check` workflow.
 
 ### Measured on real documents (2026-12-07)
 
@@ -178,27 +213,37 @@ The text was extracted with pypdf 7.3.0, page by page; the `.txt` files are
 committed so the run does not need a PDF library. `tests/fixtures/diagnosis.md`
 explains every error line by line.
 
-| Document | References | `ok` | `article missing` | `paragraph missing` | Exit |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| WTO, US - Gasoline (WT/DS2/9) | 46 | 41 | 0 | 5 | 1 |
-| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 1 |
-| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 136 | 82 | 1 | 53 | 1 |
-| **Total** | **185** | **125** | **1** | **59** | |
+| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 1 |
+| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 |
+| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 1 |
+| **Total** | **231** | **171** | **1** | **59** | **4** | |
 
-The first run, before the period-form fix, found 6 and 54 paragraph missing in
-the WTO and Spain documents. The two extra rows were footnote numbers read as
-paragraphs. The remaining errors are not defects in the documents or in the
-corpus: they are citations to other instruments (the DSU, the TBT Agreement,
-the ICSID Convention, the Energy Charter Treaty, the TFEU, the Vienna
-Convention on Diplomatic Relations 1961 and the Hague Rules) that the checker
-reads as citations to this corpus. The `ok` column is contaminated in the same
-way, so the table measures the checker, not the documents.
+The previous measurement with the old split readers was 185 references,
+125 `ok`, 1 article missing and 59 paragraph missing. The shared reader adds 46
+citations the old checker never saw: plural `articles` lists and ranges
+(`articles 53 to 55`, `articles 31 and 32`), a paragraph per list item
+(`Articles 2.1 and 2.2`) and line-split article tokens. Four headings move to
+the separate excluded list. The error count is unchanged: the extra citations
+are mostly to other instruments, so they are `ok` false positives, not new
+errors.
+
+The remaining errors are not defects in the documents or in the corpus: they
+are citations to other instruments (the DSU, the TBT Agreement, the ICSID
+Convention, the Energy Charter Treaty, the TFEU, the Vienna Convention on
+Diplomatic Relations 1961 and the Hague Rules) that the checker reads as
+citations to this corpus. The `ok` column is contaminated in the same way, so
+the table measures the checker, not the documents. `build_crossrefs.py` still
+finds 60 references across 22 articles with 0 invalid.
 
 ## build_crossrefs.py
 
 The treaty cites itself constantly: article 41 refers to article 62, article 53
 to article 64. This tool records those internal references, with the sentence
-that contains each one, so a brief can check where an article is cited.
+that contains each one, so a brief can check where an article is cited. The
+citation forms are read by `tools/citations.py`, shared with
+`check_citations.py`, so the two tools cannot disagree.
 
 ### Usage
 
@@ -220,6 +265,8 @@ The site page `site/crossrefs.html` is generated from this JSON by
 | List | `articles 51, 52 and 53` |
 | Article with paragraph | `article 7, paragraph 2` |
 | Paragraph before article | `paragraph 3 of article 65` |
+| Several paragraphs before article | `paragraphs 2 or 3 of article 65` |
+| A paragraph per list item | `articles 31(1) and 32(2)` |
 | Continuation | `article 53 or 64` |
 
 Rules that keep the reading literal:
@@ -231,11 +278,12 @@ Rules that keep the reading literal:
   own paragraph (article 69: "articles 49, 50, 51 or 52, paragraph 2 does not
   apply"), so it is not attached to each target.
 - References qualified as `of the Charter` are references to the Charter of the
-  United Nations, not to this Convention, and are not recorded.
+  United Nations, not to this Convention; the shared reader skips them.
 - The article heading ("Article 41.") is the unit naming itself, not a
-  cross-reference; it is skipped.
-- Sub-paragraph letters are not recorded: `article 77, paragraph (e)` is a
-  reference to article 77 without a paragraph.
+  cross-reference; it is skipped. References in the heading title are still
+  recorded (article 67 cites article 65 in its title).
+- Sub-paragraph letters are read but not written to the JSON: `article 77,
+  paragraph (e)` is a reference to article 77 without a paragraph.
 
 ### Output
 

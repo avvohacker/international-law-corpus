@@ -1,6 +1,7 @@
 # Citation check on three public documents
 
-Measured on 2026-12-07 with `tools/check_citations.py` against
+Measured on 2026-12-07 with the shared reader in `tools/citations.py`, used by
+both `check_citations.py` and `build_crossrefs.py`, against
 `vienna-1969/units.jsonl` (87 units: articles 1 to 85, the preamble and the
 annex). The three documents, their source URLs and both SHA-256 digests (PDF
 and extracted text) are in `sources.json` in this directory.
@@ -17,14 +18,25 @@ python3 tools/check_citations.py tests/fixtures/uksc-fimbank-2024.txt
 python3 tools/check_citations.py tests/fixtures/uksc-spain-2026.txt
 ```
 
-## First run, before the parser fix
+## Measurement
 
-| Document | References | `ok` | `article missing` | `paragraph missing` | Exit |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| WTO, US - Gasoline (WT/DS2/9) | 46 | 40 | 0 | 6 | 1 |
-| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 1 |
-| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 136 | 81 | 1 | 54 | 1 |
-| **Total** | **185** | **123** | **1** | **61** | |
+| Document | References | `ok` | `article missing` | `paragraph missing` | Excluded as heading | Exit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| WTO, US - Gasoline (WT/DS2/9) | 47 | 42 | 0 | 5 | 1 | 1 |
+| UKSC, Fimbank v KCH Shipping ([2024] UKSC 38) | 3 | 2 | 0 | 1 | 0 | 1 |
+| UKSC, Spain v Infrastructure Services ([2026] UKSC 9) | 181 | 127 | 1 | 53 | 3 | 1 |
+| **Total** | **231** | **171** | **1** | **59** | **4** | |
+
+The previous measurement, with the two separate readers, was 185 references,
+125 `ok`, 1 article missing and 59 paragraph missing. The shared reader adds 46
+citations the old checker never saw: plural `articles` lists and ranges
+(`articles 53 to 55`, `articles 31 and 32`, `articles 50 to 52`), a paragraph
+per list item (`Articles 2.1 and 2.2`, `articles 54(3) and 55`) and line-split
+article tokens. Four headings move to the separate excluded list. The error
+count is unchanged at 60 (1 article missing + 59 paragraph missing).
+
+`corpus/crossrefs.json` is unchanged: 60 references across 22 articles, 0
+invalid.
 
 Every error was read in its context. The tables below give one row per
 reference. Three causes are kept apart:
@@ -44,7 +56,6 @@ reference. Three causes are kept apart:
 | 2322 | `Article 2.5` | paragraph missing | TBT Agreement art. 2(5) | recogniser: other instrument |
 | 2505 | `Article 15.2` | paragraph missing | DSU art. 15(2) | recogniser: other instrument |
 | 2606 | `Article 3.2` | paragraph missing | DSU art. 3(2) | recogniser: other instrument |
-| 2653 | `Art. 31. 26` | paragraph missing | VCLT art. 31; 26 is the next footnote number | recogniser: footnote number |
 
 The four DSU rows are correct citations to Article 3(2) and Article 15(2) of
 the Dispute Settlement Understanding; the TBT row is a correct citation to
@@ -54,11 +65,8 @@ Convention article. VCLT articles 3 and 15 are single blocks, so a paragraph is
 reported missing; VCLT article 2 has two paragraphs, so 2(5) is out of range.
 The documents are right; the checker is wrong.
 
-The last row is a different recogniser defect. The report prints
-`25Vienna Convention on the Law of Treaties, Art. 31.` at the end of footnote
-25, and the next line starts with `26L/3464...`, footnote 26. The dot form
-crossed the line break and read paragraph 26. The citation to article 31 is
-correct, and so is the footnote numbering.
+`ARTICLE 31` at line 495 is the heading of the Vienna Convention text quoted by
+the report. It is listed as excluded, not as a citation.
 
 ## UKSC, Fimbank v KCH Shipping ([2024] UKSC 38)
 
@@ -89,10 +97,8 @@ block, so the checker reports article 3(4) missing. The document is right.
 | 255 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 426 | `Article 27(1)` | paragraph missing | ICSID Convention art. 27(1) | recogniser: other instrument |
 | 459 | `Article 53 (1)` | paragraph missing | ICSID Convention art. 53(1) | recogniser: other instrument |
-| 469 | `Article 54 (1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 518 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 645 | `article 32(2)` | paragraph missing | Vienna Convention on Diplomatic Relations 1961 art. 32(2) | recogniser: other instrument |
-| 1085 | `article 31. 77` | paragraph missing | VCLT art. 31; 77 is the next paragraph number | recogniser: footnote number |
 | 1116 | `Article 53(1)` | paragraph missing | ICSID Convention art. 53(1) | recogniser: other instrument |
 | 1128 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 1134 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
@@ -100,6 +106,7 @@ block, so the checker reports article 3(4) missing. The document is right.
 | 1145 | `article 54(2)` | paragraph missing | ICSID Convention art. 54(2) | recogniser: other instrument |
 | 1157 | `article 54(3)` | paragraph missing | ICSID Convention art. 54(3) | recogniser: other instrument |
 | 1176 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
+| 1177 | `articles 54(3) and 55` | paragraph missing | ICSID Convention art. 54(3) | recogniser: other instrument |
 | 1188 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 1195 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 1197 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
@@ -132,15 +139,13 @@ block, so the checker reports article 3(4) missing. The document is right.
 | 1857 | `Article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 | 1865 | `article 54(1)` | paragraph missing | ICSID Convention art. 54(1) | recogniser: other instrument |
 
-The 55 rows are all citations to other instruments:
+The 54 rows are all citations to other instruments:
 
 - 50 are the ICSID Convention: articles 27(1), 49(2), 53(1), 54(1), 54(2) and
   54(3).
 - 2 are the Energy Charter Treaty: articles 10(1) and 10(2).
 - 1 is the Treaty on the Functioning of the European Union: article 344.
 - 1 is the Vienna Convention on Diplomatic Relations 1961: article 32(2).
-- 1 is the footnote number after a reference to VCLT article 31: the judgment
-  ends a sentence with `article 31.` and the next paragraph starts with `77.`.
 
 The ICSID article 54(1) rows are the bulk of the table because the judgment is
 about recognition and enforcement of ICSID awards: the provision is cited
@@ -150,8 +155,9 @@ blocks, so the cited paragraphs are reported missing; article 344 is outside
 the corpus range 1..85, so it is reported as an article missing. None of these
 is a document error and none is corpus damage.
 
-The judgment also cites VCLT articles 31, 32 and 17(1) correctly; those rows
-are `ok`.
+The three headings `Article 54`, `Article 55` and `Article 32` are now in the
+excluded list. They were previously counted as `ok` citations to articles that
+happen to exist in the corpus.
 
 ## Causes, counted
 
@@ -159,16 +165,13 @@ are `ok`.
 | --- | ---: |
 | document | 0 |
 | recogniser: other instrument | 60 |
-| recogniser: footnote number | 2 |
+| recogniser: footnote number | 0 |
 | corpus | 0 |
-| **Total** | **62** |
+| **Total** | **60** |
 
-The two footnote rows are the same parser defect: the period form
-`article N. M` allowed a newline between the period and the number. A separate
-commit keeps that form on one line, so a footnote or paragraph number on the
-next line is no longer read as a paragraph. After that change the two rows are
-`ok`; the remaining 60 rows are still other-instrument citations, because
-instrument attribution is a different problem.
+The two footnote rows of the previous run (WTO `Art. 31.` followed by `26`, and
+Spain `article 31.` followed by `77.`) are now read as article 31 and are `ok`;
+they are no longer errors. The period form stays on one line.
 
 ## The corpus is intact
 
@@ -184,13 +187,14 @@ The `ok` column is also contaminated, because the checker cannot tell which
 instrument a bare article number belongs to:
 
 - WTO: `Article 16` is Article 16 of the DSU; `Article 2.1`, `Article 2.2`,
-  `Article 12` and `Article 14.1` are TBT Agreement provisions; `ARTICLE 31` is
-  the heading of the Vienna Convention text quoted by the report, not a fresh
-  citation.
+  `Article 12` and `Article 14.1` are TBT Agreement provisions; `Articles 2.1
+  and 2.2` is the new list form.
 - Spain: `article 26` is the ECT, `Article 55` and `article 41(2)` are the
   ICSID Convention, `article 7(1)` is the UN Convention on Jurisdictional
-  Immunities of States. The genuine VCLT rows are `article 17(1)`, `Article 31`
-  and `Article 32`.
+  Immunities of States. The ranges `articles 50 to 52` and `articles 53 to 55`
+  are ICSID and are `ok` only because the Vienna Convention has those article
+  numbers. The genuine VCLT rows are `article 17(1)`, `Article 31`, `Article 32`
+  and `articles 31 and 32`.
 - Fimbank: `article 31.1` and `article 32` are genuine VCLT citations.
 
 On these documents the tool therefore cannot count Vienna Convention citations
