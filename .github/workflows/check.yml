@@ -53,6 +53,10 @@ jobs:
         run: |
           python tests/snapshot/test_snapshot_diff.py
 
+      - name: check the check_nature tests
+        run: |
+          python tests/check_nature/test_check_nature.py
+
       - name: check the generated site is current
         run: |
           python tools/build_site.py --check

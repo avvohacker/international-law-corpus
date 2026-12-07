@@ -640,8 +640,9 @@ def _build_method_page(manifest: dict) -> str:
     <a href="provenance.html">Provenance</a>. Known scan defects that are
     reproduced rather than corrected are recorded on
     <a href="text-defects.html">Text defects</a>.</p>
-    <p><code>tools/check_nature.py</code> fails if a generated page cites a
-    non-binding instrument without the recorded nature phrase.</p>
+    <p>The recorded nature of a non-binding instrument is part of the page
+    model; tools/check_nature.py fails if it is missing on a page that cites
+    the instrument.</p>
     <h2>Instruments</h2>
     <table>
       <tbody>
@@ -2387,9 +2388,14 @@ def _write_file(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def _instrument_nature_pending(manifest: dict) -> list[tuple[list[str], str]]:
-    """Return [(tokens, nature)] for every non-binding instrument that has
-    a recorded nature."""
+def _emit_nature_notices(html: str, manifest: dict) -> str:
+    """Insert the recorded nature of non-binding instruments into an HTML
+    string, for every non-binding instrument the string mentions (by id or
+    label) but does not already contain the nature phrase.
+
+    The check for this lives in tools/check_nature.py: a page that cites a
+    non-binding instrument must contain the recorded nature phrase.
+    """
     pending = []
     for inst in manifest.get("instruments", []):
         source = inst.get("source", {}) or {}
@@ -2400,18 +2406,6 @@ def _instrument_nature_pending(manifest: dict) -> list[tuple[list[str], str]]:
             continue
         tokens = [inst.get("instrument", ""), inst.get("label", "")]
         pending.append((tokens, nature))
-    return pending
-
-
-def _apply_instrument_natures_to_html(html: str, manifest: dict) -> str:
-    """Insert the recorded nature of non-binding instruments into an HTML
-    string, for every non-binding instrument the string mentions (by id or
-    label) but does not already contain the nature phrase.
-
-    The check for this lives in tools/check_nature.py: a page that cites a
-    non-binding instrument must contain the recorded nature phrase.
-    """
-    pending = _instrument_nature_pending(manifest)
     if not pending:
         return html
     notes = []
@@ -2431,14 +2425,6 @@ def _apply_instrument_natures_to_html(html: str, manifest: dict) -> str:
     if idx == -1:
         return html
     return html[:idx] + block + html[idx:]
-
-
-def _apply_instrument_natures(site_dir: Path, manifest: dict) -> None:
-    for path in sorted(site_dir.rglob("*.html")):
-        html = path.read_text(encoding="utf-8")
-        new_html = _apply_instrument_natures_to_html(html, manifest)
-        if new_html != html:
-            path.write_text(new_html, encoding="utf-8")
 
 
 def _check_filename_collisions(instruments: list[dict]) -> list[str]:
@@ -2582,8 +2568,16 @@ def build() -> dict:
             summary["pages"].append(f"{slug}/{filename}")
 
     # Pages that mention a non-binding instrument must also state its
-    # recorded nature (checked by tools/check_nature.py).
-    _apply_instrument_natures(SITE_DIR, manifest)
+    # recorded nature (checked by tools/check_nature.py). The notice is
+    # part of the built page content.
+    for rel in summary["pages"]:
+        path = SITE_DIR / rel
+        if not path.is_file():
+            continue
+        html = path.read_text(encoding="utf-8")
+        new_html = _emit_nature_notices(html, manifest)
+        if new_html != html:
+            path.write_text(new_html, encoding="utf-8")
 
     return summary
 
@@ -2599,7 +2593,7 @@ def check() -> list[str]:
 
     def expected_with_natures(content: str) -> str:
         """Apply the non-binding instrument nature pass to a page content."""
-        return _apply_instrument_natures_to_html(content, manifest)
+        return _emit_nature_notices(content, manifest)
 
     # Build in memory and compare against committed files
     style_expected = _build_style()
