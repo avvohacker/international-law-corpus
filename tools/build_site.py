@@ -849,7 +849,7 @@ def _build_citing_page(manifest: dict) -> str:
 </head>
 <body>
   <main>
-    <h1>How to cite the Vienna Convention on the Law of Treaties</h1>
+    <h1>How to cite the Vienna Convention on the Law of Treaties (1969)</h1>
     <p class="lede">This page is for a reader who needs to cite the Convention
     in a brief or a judgment and wants to be sure what the reference says and
     where the text is. It explains the reference, the address of a paragraph,
@@ -857,6 +857,9 @@ def _build_citing_page(manifest: dict) -> str:
     <p>The Convention was concluded at Vienna on 23 May 1969 and entered into
     force on 27 January 1980. The source citation printed on every article
     page is: {html_escape(source_citation)}</p>
+    <p>The citation order convention: the full title with the year is used
+    at the first mention of each instrument on a page; the short form is
+    used for subsequent mentions.</p>
 
     <h2>The reference</h2>
     <p>Use the treaty name and year, then <code>art.</code>, the article
@@ -1340,6 +1343,9 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
         )
     classification_body = "\n".join(classification_rows)
 
+    instrument_labels = " and ".join(
+        html_escape(inst["label"]) for inst in manifest.get("instruments", [])
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1352,8 +1358,9 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
   <main>
     <h1>Provenance</h1>
     <p class="lede">This page records where every byte of the corpus comes
-    from and how to check it without trusting this site. The source PDF is not
-    committed; the hashes and the commands below are the check.</p>
+    from and how to check it without trusting this site. The instruments
+    are {instrument_labels}. The source PDF is not committed; the hashes
+    and the commands below are the check.</p>
     <p>Known scan defects are recorded on
     <a href="text-defects.html">Text defects</a>. They are not corrected in the
     corpus; the table gives the exact stored text and the probable reading.</p>
@@ -2243,8 +2250,9 @@ def _build_changelog_page() -> str:
   <main>
     <h1>Changelog</h1>
     <p class="lede">Commits that changed
-    <code>vienna-1969/units.jsonl</code>, newest first. Each entry gives the
-    full commit hash and the first line of the commit message.</p>
+    Vienna Convention on the Law of Treaties (1969), the
+    <code>vienna-1969/units.jsonl</code> file, newest first. Each entry gives
+    the full commit hash and the first line of the commit message.</p>
     <ul class="changelog">
 {body}
     </ul>
