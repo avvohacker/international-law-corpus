@@ -32,7 +32,7 @@
       "label": "Draft Articles on Responsibility of States for Internationally Wrongful Acts (2001)",
       "path": "state-responsibility-2001/units.jsonl",
       "expected_units": 59,
-      "sha256": "e222280be7a0051c735888473e80e2b5bbec7b016052a33d2a603abfe0c69d88",
+      "sha256": "dc04b875f439dc8a89430096015393ce5055410b2a3b3e095e96cf23806db459",
       "source": {
         "url": "https://legal.un.org/ilc/texts/instruments/english/draft_articles/9_6_2001.pdf",
         "sha256": "1052e509f6b9c501c4cd758f4408afe2e4ccd9302b57a096db87612baa4d03be",
@@ -43,7 +43,7 @@
         "authentic_texts": ["English"],
         "concluded": "53rd session, 2001 (Commission adoption)",
         "entry_into_force": "Not applicable (draft articles, not a treaty)",
-        "binding": "non-binding text"
+        "binding": "ilc text"
       },
       "extraction_date": "2026-12-07",
       "extractor": "state-responsibility-2001/extract.py (PyMuPDF 2.2.0)",

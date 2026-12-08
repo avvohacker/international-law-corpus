@@ -42,6 +42,19 @@ REQUIRED_SOURCE_FIELDS = {
     "authentic_texts": list,
     "concluded": str,
     "entry_into_force": str,
+    "binding": str,
+}
+
+# Allowed values for source.binding.
+ALLOWED_BINDINGS = {
+    "treaty in force",
+    "treaty not in force",
+    "un general assembly resolution",
+    "ilc text",
+    "eu regulation",
+    "eu directive",
+    "soft law",
+    "unclassified",
 }
 
 # Control characters that are NOT allowed in text.
@@ -199,6 +212,13 @@ def validate_record(record: dict, line_no: int, path: Path) -> list[str]:
                     f"line {line_no}: field 'source.sha256' must be a 64-character "
                     f"hex string, got {sha!r}"
                 )
+        # binding must be one of the allowed values
+        binding = source.get("binding")
+        if isinstance(binding, str) and binding not in ALLOWED_BINDINGS:
+            errs.append(
+                f"line {line_no}: field 'source.binding' value {binding!r} "
+                f"is not allowed (expected one of: {', '.join(sorted(ALLOWED_BINDINGS))})"
+            )
 
     return errs
 

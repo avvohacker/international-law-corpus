@@ -1326,6 +1326,20 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
         )
     instruments_body = "\n".join(instruments_rows)
 
+    classification_rows = []
+    for inst in manifest.get("instruments", []):
+        source = inst.get("source", {}) or {}
+        binding = source.get("binding", "")
+        has_nature = bool(source.get("nature", ""))
+        classification_rows.append(
+            f"""        <tr>
+          <td>{html_escape(inst.get('instrument', ''))}</td>
+          <td>{html_escape(binding)}</td>
+          <td>{'yes' if has_nature else 'no'}</td>
+        </tr>"""
+        )
+    classification_body = "\n".join(classification_rows)
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1385,6 +1399,22 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
       </thead>
       <tbody>
 {instruments_body}
+      </tbody>
+    </table>
+    <h2>Sources and classification</h2>
+    <p>Each corpus source is classified by its binding value in the
+    manifest (<code>corpus/manifest.json</code>). A non-binding source
+    has binding <code>un general assembly resolution</code>,
+    <code>ilc text</code>, <code>soft law</code or
+    <code>unclassified</code>; every other allowed binding value is
+    binding. A non-binding source must record a nature: the check
+    <code>tools/check_nature.py</code> fails if it does not.</p>
+    <table>
+      <thead>
+        <tr><th>Instrument</th><th>Binding</th><th>Nature recorded</th></tr>
+      </thead>
+      <tbody>
+{classification_body}
       </tbody>
     </table>
     <p>The source PDF is deliberately not stored in the repository. The
@@ -2388,6 +2418,16 @@ def _write_file(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+# Binding values that mark a corpus source as non-binding. Any other
+# allowed binding value is binding.
+NON_BINDING_BINDINGS = {
+    "un general assembly resolution",
+    "ilc text",
+    "soft law",
+    "unclassified",
+}
+
+
 def _emit_nature_notices(html: str, manifest: dict) -> str:
     """Insert the recorded nature of non-binding instruments into an HTML
     string, for every non-binding instrument the string mentions (by id or
@@ -2399,7 +2439,7 @@ def _emit_nature_notices(html: str, manifest: dict) -> str:
     pending = []
     for inst in manifest.get("instruments", []):
         source = inst.get("source", {}) or {}
-        if source.get("binding") != "non-binding text":
+        if source.get("binding") not in NON_BINDING_BINDINGS:
             continue
         nature = source.get("nature", "")
         if not nature:
