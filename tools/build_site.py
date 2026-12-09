@@ -2134,7 +2134,7 @@ def _build_search_page(data_files: dict[str, str]) -> str:
         "aliases": aliases,
     }
     index_json = json.dumps(
-        index, ensure_ascii=False, separators=(",", ":")
+        index, ensure_ascii=False, separators=(",", ":"), sort_keys=True
     ).replace("</", "<\\/")
     label_list = ", ".join(html_escape(l) for l in instruments)
     unit_count = len(units)
