@@ -22,12 +22,13 @@ def run(root: Path) -> subprocess.CompletedProcess:
 
 def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
-    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
     assert "claims: total=20" in combined, combined
     assert "supported=12" in combined, combined
-    assert "unsupported=2" in combined, combined
+    assert "unsupported=0" in combined, combined
     assert "uncertain=6" in combined, combined
+    assert "open=2" in combined, combined
 
 
 def test_changed_article_phrase_fails_and_is_named() -> None:

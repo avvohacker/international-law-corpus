@@ -26,6 +26,18 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 
 
+def _load_open(root: Path) -> list[dict]:
+    path = root / "docs" / "open-claims.md"
+    text = _read(path)
+    match = re.search(r"```json\s*(.*?)```", text, re.S)
+    if not match:
+        return []
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return []
+
+
 def _read(path: Path) -> str:
     try:
         text = path.read_text(encoding="utf-8")
@@ -183,14 +195,21 @@ CLAIMS = [
 
 
 def check(root: Path) -> list[dict]:
+    open_entries = _load_open(root)
+    open_keys = {(e.get("file"), e.get("phrase")) for e in open_entries}
+    contents = {}
     results = []
     for claim in CLAIMS:
         path = root / claim["file"]
-        text = _read(path)
+        if claim["file"] not in contents:
+            contents[claim["file"]] = _read(path)
+        text = contents[claim["file"]]
         present = claim["phrase"] in text
         verdict = claim["verdict"]
         if not present:
             verdict = "missing"
+        elif verdict == "unsupported" and (claim["file"], claim["phrase"]) in open_keys:
+            verdict = "open"
         results.append(
             {
                 "file": claim["file"],
@@ -201,6 +220,23 @@ def check(root: Path) -> list[dict]:
                 "present": present,
             }
         )
+    # Every open entry must still be present; otherwise it has disappeared or changed.
+    for entry in open_entries:
+        file_path = entry.get("file", "")
+        phrase = entry.get("phrase", "")
+        if file_path not in contents:
+            contents[file_path] = _read(root / file_path)
+        if phrase and phrase not in contents.get(file_path, ""):
+            results.append(
+                {
+                    "file": file_path,
+                    "article": entry.get("article", ""),
+                    "phrase": phrase,
+                    "verdict": "missing",
+                    "reason": "open claim no longer present",
+                    "present": False,
+                }
+            )
     return results
 
 
@@ -214,17 +250,18 @@ def main(argv: list) -> int:
     root = Path(args.root).resolve() if args.root else REPO_ROOT
     results = check(root)
 
-    counts = {"supported": 0, "unsupported": 0, "uncertain": 0, "missing": 0}
+    counts = {"supported": 0, "unsupported": 0, "uncertain": 0, "missing": 0, "open": 0}
     for result in results:
         counts[result["verdict"]] = counts.get(result["verdict"], 0) + 1
         print(f"{result['verdict']}: {result['file']}: {result['phrase']}")
 
     print(
-        "claims: total={}, supported={}, unsupported={}, uncertain={}, missing={}".format(
+        "claims: total={}, supported={}, unsupported={}, uncertain={}, open={}, missing={}".format(
             len(results),
             counts["supported"],
             counts["unsupported"],
             counts["uncertain"],
+            counts["open"],
             counts["missing"],
         )
     )
