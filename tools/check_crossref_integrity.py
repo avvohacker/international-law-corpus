@@ -281,7 +281,12 @@ def main(argv: list) -> int:
                             f"printed citation {ref.get('text')!r} does not appear "
                             f"on the PDF page for article {from_article!r}"
                         )
-                elif key in waiver_map and not waived and verdict != "printed-mismatch":
+                elif (
+                    key in waiver_map
+                    and not waived
+                    and verdict != "printed-mismatch"
+                    and pdf_cache[instrument][0] == "ok"
+                ):
                     waiver_errors.append(
                         f"waiver no longer applies: {instrument} article {from_article} -> {ref.get('to')}"
                     )

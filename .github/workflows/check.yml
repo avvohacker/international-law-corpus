@@ -29,6 +29,12 @@ jobs:
         run: |
           python -m pip install --quiet pymupdf
 
+      - name: report tool versions
+        run: |
+          python --version
+          python -c "import pymupdf; print('pymupdf', pymupdf.__doc__.splitlines()[0])"
+          git --version
+
       - name: validate corpus schema and manifest
         run: |
           python tools/validate.py corpus/manifest.json
@@ -112,6 +118,18 @@ jobs:
       - name: check site links and reachability
         run: |
           python tools/check_site.py --check
+
+      - name: check search quality
+        run: |
+          python tools/check_search_quality.py --check
+
+      - name: run the citation resolution tests
+        run: |
+          python tests/citation_resolution/test_check_citation_resolution.py
+
+      - name: check citation resolution
+        run: |
+          python tools/check_citation_resolution.py --check
 
       - name: run the rendered content tests
         run: |

@@ -5,7 +5,7 @@ Treaties (1969), done at Vienna on 23 May 1969, entered into force 27 January 19
 (UNTS No. 18232, vol. 1155, p. 331), split into 87 JSONL units — preamble, Articles 1–85,
 and the Annex — each with full text and a source descriptor (URL + SHA-256).
 
-**What is there:** `units.jsonl` (87 units, 61,467 characters of treaty text) and
+**What is there:** `units.jsonl` (87 units, 61,477 characters of treaty text) and
 `SPEC.md` (schema, citation convention, exclusions, extraction notes).
 **What is missing:** reservations and declarations (UNTS vol. 1155, pp. 496, 501),
 the 1986 State–international-organization Convention, and the other authentic-language

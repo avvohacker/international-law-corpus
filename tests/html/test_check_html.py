@@ -24,7 +24,7 @@ def test_real_html_valid() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "valida=156" in combined, combined
+    assert "valida=157" in combined, combined
 
 
 def test_removed_closing_tag_fails_and_names_page() -> None:

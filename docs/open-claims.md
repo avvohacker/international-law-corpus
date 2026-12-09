@@ -13,13 +13,6 @@ make it fail.
     "phrase": "Entry into force 27 January 1980 (article 84(1))",
     "article": "84",
     "article_says": "Article 84(1) provides that the Convention enters into force on the thirtieth day following the deposit of the thirty-fifth instrument of ratification or accession; it does not state the date 27 January 1980."
-  },
-  {
-    "file": "site/text-defects.html",
-    "line": 84,
-    "phrase": "The cross-reference is to article 30(4)(b).",
-    "article": "40",
-    "article_says": "The stored text of article 40(4) reads 'article 30, paragraph 4(6)'; it does not read 4(b)."
   }
 ]
 ```

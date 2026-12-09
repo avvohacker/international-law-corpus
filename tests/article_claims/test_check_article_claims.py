@@ -24,11 +24,11 @@ def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "claims: total=20" in combined, combined
-    assert "supported=12" in combined, combined
+    assert "claims: total=8" in combined, combined
+    assert "supported=7" in combined, combined
     assert "unsupported=0" in combined, combined
-    assert "uncertain=6" in combined, combined
-    assert "open=2" in combined, combined
+    assert "uncertain=0" in combined, combined
+    assert "open=1" in combined, combined
 
 
 def test_changed_article_phrase_fails_and_is_named() -> None:

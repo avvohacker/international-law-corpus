@@ -70,7 +70,7 @@ def test_good_file_is_all_ok() -> None:
         "errors": 0,
         "warnings": 5,
         "warnings_certain": 5,
-        "warnings_inferred": 5,
+        "warnings_inferred": 0,
     }, summary
     assert set(states(result)) == {"ok"}, states(result)
     assert payload(result)["warnings"], "art. 41 references must warn"
@@ -161,9 +161,9 @@ def test_heading_is_excluded_and_ranges_expand() -> None:
         "paragraph_missing": 0,
         "excluded_headings": 1,
         "errors": 0,
-        "warnings": 3,
+        "warnings": 2,
         "warnings_certain": 2,
-        "warnings_inferred": 2,
+        "warnings_inferred": 0,
     }, payload_["summary"]
     assert [reference["article"] for reference in payload_["references"]] == [
         "41",
@@ -188,7 +188,7 @@ def test_text_defect_warning_for_certain_article() -> None:
     assert result.returncode == 0, result.stdout + result.stderr
     payload_ = payload(result)
     warnings = payload_["warnings"]
-    assert len(warnings) == 2, warnings
+    assert len(warnings) == 1, warnings
     by_article = {warning["article"]: warning for warning in warnings}
     certain = by_article.get("66")
     assert certain is not None, warnings
@@ -196,14 +196,7 @@ def test_text_defect_warning_for_certain_article() -> None:
     assert certain["defect_type"] == "heading punctuation", certain
     assert certain["defect_status"] == "certain", certain
     assert certain["defects"][0]["status"] == "certain", certain
-    inferred = by_article.get("7")
-    assert inferred is not None and inferred["paragraph"] == 2, warnings
-    assert inferred["defect_status"] == "inferred", inferred
-    assert "6" not in by_article, warnings
-    assert all(
-        not (warning["article"] == "7" and warning["paragraph"] == 1)
-        for warning in warnings
-    ), warnings
+    assert "7" not in by_article, warnings
 
 
 def test_strict_defects_turns_warning_into_error() -> None:
@@ -215,7 +208,7 @@ def test_strict_defects_turns_warning_into_error() -> None:
     strict_summary = payload(strict)["summary"]
     assert normal_summary["errors"] == 0, normal_summary
     assert strict_summary["errors"] == 0, strict_summary
-    assert strict_summary["warnings"] == 2, strict_summary
+    assert strict_summary["warnings"] == 1, strict_summary
     assert payload(strict)["strict_defects"] is True
 
 

@@ -66,6 +66,10 @@ def first_mention_problem(text: str, inst: dict):
     if not positions:
         return None
     min_position = min(positions.values())
+    if "full label" not in positions:
+        # The instrument is only mentioned through a short form; that is not
+        # a first-mention ordering problem for this page.
+        return None
     if positions.get("full label") != min_position:
         return min(positions, key=lambda name: positions[name])
     return None

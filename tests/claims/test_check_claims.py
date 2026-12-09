@@ -24,8 +24,8 @@ def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "claims: total=20" in combined, combined
-    assert "true=16" in combined, combined
+    assert "claims: total=18" in combined, combined
+    assert "true=14" in combined, combined
     assert "stale=0" in combined, combined
     assert "unsupported=4" in combined, combined
 

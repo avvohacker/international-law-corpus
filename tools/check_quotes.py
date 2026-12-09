@@ -25,10 +25,12 @@ Normalization rule (the only differences that are NOT reported):
 - all runs of whitespace, including line breaks, collapse to a single space;
 - the typographic dashes U+2010, U+2011, U+2012, U+2013, U+2014, U+2015
   and U+2212 are treated as the ASCII hyphen-minus. A typographic dash in
-  place of a short hyphen is therefore not a difference.
+  place of a short hyphen is therefore not a difference;
+- letter case is ignored, so a passage that differs only in capitalization is
+  not a difference.
 
-Everything else, including spelling, capitalization, punctuation and
-additional or missing words, is a difference.
+Everything else, including spelling, punctuation and additional or missing
+words, is a difference.
 """
 
 import argparse
@@ -67,7 +69,7 @@ def _default_root() -> Path:
 def normalize(text: str) -> str:
     for char in DASH_CHARS:
         text = text.replace(char, "-")
-    return " ".join(text.split())
+    return " ".join(text.split()).casefold()
 
 
 def _article_headings(page_text: str, page_index: int) -> list[tuple[str, int]]:

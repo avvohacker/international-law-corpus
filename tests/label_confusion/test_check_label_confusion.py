@@ -24,8 +24,8 @@ def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "references: suspicious=1" in combined, combined
-    assert "open=1" in combined, combined
+    assert "references: suspicious=0" in combined, combined
+    assert "open=0" in combined, combined
     assert "defect=0" in combined, combined
     assert "unreviewed=0" in combined, combined
 
@@ -35,13 +35,13 @@ def test_changed_label_fails_and_is_named() -> None:
         root = Path(tmp) / "repo"
         (root / "vienna-1969").mkdir(parents=True)
         unit = (REPO_ROOT / "vienna-1969" / "units.jsonl").read_text(encoding="utf-8")
-        unit = unit.replace("paragraph 4(6)", "paragraph 4(7)")
+        unit = unit.replace("paragraph 4 (b)", "paragraph 4 (7)")
         (root / "vienna-1969" / "units.jsonl").write_text(unit, encoding="utf-8")
         result = run(root)
         assert result.returncode == 1, result.stdout + result.stderr
         combined = result.stdout + result.stderr
         assert "unreviewed" in combined, combined
-        assert "paragraph 4(7)" in combined, combined
+        assert "paragraph 4 (7)" in combined, combined
 
 
 def main() -> int:

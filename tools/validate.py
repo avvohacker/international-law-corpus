@@ -130,10 +130,12 @@ def validate_record(record: dict, line_no: int, path: Path) -> list[str]:
         return errs
 
     keys = set(record.keys())
-    expected = {"article", "text", "source", "consulted"}
-    if keys != expected:
-        extra = keys - expected
-        missing = expected - keys
+    required = {"article", "text", "source", "consulted"}
+    allowed_extra = {"correction"}
+    allowed = required | allowed_extra
+    if not required.issubset(keys) or keys - allowed:
+        missing = required - keys
+        extra = keys - allowed
         parts = []
         if missing:
             parts.append(f"missing keys: {sorted(missing)}")
