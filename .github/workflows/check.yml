@@ -161,6 +161,14 @@ jobs:
         run: |
           python tools/check_consulted.py --check
 
+      - name: run the published file tests
+        run: |
+          python tests/published/test_check_published.py
+
+      - name: check published files
+        run: |
+          python tools/check_published.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py
