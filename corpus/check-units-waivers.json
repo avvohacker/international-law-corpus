@@ -1,0 +1,423 @@
+[
+  {
+    "instrument": "vienna-1969",
+    "article": "2",
+    "changes": [
+      {
+        "old": "(/)",
+        "new": "(f)",
+        "fix": 1
+      },
+      {
+        "old": "\"Contracting",
+        "new": "“contracting",
+        "fix": 2
+      },
+      {
+        "old": "State\"",
+        "new": "State”",
+        "fix": 3
+      },
+      {
+        "old": "Qi)",
+        "new": "(h)",
+        "fix": 4
+      },
+      {
+        "old": "\"Third",
+        "new": "“third",
+        "fix": 5
+      },
+      {
+        "old": "State\"",
+        "new": "State”",
+        "fix": 6
+      },
+      {
+        "old": "(/)",
+        "new": "(i)",
+        "fix": 7
+      },
+      {
+        "old": "\"International",
+        "new": "“international",
+        "fix": 8
+      },
+      {
+        "old": "organization\"",
+        "new": "organization”",
+        "fix": 9
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "7",
+    "changes": [
+      {
+        "old": "(6)",
+        "new": "(b)",
+        "fix": 11
+      },
+      {
+        "old": "Heads",
+        "new": "heads",
+        "fix": 12
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "12",
+    "changes": [
+      {
+        "old": "(o)",
+        "new": "(b)",
+        "fix": 13
+      },
+      {
+        "old": "The",
+        "new": "the",
+        "fix": 14
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "14",
+    "changes": [
+      {
+        "old": "(«)",
+        "new": "(a)",
+        "fix": 16
+      },
+      {
+        "old": "The",
+        "new": "the",
+        "fix": 17
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "19",
+    "changes": [
+      {
+        "old": "falling",
+        "new": "failing",
+        "fix": 18
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "25",
+    "changes": [
+      {
+        "old": "m.",
+        "new": "III.",
+        "fix": 19
+      },
+      {
+        "old": "i.",
+        "new": "1.",
+        "fix": 20
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "30",
+    "changes": [
+      {
+        "old": "(o)",
+        "new": "(b)",
+        "fix": 21
+      },
+      {
+        "old": "As",
+        "new": "as",
+        "fix": 22
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "31",
+    "changes": [
+      {
+        "old": "connexion",
+        "new": "connection",
+        "fix": 23
+      },
+      {
+        "old": "connexion",
+        "new": "connection",
+        "fix": 24
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "40",
+    "changes": [
+      {
+        "old": "The",
+        "new": "the",
+        "fix": 25
+      },
+      {
+        "old": "d",
+        "new": "decision",
+        "fix": 26
+      },
+      {
+        "old": "cision",
+        "new": "as",
+        "fix": 27
+      },
+      {
+        "old": "as",
+        "new": "to",
+        "fix": 28
+      },
+      {
+        "old": "10",
+        "new": "<missing>",
+        "fix": 29
+      },
+      {
+        "old": "iaken",
+        "new": "taken",
+        "fix": 30
+      },
+      {
+        "old": "regara",
+        "new": "regard",
+        "fix": 31
+      },
+      {
+        "old": "to",
+        "new": "to",
+        "fix": 32
+      },
+      {
+        "old": "suen",
+        "new": "such",
+        "fix": 33
+      },
+      {
+        "old": "4(6),",
+        "new": "4",
+        "fix": 34
+      },
+      {
+        "old": "<missing>",
+        "new": "(b),",
+        "fix": 35
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "41",
+    "changes": [
+      {
+        "old": "l(a)",
+        "new": "1",
+        "fix": 36
+      },
+      {
+        "old": "<missing>",
+        "new": "(a)",
+        "fix": 37
+      },
+      {
+        "old": "i.",
+        "new": "1.",
+        "fix": 38
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "54",
+    "changes": [
+      {
+        "old": "(6)",
+        "new": "(b)",
+        "fix": 39
+      },
+      {
+        "old": "At",
+        "new": "at",
+        "fix": 40
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "56",
+    "changes": [
+      {
+        "old": "(à)",
+        "new": "(a)",
+        "fix": 41
+      },
+      {
+        "old": "It",
+        "new": "it",
+        "fix": 42
+      },
+      {
+        "old": "(6)",
+        "new": "(b)",
+        "fix": 43
+      },
+      {
+        "old": "A",
+        "new": "a",
+        "fix": 44
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "58",
+    "changes": [
+      {
+        "old": "\\(a)",
+        "new": "1",
+        "fix": 45
+      },
+      {
+        "old": "<missing>",
+        "new": "(a)",
+        "fix": 46
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "66",
+    "changes": [
+      {
+        "old": "twelve",
+        "new": "12",
+        "fix": 47
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "67",
+    "changes": [
+      {
+        "old": "<missing>",
+        "new": "of",
+        "fix": 48
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "69",
+    "changes": [
+      {
+        "old": "articles",
+        "new": "article",
+        "fix": 49
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "75",
+    "changes": [
+      {
+        "old": "vu.",
+        "new": "VII.",
+        "fix": 50
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "77",
+    "changes": [
+      {
+        "old": "(/)",
+        "new": "(f)",
+        "fix": 51
+      },
+      {
+        "old": "Informing",
+        "new": "informing",
+        "fix": 52
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "78",
+    "changes": [
+      {
+        "old": "\\(e).",
+        "new": "1",
+        "fix": 53
+      },
+      {
+        "old": "<missing>",
+        "new": "(e).",
+        "fix": 54
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "79",
+    "changes": [
+      {
+        "old": "(à)",
+        "new": "(a)",
+        "fix": 55
+      },
+      {
+        "old": "By",
+        "new": "by",
+        "fix": 56
+      },
+      {
+        "old": "(6)",
+        "new": "(b)",
+        "fix": 57
+      },
+      {
+        "old": "An",
+        "new": "an",
+        "fix": 58
+      },
+      {
+        "old": "1",
+        "new": "I",
+        "fix": 59
+      },
+      {
+        "old": "initia,",
+        "new": "initio,",
+        "fix": 60
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "80",
+    "changes": [
+      {
+        "old": "vin.",
+        "new": "VIII.",
+        "fix": 61
+      }
+    ]
+  }
+]

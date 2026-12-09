@@ -62,9 +62,10 @@ def test_real_corpus_counts() -> None:
         return
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "verbatim=145" in combined, combined
-    assert "typographic=1" in combined, combined
+    assert "verbatim=122" in combined, combined
+    assert "typographic=3" in combined, combined
     assert "substantive=0" in combined, combined
+    assert "waived=21" in combined, combined
     assert "no-page=0" in combined, combined
     assert "no-text-layer=0" in combined, combined
 

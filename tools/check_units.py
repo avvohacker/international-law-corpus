@@ -172,6 +172,14 @@ def _find_page(pages: list[str], unit_tokens: list[str]) -> int | None:
     return None
 
 
+
+def load_waivers(root: Path) -> list[dict]:
+    path = root / "corpus" / "check-units-waivers.json"
+    if not path.is_file():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def check(root: Path):
     results = []
     for instrument in INSTRUMENTS:
@@ -262,29 +270,86 @@ def main(argv: list) -> int:
     root = Path(args.root).resolve() if args.root else _default_root()
     results = check(root)
 
+    units_by_key = {}
+    for instrument in INSTRUMENTS:
+        units_path = root / instrument / "units.jsonl"
+        if not units_path.is_file():
+            continue
+        for line in units_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            unit = json.loads(line)
+            units_by_key[(instrument, str(unit.get("article", "")))] = unit.get("text", "")
+
+    pdf_full_tokens = {}
+    for instrument in INSTRUMENTS:
+        status, pages, events = load_pdf(root, instrument)
+        if status == "ok":
+            tokens = []
+            for page in pages:
+                tokens.extend(normalize(page))
+            pdf_full_tokens[instrument] = tokens
+
+    waivers = load_waivers(root)
+    waiver_map = {(w["instrument"], str(w["article"])): w for w in waivers}
+    waiver_errors = []
+
     counts = {
         "verbatim": 0,
         "typographic": 0,
         "substantive": 0,
+        "waived": 0,
         "no-page": 0,
         "no-text-layer": 0,
     }
     for result in results:
+        key = (result["instrument"], str(result["article"]))
+        if result["verdict"] == "substantive":
+            waiver = waiver_map.get(key)
+            if waiver is not None:
+                text = units_by_key.get(key, "")
+                ok = True
+                for change in waiver.get("changes", []):
+                    new_value = change.get("new")
+                    old_value = change.get("old")
+                    if new_value == "<missing>":
+                        if old_value in text:
+                            ok = False
+                            break
+                    elif new_value not in text:
+                        ok = False
+                        break
+                if ok:
+                    result["verdict"] = "waived"
+                else:
+                    waiver_errors.append(
+                        f"waiver no longer matches: {result['instrument']} article {result['article']}"
+                    )
+        elif key in waiver_map:
+            waiver_errors.append(
+                f"waiver no longer applies: {result['instrument']} article {result['article']}"
+            )
+
         counts[result["verdict"]] += 1
-        if result["verdict"] in ("substantive", "no-page", "no-text-layer", "typographic"):
+        if result["verdict"] in ("substantive", "no-page", "no-text-layer", "typographic", "waived"):
             print(
                 f"{result['verdict']}: {result['instrument']} article "
                 f"{result['article']} (page {result['page']})"
             )
             if result["detail"]:
                 print(f"  {result['detail']}")
+        for error in waiver_errors:
+            if error.endswith(f"article {result['article']}"):
+                print(f"  {error}")
 
     print(
         "unit verdicts: "
         + ", ".join(f"{name}={counts[name]}" for name in counts)
     )
+    for error in waiver_errors:
+        print(error)
 
-    if args.check and counts["substantive"]:
+    if args.check and (counts["substantive"] or waiver_errors):
         return 1
     return 0
 

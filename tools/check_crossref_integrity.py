@@ -57,6 +57,14 @@ def _default_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+
+def load_waivers(root: Path) -> list[dict]:
+    path = root / "corpus" / "check-crossref-integrity-waivers.json"
+    if not path.is_file():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def normalize(text: str) -> str:
     """Collapse line breaks and repeated spaces.
 
@@ -220,12 +228,19 @@ def main(argv: list) -> int:
     pdf_cache = {
         instrument: load_pdf(root, instrument) for instrument in INSTRUMENT_RANGES
     }
+    waivers = load_waivers(root)
+    waiver_map = {
+        (w["instrument"], str(w["from"]), str(w["to"]), w.get("text")): w
+        for w in waivers
+    }
+    waiver_errors = []
     failures = []
     total = 0
     invalid = 0
     verdict_counts = {
         "printed-ok": 0,
         "printed-mismatch": 0,
+        "waived": 0,
         "page-missing": 0,
         "no-text-layer": 0,
     }
@@ -242,6 +257,18 @@ def main(argv: list) -> int:
                 verdict = printed_verdict(
                     instrument, from_article, ref, pdf_cache[instrument]
                 )
+                waived = False
+                key = (instrument, str(from_article), str(ref.get("to")), ref.get("text"))
+                if verdict == "printed-mismatch" and key in waiver_map:
+                    waiver = waiver_map[key]
+                    text = ref.get("text")
+                    if text is not None and text in (unit_texts.get(from_article) or ""):
+                        waived = True
+                        verdict = "waived"
+                    else:
+                        waiver_errors.append(
+                            f"waiver no longer matches: {instrument} article {from_article} -> {ref.get('to')}"
+                        )
                 if verdict is not None:
                     verdict_counts[verdict] += 1
                 if verdict == "printed-mismatch":
@@ -254,6 +281,10 @@ def main(argv: list) -> int:
                             f"printed citation {ref.get('text')!r} does not appear "
                             f"on the PDF page for article {from_article!r}"
                         )
+                elif key in waiver_map and not waived and verdict != "printed-mismatch":
+                    waiver_errors.append(
+                        f"waiver no longer applies: {instrument} article {from_article} -> {ref.get('to')}"
+                    )
                 if problems:
                     invalid += 1
                     for problem in problems:
@@ -268,16 +299,12 @@ def main(argv: list) -> int:
         "printed-citation verdicts: "
         + ", ".join(f"{name}={verdict_counts[name]}" for name in verdict_counts)
     )
-    if failures:
-        print(
-            f"check_crossref_integrity: {invalid} of {total} "
-            "cross-references are invalid"
-        )
+    for error in waiver_errors:
+        print(error)
+    if failures or waiver_errors:
         return 1
-    print(f"check_crossref_integrity: all {total} cross-references are valid")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv[1:]))
-PY
