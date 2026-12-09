@@ -49,6 +49,14 @@ jobs:
         run: |
           python tools/check_crossref_integrity.py --check
 
+      - name: run the quote checker tests
+        run: |
+          python tests/quotes/test_check_quotes.py
+
+      - name: check quoted passages against their sources
+        run: |
+          python tools/check_quotes.py --check
+
       - name: check the corpus snapshot is current
         run: |
           python tools/snapshot.py --check
