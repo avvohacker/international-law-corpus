@@ -10,7 +10,7 @@ and the Annex — each with full text and a source descriptor (URL + SHA-256).
 **What is missing:** reservations and declarations (UNTS vol. 1155, pp. 496, 501),
 the 1986 State–international-organization Convention, and the other authentic-language
 texts (French, Chinese, Russian, Spanish) — each is a separate instrument or text.
-**How to reconstruct:** `bash build.sh` downloads the declared source PDF
+**How to reconstruct:** `bash vienna-1969/build.sh` downloads the declared source PDF
 (https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf,
 SHA-256 `7d5b98cc735797f6af66f53ba71894fc9b4f59931d3ba00e4229141fc5d0b14c`), verifies
 the hash, extracts the text with PyMuPDF, regenerates `units.jsonl`, and fails if the

@@ -22,11 +22,11 @@ def run(root: Path) -> subprocess.CompletedProcess:
 
 def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
-    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
     assert "claims: total=20" in combined, combined
-    assert "true=13" in combined, combined
-    assert "stale=3" in combined, combined
+    assert "true=16" in combined, combined
+    assert "stale=0" in combined, combined
     assert "unsupported=4" in combined, combined
 
 

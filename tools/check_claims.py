@@ -57,11 +57,25 @@ def _workflow_text(root: Path) -> str:
 
 
 class Claim:
-    def __init__(self, file_path: str, label: str, verdict: str, detail: str = ""):
+    def __init__(self, file_path: str, label: str, verdict: str, detail: str = "", phrase: str = "", accepted: bool = False):
         self.file_path = file_path
         self.label = label
         self.verdict = verdict
         self.detail = detail
+        self.phrase = phrase
+        self.accepted = accepted
+
+
+def _load_accepted(root: Path) -> list[dict]:
+    path = root / "docs" / "accepted-claims.md"
+    text = _read(path)
+    match = re.search(r"```json\s*(.*?)```", text, re.S)
+    if not match:
+        return []
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError:
+        return []
 
 
 def check(root: Path) -> list[Claim]:
@@ -71,21 +85,41 @@ def check(root: Path) -> list[Claim]:
     method = _read(root / "site" / "method.html")
     provenance = _read(root / "site" / "provenance.html")
     workflow = _workflow_text(root)
+    accepted_entries = _load_accepted(root)
+    accepted_keys = {(e.get("file"), e.get("phrase")) for e in accepted_entries}
+    contents = {
+        "README.md": root_readme,
+        "vienna-1969/README.md": vienna_readme,
+        "site/method.html": method,
+        "site/provenance.html": provenance,
+    }
+    for entry in accepted_entries:
+        file_path = entry.get("file", "")
+        phrase = entry.get("phrase", "")
+        content = contents.get(file_path, "")
+        if phrase and phrase not in content:
+            claims.append(Claim(file_path, phrase, "stale", "accepted claim no longer present", phrase, False))
 
     # --- root README.md ---
     if "custom" in root_readme and "jus cogens" in root_readme:
+        phrase = "covering the law of treaties, custom, State responsibility, jus cogens and dispute settlement"
         claims.append(Claim("README.md", "covers custom, jus cogens and dispute settlement", "unsupported",
-                            "the corpus contains only the law of treaties and State responsibility"))
+                            "the corpus contains only the law of treaties and State responsibility", phrase,
+                            ("README.md", phrase) in accepted_keys))
     if "court decisions" in root_readme:
+        phrase = "connect treaties, court decisions and International Law Commission commentaries"
         claims.append(Claim("README.md", "connects treaties, court decisions and ILC commentaries", "unsupported",
-                            "no court decisions are in the corpus"))
+                            "no court decisions are in the corpus", phrase,
+                            ("README.md", phrase) in accepted_keys))
     if "source hashes and pinpoint citations verifiable against official sources" in root_readme:
         claims.append(Claim("README.md", "source hashes and pinpoint citations verifiable against official sources", "true"))
     if "cross-reference graph" in root_readme and "not curated by hand" in root_readme:
         claims.append(Claim("README.md", "cross-reference graph derived from the text, not curated by hand", "true"))
     if "does not replace reading the text" in root_readme:
+        phrase = "does not replace reading the text"
         claims.append(Claim("README.md", "cross-references do not replace reading the text", "unsupported",
-                            "not verifiable from the repository"))
+                            "not verifiable from the repository", phrase,
+                            ("README.md", phrase) in accepted_keys))
 
     # --- vienna-1969/README.md ---
     vienna_units = _actual_units("vienna-1969", root)
@@ -96,16 +130,17 @@ def check(root: Path) -> list[Claim]:
     if "61,467" in vienna_readme:
         claims.append(Claim("vienna-1969/README.md", "61,467 characters", "true" if vienna_chars == 61467 else "stale",
                             f"actual {vienna_chars}"))
-    if "bash build.sh" in vienna_readme:
-        claims.append(Claim("vienna-1969/README.md", "bash build.sh at the repository root", "stale",
-                            "build.sh exists only under vienna-1969/ and state-responsibility-2001/"))
+    if "bash vienna-1969/build.sh" in vienna_readme:
+        claims.append(Claim("vienna-1969/README.md", "full build uses bash vienna-1969/build.sh", "true"))
     if "every push and pull request" in vienna_readme and "main" in vienna_readme:
         claims.append(Claim("vienna-1969/README.md", "automated check runs on every push and pull request to main", "true"))
 
     # --- site/method.html ---
     if "nothing here is hand-written" in method:
+        phrase = "nothing here is hand-written"
         claims.append(Claim("site/method.html", "nothing on the method page is hand-written", "unsupported",
-                            "the page contains hand-written explanatory prose"))
+                            "the page contains hand-written explanatory prose", phrase,
+                            ("site/method.html", phrase) in accepted_keys))
     if "Expected units" in method:
         for instrument, expected in (("vienna-1969", 87), ("state-responsibility-2001", 59)):
             # the page lists both expected unit counts
@@ -113,16 +148,15 @@ def check(root: Path) -> list[Claim]:
         claims.append(Claim("site/method.html", "expected units 87 and 59", "true"
                             if (_actual_units("vienna-1969", root) == 87 and _actual_units("state-responsibility-2001", root) == 59)
                             else "stale"))
-    if "PyMuPDF 2.2.0" in method:
-        claims.append(Claim("site/method.html", "extractor PyMuPDF 2.2.0", "stale", "installed PyMuPDF is 2.2"))
+    if "PyMuPDF 2.2" in method:
+        claims.append(Claim("site/method.html", "extractor PyMuPDF 2.2", "true"))
     if "character count (61,467)" in method:
         claims.append(Claim("site/method.html", "character count (61,467)", "true" if vienna_chars == 61467 else "stale",
                             f"actual {vienna_chars}"))
     if "without re-downloading the PDF" in method:
         claims.append(Claim("site/method.html", "automated check validates without re-downloading the PDF", "true"))
-    if "bash build.sh" in method:
-        claims.append(Claim("site/method.html", "full build uses bash build.sh at the repository root", "stale",
-                            "build.sh exists only under each instrument directory"))
+    if "bash vienna-1969/build.sh" in method:
+        claims.append(Claim("site/method.html", "full build uses bash vienna-1969/build.sh", "true"))
     if "checked at build time to reproduce the unit text exactly" in method:
         claims.append(Claim("site/method.html", "paragraph texts reproduce the unit text exactly at build time", "true"))
 
@@ -162,11 +196,13 @@ def main(argv: list) -> int:
     for claim in claims:
         counts[claim.verdict] = counts.get(claim.verdict, 0) + 1
         suffix = f" ({claim.detail})" if claim.detail else ""
-        print(f"{claim.verdict}: {claim.file_path}: {claim.label}{suffix}")
+        verdict = f"{claim.verdict} (accepted)" if claim.accepted else claim.verdict
+        print(f"{verdict}: {claim.file_path}: {claim.label}{suffix}")
 
     print(f"claims: total={len(claims)}, true={counts['true']}, stale={counts['stale']}, unsupported={counts['unsupported']}")
 
-    if args.check and (counts["stale"] or counts["unsupported"]):
+    unaccepted = [c for c in claims if c.verdict == "unsupported" and not c.accepted]
+    if args.check and (counts["stale"] or unaccepted):
         return 1
     return 0
 

@@ -150,7 +150,7 @@
       <li>The automated check (<code>.github/workflows/check.yml</code>) runs on
       every push and pull request to <code>main</code> and validates every
       JSONL against the schema and the manifest without re-downloading the PDF.</li>
-      <li>The full build (<code>bash build.sh</code>) is manual and downloads the
+      <li>The full build (<code>bash vienna-1969/build.sh</code>) is manual and downloads the
       declared source PDF, verifies its SHA-256, extracts the text, and regenerates
       the JSONL; it fails if the result differs byte-for-byte from the committed
       file.</li>

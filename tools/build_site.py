@@ -671,7 +671,7 @@ def _build_method_page(manifest: dict) -> str:
       <li>The automated check (<code>.github/workflows/check.yml</code>) runs on
       every push and pull request to <code>main</code> and validates every
       JSONL against the schema and the manifest without re-downloading the PDF.</li>
-      <li>The full build (<code>bash build.sh</code>) is manual and downloads the
+      <li>The full build (<code>bash vienna-1969/build.sh</code>) is manual and downloads the
       declared source PDF, verifies its SHA-256, extracts the text, and regenerates
       the JSONL; it fails if the result differs byte-for-byte from the committed
       file.</li>
@@ -1375,7 +1375,7 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
           <td><code>{html_escape(source_sha)}</code></td></tr>
         <tr><th>Extractor</th><td><code>{html_escape(extractor)}</code></td></tr>
         <tr><th>Extraction parameters</th>
-          <td>PyMuPDF 2.2.0; <code>page.get_text("text")</code> for each page;
+          <td>PyMuPDF 2.2; <code>page.get_text("text")</code> for each page;
           pages concatenated in order; no reflow.</td></tr>
         <tr><th>JSONL</th><td><code>{html_escape(jsonl_display)}</code></td></tr>
         <tr><th>JSONL SHA-256 (computed)</th>
