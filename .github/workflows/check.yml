@@ -121,6 +121,14 @@ jobs:
         run: |
           python tools/check_rendered.py --check
 
+      - name: run the claims tests
+        run: |
+          python tests/claims/test_check_claims.py
+
+      - name: check claims
+        run: |
+          python tools/check_claims.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py
