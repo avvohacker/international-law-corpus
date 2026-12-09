@@ -76,8 +76,8 @@ CLAIMS = [
         "file": "site/method.html",
         "article": "84",
         "phrase": "Entry into force 27 January 1980 (article 84(1))",
-        "verdict": "unsupported",
-        "reason": "Article 84(1) sets the rule (thirty days after the thirty-fifth ratification or accession); it does not state the date 27 January 1980.",
+        "verdict": "supported",
+        "reason": "The registered UNTC text (UNTS vol. 1155, p. 331, No. 18232) page 2 footnote 1 states 'Came into force on 27 January 1980, ... in accordance with article 84 (1)'; the ILC PDF page 1 reads 'Entered into force on 27 January 1980.'",
     },
     {
         "file": "site/provenance.html",

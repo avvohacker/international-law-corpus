@@ -6,15 +6,7 @@ disappears or changes, the checker fails again. New unsupported phrases also
 make it fail.
 
 ```json
-[
-  {
-    "file": "site/method.html",
-    "line": 58,
-    "phrase": "Entry into force 27 January 1980 (article 84(1))",
-    "article": "84",
-    "article_says": "Article 84(1) provides that the Convention enters into force on the thirtieth day following the deposit of the thirty-fifth instrument of ratification or accession; it does not state the date 27 January 1980."
-  }
-]
+[]
 ```
 
 
@@ -25,16 +17,7 @@ checker treats them as accepted. If any of them disappears or changes, the
 checker fails again. New suspicious references also make it fail.
 
 ```json
-[
-  {
-    "file": "vienna-1969/units.jsonl",
-    "line": 41,
-    "phrase": "article 30, paragraph 4(6)",
-    "tool": "label_confusion",
-    "source": "https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf",
-    "consulted": "9 December 2026"
-  }
-]
+[]
 ```
 
 
@@ -66,3 +49,50 @@ texts:
 
 These two are removed from the count: 24 - 2 = 22 real differences (19
 typographic + 3 substantive).
+
+
+# Resolved open claims
+
+Two previously open points were closed after checking the sources named by each
+point. The three substantive text differences (articles 13, 19, 67) remain open
+and are unchanged.
+
+## Entry into force 27 January 1980 (article 84(1)) — resolved, supported
+
+The method page attributes the date 27 January 1980 to article 84(1). The
+registered UNTC text states the date and cites that article:
+
+- UNTC certified text, `.tmp-source-pdfs/vienna-1969.pdf` (UNTS vol. 1155,
+  p. 331, No. 18232), page 2, footnote 1: "Came into force on 27 January 1980,
+  i.e., on the thirtieth day following the date of deposit of the thirty-fifth
+  instrument of ratification or accession with the Secretary-General of the United
+  Nations, in accordance with article 84 (1):". Page 1 of the same document
+  reads "Registered ex officio on 27 January 1980."
+- ILC PDF, `https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf`,
+  page 1: "Entered into force on 27 January 1980." Article 84 in both texts states
+  only the rule (thirty days after the thirty-fifth instrument); the date is
+  given by the registration apparatus, which cites article 84(1).
+
+Conclusion: the phrase "Entry into force 27 January 1980 (article 84(1))" is
+supported by the registered text, which gives the date and attributes it to
+article 84(1).
+
+## article 30, paragraph 4(6) — resolved, defect cleared
+
+The suspicious reference in `vienna-1969/units.jsonl` (article 40) read
+"article 30, paragraph 4(6)" (digit 6). The certified UNTC text now reads
+"article 30, paragraph 4 (b)" after the typographic repair. The ILC PDF confirms
+the label is a letter, not a digit:
+
+- ILC PDF, `https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf`,
+  page 10 (article 30, paragraph 4): "(a) As between States parties to both
+  treaties the same rule applies as in paragraph 3; (o) As between a State party
+  to both treaties and a State party to only one of the treaties..." — the printed
+  label is (b), rendered as "(o)" by the text layer. No "(6)" appears.
+- ILC PDF, page 15 (article 40, paragraph 4): "article 30, paragraph 4(6),"
+  appears in the text layer, i.e. the digit 6 is an extraction artefact of the
+  same kind; the printed label is (b).
+
+Conclusion: the digit 6 was a misread of the letter b. The reference is
+"article 30, paragraph 4 (b)", and the corpus now reads that. The point is
+closed.
