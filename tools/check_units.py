@@ -325,7 +325,7 @@ def main(argv: list) -> int:
                     waiver_errors.append(
                         f"waiver no longer matches: {result['instrument']} article {result['article']}"
                     )
-        elif key in waiver_map:
+        elif key in waiver_map and result["instrument"] in pdf_full_tokens:
             waiver_errors.append(
                 f"waiver no longer applies: {result['instrument']} article {result['article']}"
             )
