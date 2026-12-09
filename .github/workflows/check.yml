@@ -47,7 +47,7 @@ jobs:
 
       - name: check the cross-reference integrity
         run: |
-          python tools/check_crossref_integrity.py
+          python tools/check_crossref_integrity.py --check
 
       - name: check the corpus snapshot is current
         run: |
