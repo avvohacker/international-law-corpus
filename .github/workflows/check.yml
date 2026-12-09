@@ -129,6 +129,14 @@ jobs:
         run: |
           python tools/check_claims.py --check
 
+      - name: run the article claims tests
+        run: |
+          python tests/article_claims/test_check_article_claims.py
+
+      - name: check article claims
+        run: |
+          python tools/check_article_claims.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py
