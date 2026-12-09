@@ -19,7 +19,13 @@
       "should_say": "Article 1",
       "status": "certain",
       "basis": "documented",
-      "evidence": "The PDF text layer renders the heading of Article 1 as 'Article l' (the glyph for the digit 1 is extracted as the letter l). The extractor corrects only the article index to 1 without altering the heading text. The body text is otherwise intact."
+      "evidence": "The PDF text layer renders the heading of Article 1 as 'Article l' (the glyph for the digit 1 is extracted as the letter l). The extractor corrects only the article index to 1 without altering the heading text. The body text is otherwise intact.",
+      "verified_against": {
+        "url": "https://legal.un.org/ilc/texts/instruments/english/draft_articles/9_6_2001.pdf",
+        "page": 2,
+        "verdict": "certain",
+        "proof": "Article l"
+      }
     }
   ]
 }
