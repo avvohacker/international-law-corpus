@@ -25,6 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: install PDF text extraction library
+        run: |
+          python -m pip install --quiet pymupdf
+
       - name: validate corpus schema and manifest
         run: |
           python tools/validate.py corpus/manifest.json
