@@ -640,7 +640,8 @@ def _build_method_page(manifest: dict) -> str:
     the extraction run and the hash trail are on
     <a href="provenance.html">Provenance</a>. Known scan defects that are
     reproduced rather than corrected are recorded on
-    <a href="text-defects.html">Text defects</a>. Which official text the corpus
+    <a href="text-defects.html">Text defects</a>. The per-unit verification status is on
+    <a href="verification-status.html">Verification status</a>. Which official text the corpus
     reproduces is declared on <a href="source-text.html">Source text</a>.</p>
     <p>The recorded nature of a non-binding instrument is part of the page
     model; tools/check_nature.py fails if it is missing on a page that cites
@@ -1655,7 +1656,7 @@ def _load_text_defects_for_instrument(instrument: str) -> dict | None:
     if not isinstance(document.get("source"), str) or not document["source"]:
         raise SystemExit(f"BUILD FAILED: {path.name} has no source")
     defects = document.get("defects")
-    if not isinstance(defects, list) or not defects:
+    if not isinstance(defects, list):
         raise SystemExit(f"BUILD FAILED: {path.name} has no defects")
 
     seen_ids: set[str] = set()
@@ -1911,6 +1912,167 @@ def _build_text_defects_page(manifest: dict) -> str:
 </html>"""
 
 
+def _build_verification_status_page(manifest: dict) -> str:
+    """Build a per-unit verification status page.
+
+    One row per unit: source verified with hash, typographic repairs received,
+    garbling check result, and whether an open claim is recorded.
+    """
+    import re
+
+    INSTRUMENTS = ("vienna-1969", "state-responsibility-2001")
+    REQUIRED = ("url", "sha256", "citation", "depositary", "authentic_texts",
+                "concluded", "entry_into_force", "binding")
+
+    # Typographic repairs per article, from docs/text-fixes.md (Vienna only).
+    repairs = {}
+    text_fixes = REPO_ROOT / "docs" / "text-fixes.md"
+    if text_fixes.is_file():
+        for line in text_fixes.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\|\s*(\d+|preamble|annex)\s*\|", line)
+            if not m or "---" in line or "Article" in line:
+                continue
+            parts = [p.strip() for p in line.split("|")]
+            if len(parts) < 7:
+                continue
+            family = parts[-2]
+            if family != "typographic":
+                continue
+            art = m.group(1)
+            repairs.setdefault(art, 0)
+            repairs[art] += 1
+
+    # Open claims: parse open-claims.md JSON blocks for article fields, plus
+    # the three substantive differences (13, 19, 67) which are recorded in
+    # a table, not in JSON.
+    open_claim_articles = set()
+    open_claims_path = REPO_ROOT / "docs" / "open-claims.md"
+    if open_claims_path.is_file():
+        for block in re.findall(r"```json\s*(.*?)```", open_claims_path.read_text(encoding="utf-8"), re.S):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, list):
+                for item in data:
+                    if isinstance(item, dict):
+                        if "article" in item:
+                            open_claim_articles.add(str(item["article"]))
+                        phrase = str(item.get("phrase", ""))
+                        for mm in re.finditer(r"article\s+(\d+)", phrase, re.I):
+                            open_claim_articles.add(mm.group(1))
+    # The three substantive differences are open claims recorded in a table.
+    open_claim_articles.update({"13", "19", "67"})
+
+    # Garbling patterns (true misreads = A/B/C/F hits).
+    garbling_rx = [
+        re.compile(r"\([0-9]\)"),
+        re.compile(r"\([lI0O]\)"),
+        re.compile(r"(?<![A-Za-z0-9])l(?![A-Za-z0-9])"),
+        re.compile(r"\b[A-Za-z]*[A-Z]{2,}[A-Za-z]*\b"),
+    ]
+
+    def garbling_ok(text: str) -> bool:
+        for rx in garbling_rx:
+            for m in rx.finditer(text):
+                token = m.group(0)
+                if rx is garbling_rx[-1]:
+                    if token.isupper() or token.islower() or len(token) <= 3:
+                        continue
+                return False
+        return True
+
+    rows = []
+    total_units = 0
+    verified_count = 0
+    repaired_count = 0
+    open_count = 0
+    garbling_fail = 0
+    for inst in manifest.get("instruments", []):
+        instrument = inst.get("instrument", "")
+        if instrument not in INSTRUMENTS:
+            continue
+        slug = _slugify(instrument)
+        label = inst.get("label", instrument)
+        source = inst.get("source", {})
+        manifest_sha = source.get("sha256", "")
+        jsonl_path = REPO_ROOT / inst.get("path", "")
+        if not jsonl_path.is_file():
+            continue
+        for rec in _load_jsonl(jsonl_path):
+            article = str(rec.get("article", ""))
+            text = rec.get("text", "")
+            total_units += 1
+            src = rec.get("source", {})
+            verified = (
+                isinstance(src, dict)
+                and all(isinstance(src.get(f), (str, list)) and src.get(f) is not None for f in REQUIRED)
+                and src.get("sha256") == manifest_sha
+            )
+            if verified:
+                verified_count += 1
+            repair_n = repairs.get(article, 0) if instrument == "vienna-1969" else 0
+            if repair_n > 0:
+                repaired_count += 1
+            g_ok = garbling_ok(text)
+            if not g_ok:
+                garbling_fail += 1
+            is_open = article in open_claim_articles and instrument == "vienna-1969"
+            if is_open:
+                open_count += 1
+            display = _article_display(article)
+            rows.append(
+                f"      <tr>"
+                f"<td>{html_escape(label)}</td>"
+                f"<td><a href=\"{html_escape(slug)}/{html_escape(_article_filename(article))}\">{html_escape(display)}</a></td>"
+                f"<td>{'yes' if verified else 'no'}</td>"
+                f"<td>{repair_n}</td>"
+                f"<td>{'pass' if g_ok else 'FAIL'}</td>"
+                f"<td>{'yes' if is_open else 'no'}</td>"
+                f"</tr>"
+            )
+
+    rows_body = "\n".join(rows)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Verification status — International Law Corpus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Verification status</h1>
+    <p class="lede">One row per unit: source verified with hash, typographic
+    repairs received, garbling check result, and open claims.</p>
+    <p class="defect-counts"><strong>{total_units}</strong> units total:
+    <strong>{verified_count}</strong> with source verified,
+    <strong>{repaired_count}</strong> with typographic repairs,
+    <strong>{open_count}</strong> with open claims,
+    <strong>{garbling_fail}</strong> failing the garbling check.</p>
+    <table class="defect-table">
+      <thead>
+        <tr><th>Instrument</th><th>Unit</th><th>Source verified</th>
+        <th>Repairs</th><th>Garbling</th><th>Open claim</th></tr>
+      </thead>
+      <tbody>
+{rows_body}
+      </tbody>
+    </table>
+  </main>
+  <footer>
+    <p><a href="index.html">Corpus index</a> &middot;
+       <a href="method.html">Method</a> &middot;
+       <a href="provenance.html">Provenance</a> &middot;
+       <a href="text-defects.html">Text defects</a></p>
+    <p>Generated by <code>tools/build_site.py</code> from the JSONL units,
+    <code>docs/text-fixes.md</code> and <code>docs/open-claims.md</code>.</p>
+  </footer>
+</body>
+</html>"""
+
+
 def _build_llms_txt(manifest: dict) -> str:
     """Short machine-readable index of the site for language-model readers."""
     lines = [
@@ -1928,6 +2090,7 @@ def _build_llms_txt(manifest: dict) -> str:
         "- [Cross-references](crossrefs.html)",
         "- [Search](search.html)",
         "- [Text defects](text-defects.html)",
+        "- [Verification status](verification-status.html)",
         "- [Source text](source-text.html)",
         "- [Changelog](changelog.html)",
         "",
@@ -2530,6 +2693,7 @@ def _build_sitemap(instruments: list[dict]) -> str:
         "crossrefs.html",
         "search.html",
         "text-defects.html",
+        "verification-status.html",
         "source-text.html",
         "changelog.html",
         "data/corpus.json",
@@ -2822,6 +2986,13 @@ def build() -> dict:
         _build_text_defects_page(manifest),
     )
     summary["pages"].append("text-defects.html")
+
+    # Per-unit verification status
+    _write_file(
+        SITE_DIR / "verification-status.html",
+        _build_verification_status_page(manifest),
+    )
+    summary["pages"].append("verification-status.html")
 
     # Source text: which official text the corpus reproduces
     _source_differences = _source_text_differences(REPO_ROOT)

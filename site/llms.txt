@@ -12,6 +12,7 @@
 - [Cross-references](crossrefs.html)
 - [Search](search.html)
 - [Text defects](text-defects.html)
+- [Verification status](verification-status.html)
 - [Source text](source-text.html)
 - [Changelog](changelog.html)
 

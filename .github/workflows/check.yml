@@ -140,6 +140,14 @@ jobs:
         run: |
           python tools/check_rendered.py --check
 
+      - name: run the verification status tests
+        run: |
+          python tests/verification_status/test_check_verification_status.py
+
+      - name: check verification status
+        run: |
+          python tools/check_verification_status.py --check
+
       - name: run the claims tests
         run: |
           python tests/claims/test_check_claims.py
