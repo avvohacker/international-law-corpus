@@ -6,12 +6,12 @@ preamble | identica | none
 5 | identica | none
 6 | identica | none
 7 | identica | none
-8 | nota | authorized / authorised
+8 | diversa | authorized / authorised
 9 | identica | none
 10 | identica | none
 11 | identica | none
 12 | identica | none
-13 | nota | shall have that effect / should have that effect
+13 | identica | none
 14 | identica | none
 15 | identica | none
 16 | identica | none
@@ -144,3 +144,161 @@ annex | identica | none
 57 | identica | none
 58 | identica | none
 59 | identica | none
+
+## Confronteggio degli articoli 8, 13, 19, 67
+
+### Articolo 8
+Unita:
+```
+Article 8. 
+SUBSEQUENT CONFIRMATION OF AN ACT
+PERFORMED WITHOUT AUTHORIZATION
+An act relating to the conclusion of a treaty performed by a person who cannot 
+be considered under article 7 as authorized to represent a State for that purpose is 
+without legal effect unless afterwards confirmed by that State.
+```
+Blocco:
+```
+ARTICLE 8
+Subsequent confirmation of an act performed without authorization
+An act relating to the conclusion of a treaty performed by a person who
+cannot be considered under article 7 as authorised to represent a State for
+that purpose is without legal effect unless afterwards confirmed by that State.
+```
+Confronto: non uguali
+
+### Articolo 13
+Unita:
+```
+Article 13. 
+CONSENT TO BE BOUND BY A TREATY EXPRESSED
+BY AN EXCHANGE OF INSTRUMENTS CONSTITUTING A TREATY
+The consent of States to be bound by a treaty constituted by instruments ex 
+changed between them is expressed by that exchange when:
+(a) the instruments provide that their exchange shall have that effect; or
+(b) it is otherwise established that those States were agreed that the exchange of in 
+struments should have that effect.
+```
+Blocco:
+```
+ARTICLE 13
+Consent to be bound by a treaty expressed by an exchange of instruments
+constituting a treaty
+The consent of States to be bound by a treaty constituted by instruments
+exchanged between them is expressed by that exchange when:
+(a) the instruments provide that their exchange shall have that effect; or
+(b)
+it
+is
+otherwise
+established
+that
+those
+States
+were
+agreed
+that
+the
+exchange of instruments should have that effect.
+```
+Confronto: uguali
+
+### Articolo 19
+Unita:
+```
+Article 19. 
+FORMULATION OF RESERVATIONS
+A State may, when signing, ratifying, accepting, approving or acceding to a 
+treaty, formulate a reservation unless: 
+(a) the reservation is prohibited by the treaty;
+(b) the treaty provides that only specified reservations, which do not include the 
+reservation in question, may be made; or
+(c) 
+in cases not failing under subparagraphs (a) and (b), the reservation is incom 
+patible with the object and purpose of the treaty.
+```
+Blocco:
+```
+ARTICLE 19
+Formulation of reservations
+A State may, when signing, ratifying, accepting, approving or acceding
+to a treaty, formulate a reservation unless:
+(a) the reservation is prohibited by the treaty;
+(b) the
+treaty
+provides
+that
+only
+specified
+reservations,
+which do
+not
+include the reservation in question, may be made; or
+(c) in cases not falling under sub-paragraphs (a) and (b), the reservation
+is incompatible with the object and purpose of the treaty.
+```
+Confronto: non uguali
+
+### Articolo 67
+Unita:
+```
+Article 67. 
+INSTRUMENTS FOR DECLARING INVALID, TERMINATING,
+WITHDRAWING FROM OR SUSPENDING THE OPERATION OF A TREATY
+1. 
+The notification provided for under article 65, paragraph 1, must be made in 
+writing.
+2. 
+Any act of declaring invalid, terminating, withdrawing from or suspending the 
+operation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 
+of article 65 shall be carried out through an instrument communicated to the other 
+parties. If the instrument is not signed by the Head of State, Head of Government or 
+Minister for Foreign Affairs, the representative of the State communicating it may be 
+called upon to produce full powers.
+```
+Blocco:
+```
+ARTICLE 67
+Instruments for declaring invalid , terminating , withdrawing from or
+suspending the operation of a treaty
+1.
+The notification provided for under article 65, paragraph
+1 must be
+made in writing.
+2.
+Any
+act
+declaring
+invalid,
+terminating ,
+withdrawing
+from
+or
+suspending the operation of a treaty pursuant to the provisions of the treaty
+or
+of paragraphs
+2
+or
+3
+of
+article
+65
+shall
+be
+carried
+out
+through an
+instrument communicated
+to
+the
+other
+parties .
+If
+the instrument
+is
+not
+signed by the Head of State , Head of Government or Minister for Foreign
+Affairs, the representative of the State communicating it may be called upon
+to produce full powers.
+```
+Confronto: non uguali
