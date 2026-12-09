@@ -29,6 +29,31 @@ SEARCH_PAGE = REPO_ROOT / "site" / "search.html"
 INDEX_RE = re.compile(r'<script\b[^>]*\bid="search-index"[^>]*>(.*?)</script>', re.DOTALL)
 
 
+STOPWORDS = {
+    "a","an","the","of","to","in","for","and","or","by","with","is","are","be","as","at","on","from","that","this","these","those","it","its","was","were","will","would","shall","should","may","can","not","no","if","then","than","so","such","any","all","each","every","other","into","under","over","up","out","about","between","among","through","during","before","after","above","below","again","further","once","here","there","when","where","why","how","what","which","who","whom","whose","been","being","have","has","had","do","does","did","but","nor","yet","too","very","just","only","own","same","too","also","more","most","some","any","both","few","more","other","such","no","nor","not",
+}
+
+
+def _stem(word: str) -> str:
+    if len(word) <= 3:
+        return word
+    for suffix in ("ation","ations","ment","ments","ness","ities","ity","ies","ied","ing","edly","ed","es","s"):
+        if word.endswith(suffix):
+            word = word[: -len(suffix)]
+            break
+    if len(word) < 3:
+        return word
+    return word
+
+
+def _tokenize(text: str) -> list[str]:
+    tokens = []
+    for raw in re.split(r"[^a-z0-9]+", str(text).lower()):
+        if raw and raw not in STOPWORDS:
+            tokens.append(_stem(raw))
+    return tokens
+
+
 def _normalize(value: str) -> str:
     return " ".join(str(value).strip().lower().split())
 
@@ -58,25 +83,32 @@ def _search(index: dict, query: str) -> list[str]:
     if target is not None:
         key = _article_key(target.get("page", ""), str(target.get("article", "")))
         return [key]
-    by_article = {}
-    for unit in index.get("units", []):
-        key = _article_key(unit.get("page", ""), str(unit.get("article", "")))
-        by_article[key] = unit
+    query_tokens = _tokenize(normalized)
+    if not query_tokens:
+        return []
 
-    found_keys: list[str] = []
+    scored = []
     for unit in index.get("units", []):
         key = _article_key(unit.get("page", ""), str(unit.get("article", "")))
-        paragraphs = [
-            paragraph
-            for paragraph in unit.get("paragraphs", [])
-            if normalized in _normalize(paragraph.get("text", ""))
-        ]
-        if paragraphs:
-            for _ in paragraphs:
-                found_keys.append(key)
-        elif normalized in _normalize(f"{unit.get('title', '')} {unit.get('article', '')}"):
-            found_keys.append(key)
-    return found_keys
+        doc_text = " ".join(
+            [unit.get("title", ""), str(unit.get("article", ""))]
+            + [p.get("text", "") for p in unit.get("paragraphs", [])]
+        )
+        doc_tokens = _tokenize(doc_text)
+        tf = {}
+        for token in doc_tokens:
+            tf[token] = tf.get(token, 0) + 1
+        score = 0
+        for qt in query_tokens:
+            score += tf.get(qt, 0)
+        title_tokens = _tokenize(unit.get("title", ""))
+        for qt in query_tokens:
+            if qt in title_tokens:
+                score += 3
+        if score > 0:
+            scored.append((key, score))
+    scored.sort(key=lambda item: item[1], reverse=True)
+    return [key for key, _ in scored]
 
 
 def check(root: Path) -> int:
@@ -96,7 +128,8 @@ def check(root: Path) -> int:
 
     for item in data.get("queries", []):
         total += 1
-        acceptable = set(item.get("acceptable") or [f"{item['instrument']}/{item['article']}"])
+        raw_acceptable = item.get("acceptable") or [f"{item['instrument']}/{item['article']}"]
+        acceptable = set(value.replace("/", ":") for value in raw_acceptable)
         results = _search(index, item["question"])
         position = None
         for idx, key in enumerate(results[:page_size]):
@@ -141,4 +174,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-PY

@@ -125,23 +125,64 @@
       return paragraph ? resultItem(unit, paragraph, query) : null;
     }
 
+    var STOPWORDS = new Set([
+      "a","an","the","of","to","in","for","and","or","by","with","is","are","be","as","at","on","from","that","this","these","those","it","its","was","were","will","would","shall","should","may","can","not","no","if","then","than","so","such","any","all","each","every","other","into","under","over","up","out","about","between","among","through","during","before","after","above","below","again","further","once","here","there","when","where","why","how","what","which","who","whom","whose","been","being","have","has","had","do","does","did","but","nor","yet","too","very","just","only","own","same","too","also","more","most","some","any","both","few","more","other","such","no","nor","not"
+    ]);
+    function stem(word) {
+      if (word.length <= 3) { return word; }
+      word = word.replace(/(ation|ations|ment|ments|ness|ities|ity|ies|ied|ing|edly|ed|es|s)$/,"");
+      if (word.length < 3) { word = word; }
+      return word;
+    }
+    function tokenize(text) {
+      return normalize(text).split(/[^a-z0-9]+/).filter(function (w) {
+        return w && !STOPWORDS.has(w);
+      }).map(stem);
+    }
+    function scoreUnit(unit, queryTokens) {
+      var docText = unit.title + " " + unit.article + " " +
+        unit.paragraphs.map(function (p) { return p.text; }).join(" ");
+      var docTokens = tokenize(docText);
+      var tf = {};
+      docTokens.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; });
+      var score = 0;
+      queryTokens.forEach(function (qt) {
+        if (tf[qt]) { score += tf[qt]; }
+      });
+      // title boost
+      var titleTokens = tokenize(unit.title);
+      queryTokens.forEach(function (qt) {
+        if (titleTokens.indexOf(qt) !== -1) { score += 3; }
+      });
+      return score;
+    }
+    function bestParagraph(unit, queryTokens) {
+      var best = null; var bestScore = 0;
+      unit.paragraphs.forEach(function (paragraph) {
+        var tokens = tokenize(paragraph.text);
+        var s = 0;
+        queryTokens.forEach(function (qt) { if (tokens.indexOf(qt) !== -1) { s += 1; } });
+        if (s > bestScore) { bestScore = s; best = paragraph; }
+      });
+      return best;
+    }
     function search(query) {
       var normalized = normalize(query);
       if (!normalized) { return []; }
       var direct = directResult(normalized);
       if (direct) { return [direct]; }
-      var found = [];
+      var queryTokens = tokenize(normalized);
+      if (!queryTokens.length) { return []; }
+      var scored = [];
       data.units.forEach(function (unit) {
-        var paragraphs = unit.paragraphs.filter(function (paragraph) {
-          return normalize(paragraph.text).indexOf(normalized) !== -1;
-        });
-        if (paragraphs.length) {
-          paragraphs.forEach(function (paragraph) {
-            found.push(resultItem(unit, paragraph, normalized));
-          });
-        } else if (normalize(unit.title + " " + unit.article).indexOf(normalized) !== -1) {
-          found.push(resultItem(unit, null, normalized));
-        }
+        var score = scoreUnit(unit, queryTokens);
+        if (score > 0) { scored.push({ unit: unit, score: score }); }
+      });
+      scored.sort(function (a, b) { return b.score - a.score; });
+      var found = [];
+      scored.forEach(function (entry) {
+        var paragraph = bestParagraph(entry.unit, queryTokens);
+        found.push(resultItem(entry.unit, paragraph, normalized));
       });
       return found;
     }

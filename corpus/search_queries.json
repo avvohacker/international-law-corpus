@@ -1,12 +1,12 @@
 {
-  "threshold_top5": 0.0,
+  "threshold_top5": 0.8,
   "first_page_size": 10,
   "queries": [
     {
       "id": "vienna-1969-preamble",
       "instrument": "vienna-1969",
       "article": "preamble",
-      "question": "What does the Vienna Convention say about preamble?",
+      "question": "What principles guide the Convention?",
       "acceptable": [
         "vienna-1969/preamble"
       ]
@@ -15,7 +15,7 @@
       "id": "vienna-1969-1",
       "instrument": "vienna-1969",
       "article": "1",
-      "question": "What does the Vienna Convention say about scope of the present convention?",
+      "question": "Which agreements fall under this Convention?",
       "acceptable": [
         "vienna-1969/1"
       ]
@@ -24,7 +24,7 @@
       "id": "vienna-1969-2",
       "instrument": "vienna-1969",
       "article": "2",
-      "question": "What does the Vienna Convention say about use of terms?",
+      "question": "How are key terms defined?",
       "acceptable": [
         "vienna-1969/2"
       ]
@@ -33,7 +33,7 @@
       "id": "vienna-1969-3",
       "instrument": "vienna-1969",
       "article": "3",
-      "question": "What does the Vienna Convention say about international agreements not within the scope of the present convention?",
+      "question": "Which international agreements are excluded?",
       "acceptable": [
         "vienna-1969/3"
       ]
@@ -42,7 +42,7 @@
       "id": "vienna-1969-4",
       "instrument": "vienna-1969",
       "article": "4",
-      "question": "What does the Vienna Convention say about non-retroactivity of the present convention?",
+      "question": "Does the Convention apply to treaties made before it?",
       "acceptable": [
         "vienna-1969/4"
       ]
@@ -51,7 +51,7 @@
       "id": "vienna-1969-5",
       "instrument": "vienna-1969",
       "article": "5",
-      "question": "What does the Vienna Convention say about treaties constituting international organizations and treaties adopted within an international organization?",
+      "question": "How do treaties creating international organizations differ?",
       "acceptable": [
         "vienna-1969/5"
       ]
@@ -60,7 +60,7 @@
       "id": "vienna-1969-6",
       "instrument": "vienna-1969",
       "article": "6",
-      "question": "What does the Vienna Convention say about capacity of states to conclude treaties?",
+      "question": "Which states may conclude treaties?",
       "acceptable": [
         "vienna-1969/6"
       ]
@@ -69,7 +69,7 @@
       "id": "vienna-1969-7",
       "instrument": "vienna-1969",
       "article": "7",
-      "question": "What does the Vienna Convention say about full powers?",
+      "question": "Who may represent a state in treaty talks?",
       "acceptable": [
         "vienna-1969/7"
       ]
@@ -78,7 +78,7 @@
       "id": "vienna-1969-8",
       "instrument": "vienna-1969",
       "article": "8",
-      "question": "What does the Vienna Convention say about subsequent confirmation of an act performed without authorization?",
+      "question": "Can an unauthorized act be confirmed later?",
       "acceptable": [
         "vienna-1969/8"
       ]
@@ -87,7 +87,7 @@
       "id": "vienna-1969-9",
       "instrument": "vienna-1969",
       "article": "9",
-      "question": "What does the Vienna Convention say about adoption of the text?",
+      "question": "How is the text of a treaty adopted?",
       "acceptable": [
         "vienna-1969/9"
       ]
@@ -96,7 +96,7 @@
       "id": "vienna-1969-10",
       "instrument": "vienna-1969",
       "article": "10",
-      "question": "What does the Vienna Convention say about authentication of the text?",
+      "question": "How is the treaty text authenticated?",
       "acceptable": [
         "vienna-1969/10"
       ]
@@ -105,7 +105,7 @@
       "id": "vienna-1969-11",
       "instrument": "vienna-1969",
       "article": "11",
-      "question": "What does the Vienna Convention say about means of expressing consent to be bound by a treaty?",
+      "question": "How may a state express consent to be bound?",
       "acceptable": [
         "vienna-1969/11"
       ]
@@ -114,7 +114,7 @@
       "id": "vienna-1969-12",
       "instrument": "vienna-1969",
       "article": "12",
-      "question": "What does the Vienna Convention say about consent to be bound by a treaty expressed by signature?",
+      "question": "When does signature bind a state?",
       "acceptable": [
         "vienna-1969/12"
       ]
@@ -123,7 +123,7 @@
       "id": "vienna-1969-13",
       "instrument": "vienna-1969",
       "article": "13",
-      "question": "What does the Vienna Convention say about consent to be bound by a treaty expressed by an exchange of instruments constituting a treaty?",
+      "question": "When do exchanged instruments form a treaty?",
       "acceptable": [
         "vienna-1969/13"
       ]
@@ -132,7 +132,7 @@
       "id": "vienna-1969-14",
       "instrument": "vienna-1969",
       "article": "14",
-      "question": "What does the Vienna Convention say about consent to be bound by a treaty expressed by ratification, acceptance or approval?",
+      "question": "When is ratification required?",
       "acceptable": [
         "vienna-1969/14"
       ]
@@ -141,7 +141,7 @@
       "id": "vienna-1969-15",
       "instrument": "vienna-1969",
       "article": "15",
-      "question": "What does the Vienna Convention say about consent to be bound by a treaty expressed by accession?",
+      "question": "How may a state accede to a treaty?",
       "acceptable": [
         "vienna-1969/15"
       ]
@@ -150,7 +150,7 @@
       "id": "vienna-1969-16",
       "instrument": "vienna-1969",
       "article": "16",
-      "question": "What does the Vienna Convention say about exchange or deposit of instruments of ratification, acceptance, approval or accession?",
+      "question": "How are ratification instruments exchanged or deposited?",
       "acceptable": [
         "vienna-1969/16"
       ]
@@ -159,7 +159,7 @@
       "id": "vienna-1969-17",
       "instrument": "vienna-1969",
       "article": "17",
-      "question": "What does the Vienna Convention say about consent to be bound by part of a treaty and choice of differing provisions?",
+      "question": "Can a state consent to only part of a treaty?",
       "acceptable": [
         "vienna-1969/17"
       ]
@@ -168,7 +168,7 @@
       "id": "vienna-1969-18",
       "instrument": "vienna-1969",
       "article": "18",
-      "question": "What does the Vienna Convention say about obligation not to defeat the object and purpose of a treaty prior to its entry into force?",
+      "question": "Must a state refrain from defeating a treaty's purpose before it enters into force?",
       "acceptable": [
         "vienna-1969/18"
       ]
@@ -177,7 +177,7 @@
       "id": "vienna-1969-19",
       "instrument": "vienna-1969",
       "article": "19",
-      "question": "What does the Vienna Convention say about formulation of reservations?",
+      "question": "When may a state formulate a reservation?",
       "acceptable": [
         "vienna-1969/19"
       ]
@@ -186,7 +186,7 @@
       "id": "vienna-1969-20",
       "instrument": "vienna-1969",
       "article": "20",
-      "question": "What does the Vienna Convention say about acceptance of and objection to reservations?",
+      "question": "When is a reservation accepted or objected to?",
       "acceptable": [
         "vienna-1969/20"
       ]
@@ -195,7 +195,7 @@
       "id": "vienna-1969-21",
       "instrument": "vienna-1969",
       "article": "21",
-      "question": "What does the Vienna Convention say about legal effects of reservations and of objections to reservations?",
+      "question": "What are the legal effects of a reservation?",
       "acceptable": [
         "vienna-1969/21"
       ]
@@ -204,7 +204,7 @@
       "id": "vienna-1969-22",
       "instrument": "vienna-1969",
       "article": "22",
-      "question": "What does the Vienna Convention say about withdrawal of reservations and of objections to reservations?",
+      "question": "How may a reservation be withdrawn?",
       "acceptable": [
         "vienna-1969/22"
       ]
@@ -213,7 +213,7 @@
       "id": "vienna-1969-23",
       "instrument": "vienna-1969",
       "article": "23",
-      "question": "What does the Vienna Convention say about procedure regarding reservations?",
+      "question": "What is the procedure for reservations?",
       "acceptable": [
         "vienna-1969/23"
       ]
@@ -222,7 +222,7 @@
       "id": "vienna-1969-24",
       "instrument": "vienna-1969",
       "article": "24",
-      "question": "What does the Vienna Convention say about entry into force?",
+      "question": "When does a treaty enter into force?",
       "acceptable": [
         "vienna-1969/24"
       ]
@@ -231,7 +231,7 @@
       "id": "vienna-1969-25",
       "instrument": "vienna-1969",
       "article": "25",
-      "question": "What does the Vienna Convention say about provisional application?",
+      "question": "When may a treaty be applied provisionally?",
       "acceptable": [
         "vienna-1969/25"
       ]
@@ -240,7 +240,7 @@
       "id": "vienna-1969-26",
       "instrument": "vienna-1969",
       "article": "26",
-      "question": "What does the Vienna Convention say about \"pacta sunt servanda\"?",
+      "question": "What is the pacta sunt servanda rule?",
       "acceptable": [
         "vienna-1969/26"
       ]
@@ -249,7 +249,7 @@
       "id": "vienna-1969-27",
       "instrument": "vienna-1969",
       "article": "27",
-      "question": "What does the Vienna Convention say about internal law and observance of treaties?",
+      "question": "May a state invoke internal law to avoid treaty obligations?",
       "acceptable": [
         "vienna-1969/27"
       ]
@@ -258,7 +258,7 @@
       "id": "vienna-1969-28",
       "instrument": "vienna-1969",
       "article": "28",
-      "question": "What does the Vienna Convention say about non-retroactivity of treaties?",
+      "question": "Do treaties apply retroactively?",
       "acceptable": [
         "vienna-1969/28"
       ]
@@ -267,7 +267,7 @@
       "id": "vienna-1969-29",
       "instrument": "vienna-1969",
       "article": "29",
-      "question": "What does the Vienna Convention say about territorial scope of treaties?",
+      "question": "What territory does a treaty cover?",
       "acceptable": [
         "vienna-1969/29"
       ]
@@ -276,7 +276,7 @@
       "id": "vienna-1969-30",
       "instrument": "vienna-1969",
       "article": "30",
-      "question": "What does the Vienna Convention say about application of successive treaties relating to the same subject-matter?",
+      "question": "Which treaty prevails when two conflict?",
       "acceptable": [
         "vienna-1969/30"
       ]
@@ -285,7 +285,7 @@
       "id": "vienna-1969-31",
       "instrument": "vienna-1969",
       "article": "31",
-      "question": "What does the Vienna Convention say about general rule of interpretation?",
+      "question": "How is a treaty interpreted?",
       "acceptable": [
         "vienna-1969/31"
       ]
@@ -294,7 +294,7 @@
       "id": "vienna-1969-32",
       "instrument": "vienna-1969",
       "article": "32",
-      "question": "What does the Vienna Convention say about supplementary means of interpretation?",
+      "question": "When may supplementary means of interpretation be used?",
       "acceptable": [
         "vienna-1969/32"
       ]
@@ -303,7 +303,7 @@
       "id": "vienna-1969-33",
       "instrument": "vienna-1969",
       "article": "33",
-      "question": "What does the Vienna Convention say about interpretation of treaties authenticated in two or more languages?",
+      "question": "How are multilingual treaties interpreted?",
       "acceptable": [
         "vienna-1969/33"
       ]
@@ -312,7 +312,7 @@
       "id": "vienna-1969-34",
       "instrument": "vienna-1969",
       "article": "34",
-      "question": "What does the Vienna Convention say about general rule regarding third states?",
+      "question": "When do treaties affect third states?",
       "acceptable": [
         "vienna-1969/34"
       ]
@@ -321,7 +321,7 @@
       "id": "vienna-1969-35",
       "instrument": "vienna-1969",
       "article": "35",
-      "question": "What does the Vienna Convention say about treaties providing for obligations for third states?",
+      "question": "When may a treaty impose obligations on a third state?",
       "acceptable": [
         "vienna-1969/35"
       ]
@@ -330,7 +330,7 @@
       "id": "vienna-1969-36",
       "instrument": "vienna-1969",
       "article": "36",
-      "question": "What does the Vienna Convention say about treaties providing for rights for third states?",
+      "question": "When may a treaty grant rights to a third state?",
       "acceptable": [
         "vienna-1969/36"
       ]
@@ -339,7 +339,7 @@
       "id": "vienna-1969-37",
       "instrument": "vienna-1969",
       "article": "37",
-      "question": "What does the Vienna Convention say about revocation or modification of obligations or rights of third states?",
+      "question": "Can a third state's right or obligation be revoked?",
       "acceptable": [
         "vienna-1969/37"
       ]
@@ -348,7 +348,7 @@
       "id": "vienna-1969-38",
       "instrument": "vienna-1969",
       "article": "38",
-      "question": "What does the Vienna Convention say about rules in a treaty becoming binding on third states through international custom?",
+      "question": "When do treaty rules bind third states as custom?",
       "acceptable": [
         "vienna-1969/38"
       ]
@@ -357,7 +357,7 @@
       "id": "vienna-1969-39",
       "instrument": "vienna-1969",
       "article": "39",
-      "question": "What does the Vienna Convention say about general rule regarding the amendment of treaties?",
+      "question": "How may treaties be amended generally?",
       "acceptable": [
         "vienna-1969/39"
       ]
@@ -366,7 +366,7 @@
       "id": "vienna-1969-40",
       "instrument": "vienna-1969",
       "article": "40",
-      "question": "What does the Vienna Convention say about amendment of multilateral treaties?",
+      "question": "How are multilateral treaties amended?",
       "acceptable": [
         "vienna-1969/40"
       ]
@@ -375,7 +375,7 @@
       "id": "vienna-1969-41",
       "instrument": "vienna-1969",
       "article": "41",
-      "question": "What does the Vienna Convention say about agreements to modify multilateral treaties between certain of the parties only?",
+      "question": "Can some parties modify a multilateral treaty among themselves?",
       "acceptable": [
         "vienna-1969/41"
       ]
@@ -384,7 +384,7 @@
       "id": "vienna-1969-42",
       "instrument": "vienna-1969",
       "article": "42",
-      "question": "What does the Vienna Convention say about validity and continuance in force of treaties?",
+      "question": "When does a treaty remain in force despite invalidity?",
       "acceptable": [
         "vienna-1969/42"
       ]
@@ -393,7 +393,7 @@
       "id": "vienna-1969-43",
       "instrument": "vienna-1969",
       "article": "43",
-      "question": "What does the Vienna Convention say about obligations imposed by international law independently of a treaty?",
+      "question": "What obligations exist independently of a treaty?",
       "acceptable": [
         "vienna-1969/43"
       ]
@@ -402,7 +402,7 @@
       "id": "vienna-1969-44",
       "instrument": "vienna-1969",
       "article": "44",
-      "question": "What does the Vienna Convention say about separability of treaty provisions?",
+      "question": "Can invalid parts of a treaty be severed?",
       "acceptable": [
         "vienna-1969/44"
       ]
@@ -411,7 +411,7 @@
       "id": "vienna-1969-45",
       "instrument": "vienna-1969",
       "article": "45",
-      "question": "What does the Vienna Convention say about loss of a right to invoke a ground for invalidating?",
+      "question": "When is a right to invoke invalidity lost?",
       "acceptable": [
         "vienna-1969/45"
       ]
@@ -420,7 +420,7 @@
       "id": "vienna-1969-46",
       "instrument": "vienna-1969",
       "article": "46",
-      "question": "What does the Vienna Convention say about provisions of internal law regarding competence to conclude treaties?",
+      "question": "When does internal law on competence affect treaty validity?",
       "acceptable": [
         "vienna-1969/46"
       ]
@@ -429,7 +429,7 @@
       "id": "vienna-1969-47",
       "instrument": "vienna-1969",
       "article": "47",
-      "question": "What does the Vienna Convention say about specific restrictions on authority to express the consent of a state?",
+      "question": "What restrictions on authority invalidate consent?",
       "acceptable": [
         "vienna-1969/47"
       ]
@@ -438,7 +438,7 @@
       "id": "vienna-1969-48",
       "instrument": "vienna-1969",
       "article": "48",
-      "question": "What does the Vienna Convention say about error?",
+      "question": "When may a state invoke error?",
       "acceptable": [
         "vienna-1969/48"
       ]
@@ -447,7 +447,7 @@
       "id": "vienna-1969-49",
       "instrument": "vienna-1969",
       "article": "49",
-      "question": "What does the Vienna Convention say about fraud?",
+      "question": "When may a state invoke fraud?",
       "acceptable": [
         "vienna-1969/49"
       ]
@@ -456,7 +456,7 @@
       "id": "vienna-1969-50",
       "instrument": "vienna-1969",
       "article": "50",
-      "question": "What does the Vienna Convention say about corruption of a representative of a state?",
+      "question": "When may a state invoke corruption of its representative?",
       "acceptable": [
         "vienna-1969/50"
       ]
@@ -465,7 +465,7 @@
       "id": "vienna-1969-51",
       "instrument": "vienna-1969",
       "article": "51",
-      "question": "What does the Vienna Convention say about coercion of a representative of a state?",
+      "question": "When may a state invoke coercion of its representative?",
       "acceptable": [
         "vienna-1969/51"
       ]
@@ -474,7 +474,7 @@
       "id": "vienna-1969-52",
       "instrument": "vienna-1969",
       "article": "52",
-      "question": "What does the Vienna Convention say about coercion of a state by the threat or use of force?",
+      "question": "When may a state invoke coercion by force?",
       "acceptable": [
         "vienna-1969/52"
       ]
@@ -483,7 +483,7 @@
       "id": "vienna-1969-53",
       "instrument": "vienna-1969",
       "article": "53",
-      "question": "What does the Vienna Convention say about treaties conflicting with a peremptory norm of general international law (\"jus cogens\")?",
+      "question": "When does a treaty conflict with jus cogens?",
       "acceptable": [
         "vienna-1969/53"
       ]
@@ -492,7 +492,7 @@
       "id": "vienna-1969-54",
       "instrument": "vienna-1969",
       "article": "54",
-      "question": "What does the Vienna Convention say about termination of or withdrawal from a treaty under its provisions or by consent of the parties?",
+      "question": "How may a treaty be terminated or denounced by consent?",
       "acceptable": [
         "vienna-1969/54"
       ]
@@ -501,7 +501,7 @@
       "id": "vienna-1969-55",
       "instrument": "vienna-1969",
       "article": "55",
-      "question": "What does the Vienna Convention say about reduction of the parties to a multilateral treaty below the, number necessary for its entry into force?",
+      "question": "What if too few parties remain for a treaty to operate?",
       "acceptable": [
         "vienna-1969/55"
       ]
@@ -510,7 +510,7 @@
       "id": "vienna-1969-56",
       "instrument": "vienna-1969",
       "article": "56",
-      "question": "What does the Vienna Convention say about denunciation of or withdrawal from a treaty containing no provision regarding termination, denunciation or withdrawal?",
+      "question": "How may a treaty without termination clause be ended?",
       "acceptable": [
         "vienna-1969/56"
       ]
@@ -519,7 +519,7 @@
       "id": "vienna-1969-57",
       "instrument": "vienna-1969",
       "article": "57",
-      "question": "What does the Vienna Convention say about suspension of the operation of a treaty under its provisions or by consent of the parties?",
+      "question": "When may a treaty be suspended by consent?",
       "acceptable": [
         "vienna-1969/57"
       ]
@@ -528,7 +528,7 @@
       "id": "vienna-1969-58",
       "instrument": "vienna-1969",
       "article": "58",
-      "question": "What does the Vienna Convention say about suspension of the operation of a multilateral treaty by agreement between certain of the parties only?",
+      "question": "Can some parties suspend a multilateral treaty among themselves?",
       "acceptable": [
         "vienna-1969/58"
       ]
@@ -537,7 +537,7 @@
       "id": "vienna-1969-59",
       "instrument": "vienna-1969",
       "article": "59",
-      "question": "What does the Vienna Convention say about termination or suspension of the operation of a treaty implied by conclusion of a later treaty?",
+      "question": "Does a later treaty terminate an earlier one?",
       "acceptable": [
         "vienna-1969/59"
       ]
@@ -546,7 +546,7 @@
       "id": "vienna-1969-60",
       "instrument": "vienna-1969",
       "article": "60",
-      "question": "What does the Vienna Convention say about termination or suspension of the operation of a treaty as a consequence of its breach?",
+      "question": "When does breach justify termination or suspension?",
       "acceptable": [
         "vienna-1969/60"
       ]
@@ -555,7 +555,7 @@
       "id": "vienna-1969-61",
       "instrument": "vienna-1969",
       "article": "61",
-      "question": "What does the Vienna Convention say about supervening impossibility of performance?",
+      "question": "When does impossibility of performance end a treaty?",
       "acceptable": [
         "vienna-1969/61"
       ]
@@ -564,7 +564,7 @@
       "id": "vienna-1969-62",
       "instrument": "vienna-1969",
       "article": "62",
-      "question": "What does the Vienna Convention say about fundamental change of circumstances?",
+      "question": "When does a fundamental change of circumstances matter?",
       "acceptable": [
         "vienna-1969/62"
       ]
@@ -573,7 +573,7 @@
       "id": "vienna-1969-63",
       "instrument": "vienna-1969",
       "article": "63",
-      "question": "What does the Vienna Convention say about severance of diplomatic or consular relations?",
+      "question": "Does severance of diplomatic relations end a treaty?",
       "acceptable": [
         "vienna-1969/63"
       ]
@@ -582,7 +582,7 @@
       "id": "vienna-1969-64",
       "instrument": "vienna-1969",
       "article": "64",
-      "question": "What does the Vienna Convention say about emergence of a new peremptory norm of general international law (\"jus cogens\")?",
+      "question": "What if a new peremptory norm emerges?",
       "acceptable": [
         "vienna-1969/64"
       ]
@@ -591,7 +591,7 @@
       "id": "vienna-1969-65",
       "instrument": "vienna-1969",
       "article": "65",
-      "question": "What does the Vienna Convention say about procedure to be followed with respect to invalidity, termination, withdrawal from or suspension of the operation of a tr?",
+      "question": "What procedure applies to invalidity, termination, withdrawal or suspension?",
       "acceptable": [
         "vienna-1969/65"
       ]
@@ -600,7 +600,7 @@
       "id": "vienna-1969-66",
       "instrument": "vienna-1969",
       "article": "66",
-      "question": "What does the Vienna Convention say about procedures for judicial settlement, arbitration and conciliation?",
+      "question": "How are disputes settled?",
       "acceptable": [
         "vienna-1969/66"
       ]
@@ -609,7 +609,7 @@
       "id": "vienna-1969-67",
       "instrument": "vienna-1969",
       "article": "67",
-      "question": "What does the Vienna Convention say about instruments for declaring invalid, terminating, withdrawing from or suspending the operation of a treaty?",
+      "question": "What instruments declare invalidity, termination, withdrawal or suspension?",
       "acceptable": [
         "vienna-1969/67"
       ]
@@ -618,7 +618,7 @@
       "id": "vienna-1969-68",
       "instrument": "vienna-1969",
       "article": "68",
-      "question": "What does the Vienna Convention say about revocation of notifications and instruments provided for in articles 65 and 67?",
+      "question": "Can such notifications be revoked?",
       "acceptable": [
         "vienna-1969/68"
       ]
@@ -627,7 +627,7 @@
       "id": "vienna-1969-69",
       "instrument": "vienna-1969",
       "article": "69",
-      "question": "What does the Vienna Convention say about consequences of the invalidity of a treaty?",
+      "question": "What are the consequences of invalidity?",
       "acceptable": [
         "vienna-1969/69"
       ]
@@ -636,7 +636,7 @@
       "id": "vienna-1969-70",
       "instrument": "vienna-1969",
       "article": "70",
-      "question": "What does the Vienna Convention say about consequences of the termination of a treaty?",
+      "question": "What are the consequences of termination?",
       "acceptable": [
         "vienna-1969/70"
       ]
@@ -645,7 +645,7 @@
       "id": "vienna-1969-71",
       "instrument": "vienna-1969",
       "article": "71",
-      "question": "What does the Vienna Convention say about consequences of the invalidity of a treaty which conflicts with a peremptory norm of general international law?",
+      "question": "What are the consequences when a treaty conflicts with jus cogens?",
       "acceptable": [
         "vienna-1969/71"
       ]
@@ -654,7 +654,7 @@
       "id": "vienna-1969-72",
       "instrument": "vienna-1969",
       "article": "72",
-      "question": "What does the Vienna Convention say about consequences of the suspension of the operation of a treaty?",
+      "question": "What are the consequences of suspension?",
       "acceptable": [
         "vienna-1969/72"
       ]
@@ -663,7 +663,7 @@
       "id": "vienna-1969-73",
       "instrument": "vienna-1969",
       "article": "73",
-      "question": "What does the Vienna Convention say about cases of state succession, state responsibility and outbreak of hostilities?",
+      "question": "How do state succession, responsibility and hostilities affect treaties?",
       "acceptable": [
         "vienna-1969/73"
       ]
@@ -672,7 +672,7 @@
       "id": "vienna-1969-74",
       "instrument": "vienna-1969",
       "article": "74",
-      "question": "What does the Vienna Convention say about diplomatic and consular relations and the conclusion of treaties?",
+      "question": "How do diplomatic relations affect treaty conclusion?",
       "acceptable": [
         "vienna-1969/74"
       ]
@@ -681,7 +681,7 @@
       "id": "vienna-1969-75",
       "instrument": "vienna-1969",
       "article": "75",
-      "question": "What does the Vienna Convention say about case of an aggressor state?",
+      "question": "What special rules apply to an aggressor state?",
       "acceptable": [
         "vienna-1969/75"
       ]
@@ -690,7 +690,7 @@
       "id": "vienna-1969-76",
       "instrument": "vienna-1969",
       "article": "76",
-      "question": "What does the Vienna Convention say about depositaries of treaties?",
+      "question": "What are the functions of a depositary?",
       "acceptable": [
         "vienna-1969/76"
       ]
@@ -699,7 +699,7 @@
       "id": "vienna-1969-77",
       "instrument": "vienna-1969",
       "article": "77",
-      "question": "What does the Vienna Convention say about functions of depositaries?",
+      "question": "What does a depositary do?",
       "acceptable": [
         "vienna-1969/77"
       ]
@@ -708,7 +708,7 @@
       "id": "vienna-1969-78",
       "instrument": "vienna-1969",
       "article": "78",
-      "question": "What does the Vienna Convention say about notifications and communications?",
+      "question": "How are notifications and communications handled?",
       "acceptable": [
         "vienna-1969/78"
       ]
@@ -717,7 +717,7 @@
       "id": "vienna-1969-79",
       "instrument": "vienna-1969",
       "article": "79",
-      "question": "What does the Vienna Convention say about correction of errors in texts or in certified copies of treaties?",
+      "question": "How are errors in treaty texts corrected?",
       "acceptable": [
         "vienna-1969/79"
       ]
@@ -726,7 +726,7 @@
       "id": "vienna-1969-80",
       "instrument": "vienna-1969",
       "article": "80",
-      "question": "What does the Vienna Convention say about registration and publication of treaties?",
+      "question": "Must treaties be registered and published?",
       "acceptable": [
         "vienna-1969/80"
       ]
@@ -735,7 +735,7 @@
       "id": "vienna-1969-81",
       "instrument": "vienna-1969",
       "article": "81",
-      "question": "What does the Vienna Convention say about signature?",
+      "question": "What does signature mean?",
       "acceptable": [
         "vienna-1969/81"
       ]
@@ -744,7 +744,7 @@
       "id": "vienna-1969-82",
       "instrument": "vienna-1969",
       "article": "82",
-      "question": "What does the Vienna Convention say about ratification?",
+      "question": "What is ratification?",
       "acceptable": [
         "vienna-1969/82"
       ]
@@ -753,7 +753,7 @@
       "id": "vienna-1969-83",
       "instrument": "vienna-1969",
       "article": "83",
-      "question": "What does the Vienna Convention say about accession?",
+      "question": "What is accession?",
       "acceptable": [
         "vienna-1969/83"
       ]
@@ -762,7 +762,7 @@
       "id": "vienna-1969-84",
       "instrument": "vienna-1969",
       "article": "84",
-      "question": "What does the Vienna Convention say about entry into force?",
+      "question": "When does this Convention enter into force?",
       "acceptable": [
         "vienna-1969/84"
       ]
@@ -771,7 +771,7 @@
       "id": "vienna-1969-85",
       "instrument": "vienna-1969",
       "article": "85",
-      "question": "What does the Vienna Convention say about authentic texts?",
+      "question": "What texts are authentic?",
       "acceptable": [
         "vienna-1969/85"
       ]
@@ -780,7 +780,7 @@
       "id": "vienna-1969-annex",
       "instrument": "vienna-1969",
       "article": "annex",
-      "question": "What does the Vienna Convention say about annex?",
+      "question": "What is in the annex?",
       "acceptable": [
         "vienna-1969/annex"
       ]
@@ -789,7 +789,7 @@
       "id": "state-responsibility-2001-1",
       "instrument": "state-responsibility-2001",
       "article": "1",
-      "question": "What are the rules on responsibility of a state for its internationally wrongful acts under the Draft Articles on State Responsibility?",
+      "question": "When is a state responsible for its acts?",
       "acceptable": [
         "state-responsibility-2001/1"
       ]
@@ -798,7 +798,7 @@
       "id": "state-responsibility-2001-2",
       "instrument": "state-responsibility-2001",
       "article": "2",
-      "question": "What are the rules on elements of an internationally wrongful act of a state under the Draft Articles on State Responsibility?",
+      "question": "What makes an act internationally wrongful?",
       "acceptable": [
         "state-responsibility-2001/2"
       ]
@@ -807,7 +807,7 @@
       "id": "state-responsibility-2001-3",
       "instrument": "state-responsibility-2001",
       "article": "3",
-      "question": "What are the rules on characterization of an act of a state as internationally wrongful under the Draft Articles on State Responsibility?",
+      "question": "How is an act characterized as wrongful?",
       "acceptable": [
         "state-responsibility-2001/3"
       ]
@@ -816,7 +816,7 @@
       "id": "state-responsibility-2001-4",
       "instrument": "state-responsibility-2001",
       "article": "4",
-      "question": "What are the rules on conduct of organs of a state under the Draft Articles on State Responsibility?",
+      "question": "When is conduct of a state organ attributable?",
       "acceptable": [
         "state-responsibility-2001/4"
       ]
@@ -825,7 +825,7 @@
       "id": "state-responsibility-2001-5",
       "instrument": "state-responsibility-2001",
       "article": "5",
-      "question": "What are the rules on conduct of persons or entities exercising elements under the Draft Articles on State Responsibility?",
+      "question": "When is conduct of a person exercising governmental authority attributable?",
       "acceptable": [
         "state-responsibility-2001/5"
       ]
@@ -834,7 +834,7 @@
       "id": "state-responsibility-2001-6",
       "instrument": "state-responsibility-2001",
       "article": "6",
-      "question": "What are the rules on conduct of organs placed at the disposal of a state under the Draft Articles on State Responsibility?",
+      "question": "When is conduct of an organ placed at a state's disposal attributable?",
       "acceptable": [
         "state-responsibility-2001/6"
       ]
@@ -843,7 +843,7 @@
       "id": "state-responsibility-2001-7",
       "instrument": "state-responsibility-2001",
       "article": "7",
-      "question": "What are the rules on excess of authority or contravention of instructions under the Draft Articles on State Responsibility?",
+      "question": "Does excess of authority remove attribution?",
       "acceptable": [
         "state-responsibility-2001/7"
       ]
@@ -852,7 +852,7 @@
       "id": "state-responsibility-2001-8",
       "instrument": "state-responsibility-2001",
       "article": "8",
-      "question": "What are the rules on conduct directed or controlled by a state under the Draft Articles on State Responsibility?",
+      "question": "When is conduct directed or controlled by a state attributable?",
       "acceptable": [
         "state-responsibility-2001/8"
       ]
@@ -861,7 +861,7 @@
       "id": "state-responsibility-2001-9",
       "instrument": "state-responsibility-2001",
       "article": "9",
-      "question": "What are the rules on conduct carried out in the absence or default under the Draft Articles on State Responsibility?",
+      "question": "When is conduct in the absence or default of authorities attributable?",
       "acceptable": [
         "state-responsibility-2001/9"
       ]
@@ -870,7 +870,7 @@
       "id": "state-responsibility-2001-10",
       "instrument": "state-responsibility-2001",
       "article": "10",
-      "question": "What are the rules on conduct of an insurrectional or other movement under the Draft Articles on State Responsibility?",
+      "question": "When is conduct of an insurrectional movement attributable?",
       "acceptable": [
         "state-responsibility-2001/10"
       ]
@@ -879,7 +879,7 @@
       "id": "state-responsibility-2001-11",
       "instrument": "state-responsibility-2001",
       "article": "11",
-      "question": "What are the rules on conduct acknowledged and adopted by a state as its own under the Draft Articles on State Responsibility?",
+      "question": "When does a state adopt conduct as its own?",
       "acceptable": [
         "state-responsibility-2001/11"
       ]
@@ -888,7 +888,7 @@
       "id": "state-responsibility-2001-12",
       "instrument": "state-responsibility-2001",
       "article": "12",
-      "question": "What are the rules on existence of a breach of an international obligation under the Draft Articles on State Responsibility?",
+      "question": "When does a breach of an international obligation exist?",
       "acceptable": [
         "state-responsibility-2001/12"
       ]
@@ -897,7 +897,7 @@
       "id": "state-responsibility-2001-13",
       "instrument": "state-responsibility-2001",
       "article": "13",
-      "question": "What are the rules on international obligation in force for a state under the Draft Articles on State Responsibility?",
+      "question": "When is an international obligation in force for a state?",
       "acceptable": [
         "state-responsibility-2001/13"
       ]
@@ -906,7 +906,7 @@
       "id": "state-responsibility-2001-14",
       "instrument": "state-responsibility-2001",
       "article": "14",
-      "question": "What are the rules on extension in time of the breach of an international obligation under the Draft Articles on State Responsibility?",
+      "question": "How long does a breach last?",
       "acceptable": [
         "state-responsibility-2001/14"
       ]
@@ -915,7 +915,7 @@
       "id": "state-responsibility-2001-15",
       "instrument": "state-responsibility-2001",
       "article": "15",
-      "question": "What are the rules on breach consisting of a composite act under the Draft Articles on State Responsibility?",
+      "question": "What is a composite act breach?",
       "acceptable": [
         "state-responsibility-2001/15"
       ]
@@ -924,7 +924,7 @@
       "id": "state-responsibility-2001-16",
       "instrument": "state-responsibility-2001",
       "article": "16",
-      "question": "What are the rules on aid or assistance in the commission of an under the Draft Articles on State Responsibility?",
+      "question": "When is a state responsible for aiding a wrongful act?",
       "acceptable": [
         "state-responsibility-2001/16"
       ]
@@ -933,7 +933,7 @@
       "id": "state-responsibility-2001-17",
       "instrument": "state-responsibility-2001",
       "article": "17",
-      "question": "What are the rules on direction and control exercised over the commission under the Draft Articles on State Responsibility?",
+      "question": "When is a state responsible for directing or controlling a wrongful act?",
       "acceptable": [
         "state-responsibility-2001/17"
       ]
@@ -942,7 +942,7 @@
       "id": "state-responsibility-2001-18",
       "instrument": "state-responsibility-2001",
       "article": "18",
-      "question": "What are the rules on coercion of another state under the Draft Articles on State Responsibility?",
+      "question": "When is a state responsible for coercing another state?",
       "acceptable": [
         "state-responsibility-2001/18"
       ]
@@ -951,7 +951,7 @@
       "id": "state-responsibility-2001-19",
       "instrument": "state-responsibility-2001",
       "article": "19",
-      "question": "What are the rules on effect of this chapter under the Draft Articles on State Responsibility?",
+      "question": "What does this chapter cover?",
       "acceptable": [
         "state-responsibility-2001/19"
       ]
@@ -960,7 +960,7 @@
       "id": "state-responsibility-2001-20",
       "instrument": "state-responsibility-2001",
       "article": "20",
-      "question": "What are the rules on consent under the Draft Articles on State Responsibility?",
+      "question": "When does consent preclude wrongfulness?",
       "acceptable": [
         "state-responsibility-2001/20"
       ]
@@ -969,7 +969,7 @@
       "id": "state-responsibility-2001-21",
       "instrument": "state-responsibility-2001",
       "article": "21",
-      "question": "What are the rules on self-defence under the Draft Articles on State Responsibility?",
+      "question": "When does self-defence preclude wrongfulness?",
       "acceptable": [
         "state-responsibility-2001/21"
       ]
@@ -978,7 +978,7 @@
       "id": "state-responsibility-2001-22",
       "instrument": "state-responsibility-2001",
       "article": "22",
-      "question": "What are the rules on countermeasures in respect of an internationally under the Draft Articles on State Responsibility?",
+      "question": "When are countermeasures allowed?",
       "acceptable": [
         "state-responsibility-2001/22"
       ]
@@ -987,7 +987,7 @@
       "id": "state-responsibility-2001-23",
       "instrument": "state-responsibility-2001",
       "article": "23",
-      "question": "What are the rules on force majeure under the Draft Articles on State Responsibility?",
+      "question": "When does force majeure preclude wrongfulness?",
       "acceptable": [
         "state-responsibility-2001/23"
       ]
@@ -996,7 +996,7 @@
       "id": "state-responsibility-2001-24",
       "instrument": "state-responsibility-2001",
       "article": "24",
-      "question": "What are the rules on distress under the Draft Articles on State Responsibility?",
+      "question": "When does distress preclude wrongfulness?",
       "acceptable": [
         "state-responsibility-2001/24"
       ]
@@ -1005,7 +1005,7 @@
       "id": "state-responsibility-2001-25",
       "instrument": "state-responsibility-2001",
       "article": "25",
-      "question": "What are the rules on necessity under the Draft Articles on State Responsibility?",
+      "question": "When does necessity preclude wrongfulness?",
       "acceptable": [
         "state-responsibility-2001/25"
       ]
@@ -1014,7 +1014,7 @@
       "id": "state-responsibility-2001-26",
       "instrument": "state-responsibility-2001",
       "article": "26",
-      "question": "What are the rules on compliance with peremptory norms under the Draft Articles on State Responsibility?",
+      "question": "Can wrongfulness be precluded when peremptory norms are at stake?",
       "acceptable": [
         "state-responsibility-2001/26"
       ]
@@ -1023,7 +1023,7 @@
       "id": "state-responsibility-2001-27",
       "instrument": "state-responsibility-2001",
       "article": "27",
-      "question": "What are the rules on consequences of invoking a circumstance under the Draft Articles on State Responsibility?",
+      "question": "What are the consequences of invoking a circumstance?",
       "acceptable": [
         "state-responsibility-2001/27"
       ]
@@ -1032,7 +1032,7 @@
       "id": "state-responsibility-2001-28",
       "instrument": "state-responsibility-2001",
       "article": "28",
-      "question": "What are the rules on legal consequences of an internationally wrongful act under the Draft Articles on State Responsibility?",
+      "question": "What are the legal consequences of an internationally wrongful act?",
       "acceptable": [
         "state-responsibility-2001/28"
       ]
@@ -1041,7 +1041,7 @@
       "id": "state-responsibility-2001-29",
       "instrument": "state-responsibility-2001",
       "article": "29",
-      "question": "What are the rules on continued duty of performance under the Draft Articles on State Responsibility?",
+      "question": "Does the duty to perform continue?",
       "acceptable": [
         "state-responsibility-2001/29"
       ]
@@ -1050,7 +1050,7 @@
       "id": "state-responsibility-2001-30",
       "instrument": "state-responsibility-2001",
       "article": "30",
-      "question": "What are the rules on cessation and non-repetition under the Draft Articles on State Responsibility?",
+      "question": "What duties of cessation and non-repetition arise?",
       "acceptable": [
         "state-responsibility-2001/30"
       ]
@@ -1059,7 +1059,7 @@
       "id": "state-responsibility-2001-31",
       "instrument": "state-responsibility-2001",
       "article": "31",
-      "question": "What are the rules on reparation under the Draft Articles on State Responsibility?",
+      "question": "What is reparation?",
       "acceptable": [
         "state-responsibility-2001/31"
       ]
@@ -1068,7 +1068,7 @@
       "id": "state-responsibility-2001-32",
       "instrument": "state-responsibility-2001",
       "article": "32",
-      "question": "What are the rules on irrelevance of internal law under the Draft Articles on State Responsibility?",
+      "question": "Does internal law affect responsibility?",
       "acceptable": [
         "state-responsibility-2001/32"
       ]
@@ -1077,7 +1077,7 @@
       "id": "state-responsibility-2001-33",
       "instrument": "state-responsibility-2001",
       "article": "33",
-      "question": "What are the rules on scope of international obligations set out in this part under the Draft Articles on State Responsibility?",
+      "question": "What obligations does this part cover?",
       "acceptable": [
         "state-responsibility-2001/33"
       ]
@@ -1086,7 +1086,7 @@
       "id": "state-responsibility-2001-34",
       "instrument": "state-responsibility-2001",
       "article": "34",
-      "question": "What are the rules on forms of reparation under the Draft Articles on State Responsibility?",
+      "question": "What forms of reparation exist?",
       "acceptable": [
         "state-responsibility-2001/34"
       ]
@@ -1095,7 +1095,7 @@
       "id": "state-responsibility-2001-35",
       "instrument": "state-responsibility-2001",
       "article": "35",
-      "question": "What are the rules on restitution under the Draft Articles on State Responsibility?",
+      "question": "When is restitution required?",
       "acceptable": [
         "state-responsibility-2001/35"
       ]
@@ -1104,7 +1104,7 @@
       "id": "state-responsibility-2001-36",
       "instrument": "state-responsibility-2001",
       "article": "36",
-      "question": "What are the rules on compensation under the Draft Articles on State Responsibility?",
+      "question": "When is compensation due?",
       "acceptable": [
         "state-responsibility-2001/36"
       ]
@@ -1113,7 +1113,7 @@
       "id": "state-responsibility-2001-37",
       "instrument": "state-responsibility-2001",
       "article": "37",
-      "question": "What are the rules on satisfaction under the Draft Articles on State Responsibility?",
+      "question": "When is satisfaction appropriate?",
       "acceptable": [
         "state-responsibility-2001/37"
       ]
@@ -1122,7 +1122,7 @@
       "id": "state-responsibility-2001-38",
       "instrument": "state-responsibility-2001",
       "article": "38",
-      "question": "What are the rules on interest under the Draft Articles on State Responsibility?",
+      "question": "When is interest payable?",
       "acceptable": [
         "state-responsibility-2001/38"
       ]
@@ -1131,7 +1131,7 @@
       "id": "state-responsibility-2001-39",
       "instrument": "state-responsibility-2001",
       "article": "39",
-      "question": "What are the rules on contribution to the injury under the Draft Articles on State Responsibility?",
+      "question": "When may an injured state's conduct reduce reparation?",
       "acceptable": [
         "state-responsibility-2001/39"
       ]
@@ -1140,7 +1140,7 @@
       "id": "state-responsibility-2001-40",
       "instrument": "state-responsibility-2001",
       "article": "40",
-      "question": "What are the rules on application of this chapter under the Draft Articles on State Responsibility?",
+      "question": "When does this chapter apply?",
       "acceptable": [
         "state-responsibility-2001/40"
       ]
@@ -1149,7 +1149,7 @@
       "id": "state-responsibility-2001-41",
       "instrument": "state-responsibility-2001",
       "article": "41",
-      "question": "What are the rules on particular consequences of a serious breach under the Draft Articles on State Responsibility?",
+      "question": "What are the consequences of a serious breach?",
       "acceptable": [
         "state-responsibility-2001/41"
       ]
@@ -1158,7 +1158,7 @@
       "id": "state-responsibility-2001-42",
       "instrument": "state-responsibility-2001",
       "article": "42",
-      "question": "What are the rules on invocation of responsibility by an injured state under the Draft Articles on State Responsibility?",
+      "question": "Who may invoke responsibility?",
       "acceptable": [
         "state-responsibility-2001/42"
       ]
@@ -1167,7 +1167,7 @@
       "id": "state-responsibility-2001-43",
       "instrument": "state-responsibility-2001",
       "article": "43",
-      "question": "What are the rules on notice of claim by an injured state under the Draft Articles on State Responsibility?",
+      "question": "What notice must an injured state give?",
       "acceptable": [
         "state-responsibility-2001/43"
       ]
@@ -1176,7 +1176,7 @@
       "id": "state-responsibility-2001-44",
       "instrument": "state-responsibility-2001",
       "article": "44",
-      "question": "What are the rules on admissibility of claims under the Draft Articles on State Responsibility?",
+      "question": "When are claims admissible?",
       "acceptable": [
         "state-responsibility-2001/44"
       ]
@@ -1185,7 +1185,7 @@
       "id": "state-responsibility-2001-45",
       "instrument": "state-responsibility-2001",
       "article": "45",
-      "question": "What are the rules on loss of the right to invoke responsibility under the Draft Articles on State Responsibility?",
+      "question": "When is the right to invoke responsibility lost?",
       "acceptable": [
         "state-responsibility-2001/45"
       ]
@@ -1194,7 +1194,7 @@
       "id": "state-responsibility-2001-46",
       "instrument": "state-responsibility-2001",
       "article": "46",
-      "question": "What are the rules on plurality of injured states under the Draft Articles on State Responsibility?",
+      "question": "What if several states are injured?",
       "acceptable": [
         "state-responsibility-2001/46"
       ]
@@ -1203,7 +1203,7 @@
       "id": "state-responsibility-2001-47",
       "instrument": "state-responsibility-2001",
       "article": "47",
-      "question": "What are the rules on plurality of responsible states under the Draft Articles on State Responsibility?",
+      "question": "What if several states are responsible?",
       "acceptable": [
         "state-responsibility-2001/47"
       ]
@@ -1212,7 +1212,7 @@
       "id": "state-responsibility-2001-48",
       "instrument": "state-responsibility-2001",
       "article": "48",
-      "question": "What are the rules on invocation of responsibility by a state other under the Draft Articles on State Responsibility?",
+      "question": "When may a non-injured state invoke responsibility?",
       "acceptable": [
         "state-responsibility-2001/48"
       ]
@@ -1221,7 +1221,7 @@
       "id": "state-responsibility-2001-49",
       "instrument": "state-responsibility-2001",
       "article": "49",
-      "question": "What are the rules on object and limits of countermeasures under the Draft Articles on State Responsibility?",
+      "question": "What are the limits of countermeasures?",
       "acceptable": [
         "state-responsibility-2001/49"
       ]
@@ -1230,7 +1230,7 @@
       "id": "state-responsibility-2001-50",
       "instrument": "state-responsibility-2001",
       "article": "50",
-      "question": "What are the rules on obligations not affected by countermeasures under the Draft Articles on State Responsibility?",
+      "question": "Which obligations are unaffected by countermeasures?",
       "acceptable": [
         "state-responsibility-2001/50"
       ]
@@ -1239,7 +1239,7 @@
       "id": "state-responsibility-2001-51",
       "instrument": "state-responsibility-2001",
       "article": "51",
-      "question": "What are the rules on proportionality under the Draft Articles on State Responsibility?",
+      "question": "What is proportionality in countermeasures?",
       "acceptable": [
         "state-responsibility-2001/51"
       ]
@@ -1248,7 +1248,7 @@
       "id": "state-responsibility-2001-52",
       "instrument": "state-responsibility-2001",
       "article": "52",
-      "question": "What are the rules on conditions relating to resort to countermeasures under the Draft Articles on State Responsibility?",
+      "question": "What conditions govern countermeasures?",
       "acceptable": [
         "state-responsibility-2001/52"
       ]
@@ -1257,7 +1257,7 @@
       "id": "state-responsibility-2001-53",
       "instrument": "state-responsibility-2001",
       "article": "53",
-      "question": "What are the rules on termination of countermeasures under the Draft Articles on State Responsibility?",
+      "question": "When do countermeasures end?",
       "acceptable": [
         "state-responsibility-2001/53"
       ]
@@ -1266,7 +1266,7 @@
       "id": "state-responsibility-2001-54",
       "instrument": "state-responsibility-2001",
       "article": "54",
-      "question": "What are the rules on measures taken by states other than an injured state under the Draft Articles on State Responsibility?",
+      "question": "What measures may non-injured states take?",
       "acceptable": [
         "state-responsibility-2001/54"
       ]
@@ -1275,7 +1275,7 @@
       "id": "state-responsibility-2001-55",
       "instrument": "state-responsibility-2001",
       "article": "55",
-      "question": "What are the rules on lex specialis under the Draft Articles on State Responsibility?",
+      "question": "When does lex specialis apply?",
       "acceptable": [
         "state-responsibility-2001/55"
       ]
@@ -1284,7 +1284,7 @@
       "id": "state-responsibility-2001-56",
       "instrument": "state-responsibility-2001",
       "article": "56",
-      "question": "What are the rules on questions of state responsibility not regulated under the Draft Articles on State Responsibility?",
+      "question": "What issues are not regulated here?",
       "acceptable": [
         "state-responsibility-2001/56"
       ]
@@ -1293,7 +1293,7 @@
       "id": "state-responsibility-2001-57",
       "instrument": "state-responsibility-2001",
       "article": "57",
-      "question": "What are the rules on responsibility of an international organization under the Draft Articles on State Responsibility?",
+      "question": "When is an international organization responsible?",
       "acceptable": [
         "state-responsibility-2001/57"
       ]
@@ -1302,7 +1302,7 @@
       "id": "state-responsibility-2001-58",
       "instrument": "state-responsibility-2001",
       "article": "58",
-      "question": "What are the rules on individual responsibility under the Draft Articles on State Responsibility?",
+      "question": "When is an individual responsible?",
       "acceptable": [
         "state-responsibility-2001/58"
       ]
@@ -1311,7 +1311,7 @@
       "id": "state-responsibility-2001-59",
       "instrument": "state-responsibility-2001",
       "article": "59",
-      "question": "What are the rules on charter of the united nations under the Draft Articles on State Responsibility?",
+      "question": "How does the UN Charter interact?",
       "acceptable": [
         "state-responsibility-2001/59"
       ]
