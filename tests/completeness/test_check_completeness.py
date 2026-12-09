@@ -29,10 +29,11 @@ def test_real_corpus_is_complete() -> None:
         return
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "official=87" in combined, combined
+    assert "official=85" in combined, combined
     assert "official=59" in combined, combined
-    assert "present=146" in combined, combined
+    assert "present=144" in combined, combined
     assert "missing=0" in combined, combined
+    assert "non-articolo=2" in combined, combined
     assert "duplicated=0" in combined, combined
 
 

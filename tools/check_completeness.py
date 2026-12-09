@@ -35,7 +35,7 @@ FOOTER_RE = re.compile(
     r"Nations Unies|Recueil des Traités|^\s*\d{3,4}\s*$"
 )
 
-HEADING_RE = re.compile(r"^Article\s+([0-9A-Za-z]+)[.,]?\s*$", re.IGNORECASE)
+HEADING_RE = re.compile(r"^Article\s+([0-9A-Za-z]+)[.,]?\s*$")
 
 
 def _default_root() -> Path:
@@ -78,28 +78,15 @@ def _official_items(pdf_path: Path):
 
     items = []
     texts = {}
-    if has_preamble:
-        items.append("preamble")
-        texts["preamble"] = ""
 
     for position, (index, kind, key) in enumerate(markers):
         if kind == "annex":
-            items.append("annex")
-            start = index
-            end = markers[position + 1][0] if position + 1 < len(markers) else len(lines)
-            texts["annex"] = _normalize_text("\n".join(lines[start:end]))
             continue
         if key not in items:
             items.append(key)
         start = index
         end = markers[position + 1][0] if position + 1 < len(markers) else len(lines)
         texts[key] = _normalize_text("\n".join(lines[start:end]))
-
-    # Keep the preamble text as everything before the first article heading,
-    # when it exists.
-    if has_preamble and markers:
-        first_article_index = markers[0][0]
-        texts["preamble"] = _normalize_text("\n".join(lines[:first_article_index]))
 
     return items, texts
 
@@ -120,17 +107,59 @@ def check(root: Path):
         ]
         unit_counts = {}
         unit_texts = {}
-        for unit in units:
+        positions_by_key = {}
+        for index, unit in enumerate(units, 1):
             key = str(unit.get("article", ""))
             unit_counts[key] = unit_counts.get(key, 0) + 1
             unit_texts.setdefault(key, []).append(_normalize_text(unit.get("text", "")))
+            positions_by_key.setdefault(key, []).append(index)
+
+        # Units that are not part of the official numbering (preamble, annex,
+        # final clauses) are declared as non-articles.
+        official_index = {key: i for i, key in enumerate(items)}
+        for key in sorted(unit_counts):
+            if key not in official_index:
+                results.append(
+                    {
+                        "instrument": instrument,
+                        "article": key,
+                        "count": unit_counts[key],
+                        "verdict": "non-articolo",
+                    }
+                )
+
+        # Detect the first inversion in the order of the units.
+        ordered_positions = [
+            (position, str(unit.get("article", "")))
+            for position, unit in enumerate(units, 1)
+            if str(unit.get("article", "")) in official_index
+        ]
+        previous_index = None
+        previous_position = None
+        previous_key = None
+        for position, key in ordered_positions:
+            current_index = official_index[key]
+            if previous_index is not None and current_index <= previous_index:
+                results.append(
+                    {
+                        "instrument": instrument,
+                        "article": f"{previous_key},{key}",
+                        "count": 2,
+                        "verdict": "ordine-sbagliato",
+                        "positions": (previous_position, position),
+                    }
+                )
+                break
+            previous_index = current_index
+            previous_position = position
+            previous_key = key
 
         for official_key in items:
             count = unit_counts.get(official_key, 0)
             if count == 0:
-                verdict = "missing"
+                verdict = "numero-mancante"
             elif count > 1:
-                verdict = "duplicated"
+                verdict = "numero-duplicato"
             else:
                 unit_text = unit_texts[official_key][0]
                 official_text = official_texts.get(official_key, "")
@@ -156,17 +185,21 @@ def check(root: Path):
                 }
             )
 
-        # Report units that do not correspond to any official article.
+        # Report duplicated article numbers, including non-official ones.
         for key, count in sorted(unit_counts.items(), key=lambda pair: pair[0]):
-            if key not in items:
+            if count > 1 and key not in items:
                 results.append(
                     {
                         "instrument": instrument,
                         "article": key,
                         "count": count,
-                        "verdict": "extra",
+                        "verdict": "numero-duplicato",
+                        "positions": tuple(positions_by_key[key]),
                     }
                 )
+
+        # Report units that do not correspond to any official article.
+        # Non-official units are already reported as non-articolo above.
 
     return results
 
@@ -185,39 +218,69 @@ def main(argv: list) -> int:
     root = Path(args.root).resolve() if args.root else _default_root()
     results = check(root)
 
-    counts = {"present": 0, "missing": 0, "duplicated": 0, "partial": 0, "extra": 0}
+    counts = {"present": 0, "numero-mancante": 0, "numero-duplicato": 0, "partial": 0, "non-articolo": 0, "ordine-sbagliato": 0}
     for result in results:
-        counts[result["verdict"]] += 1
+        counts[result["verdict"]] = counts.get(result["verdict"], 0) + 1
 
     for result in results:
-        if result["verdict"] != "present":
+        if result["verdict"] == "present":
+            continue
+        if result["verdict"] == "numero-mancante":
+            print(f"numero-mancante: {result['instrument']} article {result['article']}")
+        elif result["verdict"] == "numero-duplicato":
+            positions = result.get("positions", ())
             print(
-                f"{result['verdict']}: {result['instrument']} article {result['article']}"
+                f"numero-duplicato: {result['instrument']} article {result['article']} "
+                f"(positions {', '.join(str(p) for p in positions)})"
             )
+        elif result["verdict"] == "ordine-sbagliato":
+            positions = result.get("positions", ())
+            print(
+                f"ordine-sbagliato: {result['instrument']} positions "
+                f"{', '.join(str(p) for p in positions)} ({result['article']})"
+            )
+        elif result["verdict"] == "non-articolo":
+            print(f"non-articolo: {result['instrument']} {result['article']}")
+        else:
+            print(f"{result['verdict']}: {result['instrument']} article {result['article']}")
 
     by_instrument = {}
     for result in results:
-        by_instrument.setdefault(result["instrument"], {"official": 0, "present": 0})
-        if result["verdict"] != "extra":
+        by_instrument.setdefault(result["instrument"], {"official": 0, "present": 0, "non-articolo": 0})
+        if result["verdict"] != "non-articolo":
             by_instrument[result["instrument"]]["official"] += 1
         if result["verdict"] == "present":
             by_instrument[result["instrument"]]["present"] += 1
+        if result["verdict"] == "non-articolo":
+            by_instrument[result["instrument"]]["non-articolo"] += 1
 
     for instrument in INSTRUMENTS:
         if instrument in by_instrument:
             info = by_instrument[instrument]
+            status = "completo" if (
+                counts["numero-mancante"] == 0
+                and counts["numero-duplicato"] == 0
+                and counts["ordine-sbagliato"] == 0
+            ) else "incompleto"
             print(
-                f"{instrument}: official={info['official']}, present={info['present']}"
+                f"{instrument}: official={info['official']}, present={info['present']}, "
+                f"non-articolo={info['non-articolo']}, status={status}"
             )
+            if status == "completo":
+                print(f"completo: {instrument}")
 
     print(
         "articles: "
-        f"present={counts['present']}, missing={counts['missing']}, "
-        f"duplicated={counts['duplicated']}, partial={counts['partial']}, "
-        f"extra={counts['extra']}"
+        f"present={counts['present']}, missing={counts['numero-mancante']}, "
+        f"duplicated={counts['numero-duplicato']}, partial={counts['partial']}, "
+        f"non-articolo={counts['non-articolo']}, ordine-sbagliato={counts['ordine-sbagliato']}"
     )
 
-    if args.check and (counts["missing"] or counts["duplicated"]):
+    if args.check and (
+        counts["numero-mancante"]
+        or counts["numero-duplicato"]
+        or counts["ordine-sbagliato"]
+    ):
         return 1
     return 0
 
