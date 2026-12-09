@@ -113,6 +113,14 @@ jobs:
         run: |
           python tools/check_site.py --check
 
+      - name: run the rendered content tests
+        run: |
+          python tests/rendered/test_check_rendered.py
+
+      - name: check rendered content
+        run: |
+          python tools/check_rendered.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py
