@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir -p .tmp-source-pdfs
           curl -fL -o .tmp-source-pdfs/vienna-1969.pdf \
-            https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf
+            "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf"
 
       - name: report tool versions
         run: |
