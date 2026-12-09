@@ -61,7 +61,8 @@ def _load_source(root: Path) -> dict[str, str]:
         idx = 0
         while idx < len(block_lines) and block_lines[idx].strip() == "":
             idx += 1
-        if idx < len(block_lines):
+        # drop the article title (one or more non-empty lines)
+        while idx < len(block_lines) and block_lines[idx].strip() != "":
             idx += 1
         while idx < len(block_lines) and block_lines[idx].strip() == "":
             idx += 1
@@ -95,7 +96,7 @@ def _normalize(text: str) -> str:
 
 
 def _fix_hyphens(text: str) -> str:
-    return re.sub(r"(\w+)-\n\s*(\w+)", r"\1-\2", text)
+    return re.sub(r"(\w+)\s*-\s*\n\s*(\w+)", r"\1-\2", text)
 
 
 def _fix_breaks(text: str, token_set: set[str]) -> str:
@@ -107,7 +108,7 @@ def _fix_breaks(text: str, token_set: set[str]) -> str:
             return merged
         return match.group(0)
 
-    return re.sub(r"(\w+)\n\s*(\w+)", merge, text)
+    return re.sub(r"(\w+)\s*\n\s*(\w+)", merge, text)
 
 def _compare(ours_text: str, source_text: str) -> tuple[str, list[dict]]:
     ours_body = split_heading(ours_text)[1]

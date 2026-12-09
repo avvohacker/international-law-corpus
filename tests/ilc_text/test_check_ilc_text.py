@@ -25,8 +25,8 @@ def test_real_repository() -> None:
     assert result.returncode == 1, result.stdout + result.stderr
     combined = result.stdout + result.stderr
     assert "units: total=87" in combined, combined
-    assert "identico=19" in combined, combined
-    assert "parole=68" in combined, combined
+    assert "identico=36" in combined, combined
+    assert "parole=51" in combined, combined
 
 
 def test_changed_word_fails_and_is_named() -> None:
