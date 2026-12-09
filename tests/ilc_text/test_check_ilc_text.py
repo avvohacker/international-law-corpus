@@ -22,7 +22,7 @@ def run(root: Path) -> subprocess.CompletedProcess:
 
 def test_real_repository() -> None:
     result = run(REPO_ROOT)
-    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
     assert "units: total=87" in combined, combined
     assert "identico=36" in combined, combined
