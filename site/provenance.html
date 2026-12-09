@@ -31,7 +31,7 @@
           pages concatenated in order; no reflow.</td></tr>
         <tr><th>JSONL</th><td><code>vienna-1969/units.jsonl</code></td></tr>
         <tr><th>JSONL SHA-256 (computed)</th>
-          <td><code>ca7ca513a14556f51a5872336aff89fb913ac6ad211bc9bc2be3ecee6dc5db84</code></td></tr>
+          <td><code>b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd</code></td></tr>
         <tr><th>Corpus JSON</th>
           <td><a href="data/corpus.json">data/corpus.json</a></td></tr>
         <tr><th>Corpus JSON SHA-256 (computed)</th>
@@ -120,11 +120,11 @@
       byte-for-byte.</p>
       <pre>bash vienna-1969/build.sh
 # expected final lines:
-#   SHA-256: ca7ca513a14556f51a5872336aff89fb913ac6ad211bc9bc2be3ecee6dc5db84
+#   SHA-256: b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd
 #   units: 87</pre></li>
       <li><p>Compute the JSONL hash.</p>
       <pre>sha256sum vienna-1969/units.jsonl
-# expected: ca7ca513a14556f51a5872336aff89fb913ac6ad211bc9bc2be3ecee6dc5db84  vienna-1969/units.jsonl</pre></li>
+# expected: b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd  vienna-1969/units.jsonl</pre></li>
       <li><p>Or check both hashes and the counts in one command.</p>
       <pre>python3 tools/provenance.py --check --pdf /tmp/vclt-untc.pdf
 # expected: provenance check passed.</pre></li>

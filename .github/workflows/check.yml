@@ -153,6 +153,14 @@ jobs:
         run: |
           python tools/check_ilc_text.py --check
 
+      - name: run the consulted date tests
+        run: |
+          python tests/consulted/test_check_consulted.py
+
+      - name: check consulted dates
+        run: |
+          python tools/check_consulted.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py

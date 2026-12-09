@@ -130,7 +130,7 @@ def validate_record(record: dict, line_no: int, path: Path) -> list[str]:
         return errs
 
     keys = set(record.keys())
-    expected = {"article", "text", "source"}
+    expected = {"article", "text", "source", "consulted"}
     if keys != expected:
         extra = keys - expected
         missing = expected - keys
@@ -219,6 +219,13 @@ def validate_record(record: dict, line_no: int, path: Path) -> list[str]:
                 f"line {line_no}: field 'source.binding' value {binding!r} "
                 f"is not allowed (expected one of: {', '.join(sorted(ALLOWED_BINDINGS))})"
             )
+
+    # --- consulted ---
+    consulted = record.get("consulted")
+    if not isinstance(consulted, str):
+        errs.append(f"line {line_no}: field 'consulted' must be a string")
+    elif not consulted:
+        errs.append(f"line {line_no}: field 'consulted' must be non-empty")
 
     return errs
 
