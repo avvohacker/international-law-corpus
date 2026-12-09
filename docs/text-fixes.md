@@ -70,6 +70,13 @@ signature sheet. Source: ILC PDF, `https://legal.un.org/ilc/texts/instruments/en
 
 ## Typographic repairs (ILC vs UNTS, 24 differences)
 
+Counting note: the "24 differences" are article-level (one per article: 1, 2, 5, 7,
+12, 13, 14, 19, 25, 30, 31, 40, 41, 54, 56, 58, 66, 67, 69, 75, 77, 78, 79, 80).
+Each article-level difference expands into several token-level repairs, so the 24
+articles yield 103 typographic token repairs below (plus 3 substantive and 2 false).
+The 2 false articles (1 and 40) contribute no repairs.
+
+
 Proposed repairs for the typographic differences among the 24 article-level
 differences between the ILC text and the UNTC text. Source: ILC PDF,
 `https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf`
