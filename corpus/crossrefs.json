@@ -1,7 +1,7 @@
 {
   "instrument": "vienna-1969",
   "source": "vienna-1969/units.jsonl",
-  "source_sha256": "ca7ca513a14556f51a5872336aff89fb913ac6ad211bc9bc2be3ecee6dc5db84",
+  "source_sha256": "00f4480af89083d8f25460d3f252ceb354131bdedcd70a6ffece56184c8a5d48",
   "counts": {
     "references": 60,
     "articles_with_references": 22,
@@ -169,7 +169,7 @@
         "to": "30",
         "paragraph": 4,
         "text": "article 30, paragraph 4",
-        "sentence": "The amending agreement does not bind any State already a party to the treaty which does not become a party to the amending agreement; article 30, paragraph 4(6), applies in relation to such State."
+        "sentence": "The amending agreement does not bind any State already a party to the treaty which does not become a party to the amending agreement; article 30, paragraph 4 (b), applies in relation to such State."
       }
     ],
     "44": [
@@ -287,19 +287,19 @@
         "to": "65",
         "paragraph": 3,
         "text": "paragraph 3 of article 65",
-        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of twelve months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
+        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of 12 months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
       },
       {
         "to": "53",
         "paragraph": null,
         "text": "article 53 or 64",
-        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of twelve months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
+        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of 12 months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
       },
       {
         "to": "64",
         "paragraph": null,
         "text": "article 53 or 64",
-        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of twelve months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
+        "sentence": "If, under paragraph 3 of article 65, no solution has been reached within a period of 12 months following the date on which the objection was raised, the following procedures shall be followed: (a) Any one of the parties to a dispute concerning the application or the interpreta tion of article 53 or 64 may, by a written application, submit it to the Interna tional Court of Justice for a decision unless the parties by common consent agree to submit the dispute to arbitration; (b) Any one of the parties to a dispute concerning the application or the interpreta tion of any of the other articles in Part V of the present Convention may set in motion the procedure specified in the Annex to the Convention by submitting a request to that effect to the Secretary-General of the United Nations."
       }
     ],
     "67": [
@@ -313,13 +313,13 @@
         "to": "65",
         "paragraph": 2,
         "text": "paragraphs 2 or 3 of article 65",
-        "sentence": "Any act declaring invalid, terminating, withdrawing from or suspending the operation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 of article 65 shall be carried out through an instrument communicated to the other parties."
+        "sentence": "Any act of declaring invalid, terminating, withdrawing from or suspending the operation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 of article 65 shall be carried out through an instrument communicated to the other parties."
       },
       {
         "to": "65",
         "paragraph": 3,
         "text": "paragraphs 2 or 3 of article 65",
-        "sentence": "Any act declaring invalid, terminating, withdrawing from or suspending the operation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 of article 65 shall be carried out through an instrument communicated to the other parties."
+        "sentence": "Any act of declaring invalid, terminating, withdrawing from or suspending the operation of a treaty pursuant to the provisions of the treaty or of paragraphs 2 or 3 of article 65 shall be carried out through an instrument communicated to the other parties."
       }
     ],
     "68": [
@@ -352,26 +352,26 @@
       {
         "to": "49",
         "paragraph": null,
-        "text": "articles 49, 50, 51 or 52",
-        "sentence": "In cases falling under articles 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
+        "text": "article 49, 50, 51 or 52",
+        "sentence": "In cases falling under article 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
       },
       {
         "to": "50",
         "paragraph": null,
-        "text": "articles 49, 50, 51 or 52",
-        "sentence": "In cases falling under articles 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
+        "text": "article 49, 50, 51 or 52",
+        "sentence": "In cases falling under article 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
       },
       {
         "to": "51",
         "paragraph": null,
-        "text": "articles 49, 50, 51 or 52",
-        "sentence": "In cases falling under articles 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
+        "text": "article 49, 50, 51 or 52",
+        "sentence": "In cases falling under article 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
       },
       {
         "to": "52",
         "paragraph": null,
-        "text": "articles 49, 50, 51 or 52",
-        "sentence": "In cases falling under articles 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
+        "text": "article 49, 50, 51 or 52",
+        "sentence": "In cases falling under article 49, 50, 51 or 52, paragraph 2 does not apply with respect to the party to which the fraud, the act of corruption or the coercion is imputable."
       }
     ],
     "71": [
@@ -391,9 +391,9 @@
     "78": [
       {
         "to": "77",
-        "paragraph": null,
-        "text": "article 77",
-        "sentence": "Except as the treaty or the present Convention otherwise provide, any notifica tion or communication to be made by any State under the present Convention shall: (a) If there is no depositary, be transmitted direct to the States for which it is in tended, or if there is a depositary, to the latter; (b) Be considered as having been made by the State in question only upon its receipt by the State to which it was transmitted or, as the case may be, upon its receipt by the depositary; (c) If transmitted to a depositary, be considered as received by the State for which it was intended only when the latter State has been informed by the depositary in accordance with article 77, paragraph \\(e)."
+        "paragraph": 1,
+        "text": "article 77, paragraph 1",
+        "sentence": "Except as the treaty or the present Convention otherwise provide, any notifica tion or communication to be made by any State under the present Convention shall: (a) If there is no depositary, be transmitted direct to the States for which it is in tended, or if there is a depositary, to the latter; (b) Be considered as having been made by the State in question only upon its receipt by the State to which it was transmitted or, as the case may be, upon its receipt by the depositary; (c) If transmitted to a depositary, be considered as received by the State for which it was intended only when the latter State has been informed by the depositary in accordance with article 77, paragraph 1 (e)."
       }
     ],
     "83": [

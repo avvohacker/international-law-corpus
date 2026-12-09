@@ -31,7 +31,7 @@
           pages concatenated in order; no reflow.</td></tr>
         <tr><th>JSONL</th><td><code>vienna-1969/units.jsonl</code></td></tr>
         <tr><th>JSONL SHA-256 (computed)</th>
-          <td><code>b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd</code></td></tr>
+          <td><code>00f4480af89083d8f25460d3f252ceb354131bdedcd70a6ffece56184c8a5d48</code></td></tr>
         <tr><th>Corpus JSON</th>
           <td><a href="data/corpus.json">data/corpus.json</a></td></tr>
         <tr><th>Corpus JSON SHA-256 (computed)</th>
@@ -45,7 +45,7 @@
         <tr><th>Data schema SHA-256 (computed)</th>
           <td><code>b7c31869c8055c9754b928a2e83f943fa77e564c636c05f975c74ac93d6366ad</code></td></tr>
         <tr><th>Units</th><td>87</td></tr>
-        <tr><th>Characters</th><td>61,467</td></tr>
+        <tr><th>Characters</th><td>61,477</td></tr>
       </tbody>
     </table>
     <h2>Instruments with a recorded nature</h2>
@@ -120,11 +120,11 @@
       byte-for-byte.</p>
       <pre>bash vienna-1969/build.sh
 # expected final lines:
-#   SHA-256: b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd
+#   SHA-256: 00f4480af89083d8f25460d3f252ceb354131bdedcd70a6ffece56184c8a5d48
 #   units: 87</pre></li>
       <li><p>Compute the JSONL hash.</p>
       <pre>sha256sum vienna-1969/units.jsonl
-# expected: b19ce0b809409d07ac600511a4bea3fcf95edf1d00a418028c15ca21c7e865fd  vienna-1969/units.jsonl</pre></li>
+# expected: 00f4480af89083d8f25460d3f252ceb354131bdedcd70a6ffece56184c8a5d48  vienna-1969/units.jsonl</pre></li>
       <li><p>Or check both hashes and the counts in one command.</p>
       <pre>python3 tools/provenance.py --check --pdf /tmp/vclt-untc.pdf
 # expected: provenance check passed.</pre></li>
@@ -153,7 +153,7 @@
           <td>An extraction that loses a line or paragraph</td>
           <td>If the damaged JSONL is committed with a new hash, the build and
           the hash match it perfectly. The check proves identity, not
-          completeness. The character count (61,467) is a tripwire,
+          completeness. The character count (61,477) is a tripwire,
           not a proof: it can be updated with the file.</td>
           <td>Extract independently (for example with <code>pdftotext</code>)
           and diff; compare page-by-page text coverage and article boundaries;
