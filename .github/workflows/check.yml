@@ -172,6 +172,10 @@ jobs:
         run: |
           python tools/check_ilc_text.py --check
 
+      - name: check PDF text-layer misreads
+        run: |
+          python tools/check_pdf_garbling.py --check
+
       - name: run the consulted date tests
         run: |
           python tests/consulted/test_check_consulted.py

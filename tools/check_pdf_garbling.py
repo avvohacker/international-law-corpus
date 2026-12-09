@@ -80,12 +80,7 @@ def scan(root: Path):
     return results
 
 
-VERDICTS = [
-    # state-responsibility-2001 art.1 heading "Article l" (l for 1): real misread,
-    # already recorded as a certain text defect in corpus/text-defects-state-responsibility-2001.json.
-    {"instrument": "state-responsibility-2001", "article": "1", "pattern": "C",
-     "verdict": "legitimate", "reason": "already recorded as a certain defect (art-1-heading-l); corpus keeps the misread by design."},
-]
+VERDICTS = []
 
 def _verdict_for(case):
     for v in VERDICTS:
