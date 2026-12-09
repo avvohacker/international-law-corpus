@@ -169,6 +169,14 @@ jobs:
         run: |
           python tools/check_published.py --check
 
+      - name: run the HTML validity tests
+        run: |
+          python tests/html/test_check_html.py
+
+      - name: check HTML validity
+        run: |
+          python tools/check_html.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py

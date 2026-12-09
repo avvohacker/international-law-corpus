@@ -1412,7 +1412,7 @@ def _build_provenance_page(manifest: dict, data_files: dict[str, str]) -> str:
     <p>Each corpus source is classified by its binding value in the
     manifest (<code>corpus/manifest.json</code>). A non-binding source
     has binding <code>un general assembly resolution</code>,
-    <code>ilc text</code>, <code>soft law</code or
+    <code>ilc text</code>, <code>soft law</code> or
     <code>unclassified</code>; every other allowed binding value is
     binding. A non-binding source must record a nature: the check
     <code>tools/check_nature.py</code> fails if it does not.</p>
@@ -2418,6 +2418,13 @@ li { margin-bottom: 0.25rem; }
 .search-result-meta { display: block; color: var(--link); font-weight: bold; font-size: 0.9rem; }
 .search-result-text { display: block; white-space: pre-wrap; font-size: 0.95rem; }
 mark { background: #ffe58a; color: inherit; }
+.article-list { list-style: none; padding-left: 0; }
+.changelog { list-style: none; padding-left: 0; }
+.crossrefs-article { margin: 1.5rem 0; }
+.example-address, .example-reference { white-space: pre-wrap; word-break: break-all; }
+.full-text { margin: 1rem 0; }
+.instrument { font-size: 0.85rem; color: var(--muted); }
+.instrument-nature { font-size: 0.9rem; color: var(--muted); font-style: italic; }
 """
 
 

@@ -111,3 +111,10 @@ li { margin-bottom: 0.25rem; }
 .search-result-meta { display: block; color: var(--link); font-weight: bold; font-size: 0.9rem; }
 .search-result-text { display: block; white-space: pre-wrap; font-size: 0.95rem; }
 mark { background: #ffe58a; color: inherit; }
+.article-list { list-style: none; padding-left: 0; }
+.changelog { list-style: none; padding-left: 0; }
+.crossrefs-article { margin: 1.5rem 0; }
+.example-address, .example-reference { white-space: pre-wrap; word-break: break-all; }
+.full-text { margin: 1rem 0; }
+.instrument { font-size: 0.85rem; color: var(--muted); }
+.instrument-nature { font-size: 0.9rem; color: var(--muted); font-style: italic; }
