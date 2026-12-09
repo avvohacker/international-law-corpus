@@ -137,6 +137,14 @@ jobs:
         run: |
           python tools/check_article_claims.py --check
 
+      - name: run the label confusion tests
+        run: |
+          python tests/label_confusion/test_check_label_confusion.py
+
+      - name: check label confusion
+        run: |
+          python tools/check_label_confusion.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py
