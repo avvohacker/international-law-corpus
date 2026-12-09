@@ -345,6 +345,7 @@ def _build_index(instruments: list[dict]) -> str:
       </tr>"""
         )
     body = "\n".join(rows)
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2022,6 +2023,45 @@ def _build_source_text_page(manifest: dict, differences: list[dict]) -> str:
             "      </tr>"
         )
     body = "\n".join(rows)
+
+    notes = [
+        ("2", "Clause labels (f), (h), (i) are misread as symbols in the UNTS scan.", "form", "UNTS (certified text)"),
+        ("7", "Clause (b) is misread as (6).", "form", "UNTS (certified text)"),
+        ("12", "Clause (b) is misread as (o).", "form", "UNTS (certified text)"),
+        ("14", "Clause (a) is misread as («).", "form", "UNTS (certified text)"),
+        ("19", "ILC has \u201cfailing under\u201d where UNTS has \u201cfalling under\u201d in the incompatibility clause.", "sense", "UNTS (certified text)"),
+        ("25", "Part and paragraph numerals (III., 1.) are misread as (m., i.).", "form", "UNTS (certified text)"),
+        ("30", "Clause (b) is misread as (o).", "form", "UNTS (certified text)"),
+        ("31", "\u201cconnection\u201d versus \u201cconnexion\u201d (spelling variant).", "form", "UNTS (certified text)"),
+        ("40", "Several words and numerals are garbled by the UNTS scan.", "form", "UNTS (certified text)"),
+        ("41", "Paragraph and clause numerals (1 (a), 1.) are misread as (l (a), i.).", "form", "UNTS (certified text)"),
+        ("54", "Clause (b) is misread as (6).", "form", "UNTS (certified text)"),
+        ("56", "Clauses (a) and (b) are misread as (\u00e0) and (6).", "form", "UNTS (certified text)"),
+        ("58", "Paragraph 1 (a) is misread as \\(a).", "form", "UNTS (certified text)"),
+        ("66", "\u201c12 months\u201d versus \u201ctwelve months\u201d.", "form", "UNTS (certified text)"),
+        ("67", "\u201cact of declaring invalid\u201d versus \u201cact declaring invalid\u201d (missing \u201cof\u201d).", "form", "UNTS (certified text)"),
+        ("69", "\u201carticle\u201d versus \u201carticles\u201d before the list of articles.", "form", "UNTS (certified text)"),
+        ("75", "Part numeral VII. is misread as vu.", "form", "UNTS (certified text)"),
+        ("77", "Clause (f) is misread as (/).", "form", "UNTS (certified text)"),
+        ("78", "\u201cparagraph 1 (e)\u201d versus \u201cparagraph \\(e)\u201d (scan artifact).", "form", "UNTS (certified text)"),
+        ("79", "Clauses (a), (b), numeral I and \u201cinitio\u201d are misread.", "form", "UNTS (certified text)"),
+        ("80", "Part numeral VIII. is misread as vin.", "form", "UNTS (certified text)"),
+    ]
+    note_rows = []
+    for article, change, kind, recommend in notes:
+        highlight = " (shifts the meaning)" if kind == "sense" else ""
+        note_rows.append(
+            "      <tr>\n"
+            f"        <td>{html_escape(article)}</td>\n"
+            f"        <td>{html_escape(change)}{html_escape(highlight)}</td>\n"
+            f"        <td>{html_escape(kind)}</td>\n"
+            f"        <td>{html_escape(recommend)}</td>\n"
+            "      </tr>"
+        )
+    notes_body = "\n".join(note_rows)
+    form_count = sum(1 for item in notes if item[2] == "form")
+    sense_count = sum(1 for item in notes if item[2] == "sense")
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2054,6 +2094,18 @@ def _build_source_text_page(manifest: dict, differences: list[dict]) -> str:
       </thead>
       <tbody>
 {body}
+      </tbody>
+    </table>
+    <h3>What the differences mean</h3>
+    <p>{form_count} of the {len(notes)} differences are of form (spelling, numerals or scan misreads);
+    {sense_count} shifts the meaning: article 19, where \u201cfailing under\u201d (ILC) should read
+    \u201cfalling under\u201d (UNTS), changes the condition for incompatibility of a reservation.</p>
+    <table>
+      <thead>
+        <tr><th>Article</th><th>What changes in practice</th><th>Form or sense</th><th>Text I would use</th></tr>
+      </thead>
+      <tbody>
+{notes_body}
       </tbody>
     </table>
     <h2>4. If the other text says something different</h2>
