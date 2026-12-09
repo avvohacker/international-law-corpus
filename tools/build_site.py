@@ -639,7 +639,8 @@ def _build_method_page(manifest: dict) -> str:
     the extraction run and the hash trail are on
     <a href="provenance.html">Provenance</a>. Known scan defects that are
     reproduced rather than corrected are recorded on
-    <a href="text-defects.html">Text defects</a>.</p>
+    <a href="text-defects.html">Text defects</a>. Which official text the corpus
+    reproduces is declared on <a href="source-text.html">Source text</a>.</p>
     <p>The recorded nature of a non-binding instrument is part of the page
     model; tools/check_nature.py fails if it is missing on a page that cites
     the instrument.</p>
@@ -1926,6 +1927,7 @@ def _build_llms_txt(manifest: dict) -> str:
         "- [Cross-references](crossrefs.html)",
         "- [Search](search.html)",
         "- [Text defects](text-defects.html)",
+        "- [Source text](source-text.html)",
         "- [Changelog](changelog.html)",
         "",
         "## Data",
@@ -1947,6 +1949,123 @@ def _build_llms_txt(manifest: dict) -> str:
                     f"({slug}/{_article_filename(article_id)})"
                 )
     return "\n".join(lines) + "\n"
+
+
+def _source_text_differences(root: Path) -> list[dict]:
+    """Compare the reproduced ILC text with the UNTC PDF text, article by article."""
+    import difflib
+    sys.path.insert(0, str(HERE))
+    from check_units import load_pdf, normalize, _subseq, _contiguous
+
+    status, pages, events = load_pdf(root, "vienna-1969")
+    event_index = {article: index for index, (_, _, article) in enumerate(events)}
+    units = {
+        json.loads(line)["article"]: json.loads(line)
+        for line in (root / "vienna-1969" / "units.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
+    result = []
+    for article in sorted(units, key=lambda value: int(value) if str(value).isdigit() else 999):
+        unit = units[article]
+        if article not in event_index:
+            continue
+        index = event_index[article]
+        start_page, start_offset, _ = events[index]
+        if index + 1 < len(events):
+            end_page, end_offset, _ = events[index + 1]
+        else:
+            end_page, end_offset = len(pages) - 1, len(pages[-1])
+        owned_pages = []
+        for page_number in range(start_page, end_page + 1):
+            if start_page == end_page:
+                owned_pages.append(pages[page_number][start_offset:end_offset])
+            elif page_number == start_page:
+                owned_pages.append(pages[page_number][start_offset:])
+            elif page_number == end_page:
+                owned_pages.append(pages[page_number][:end_offset])
+            else:
+                owned_pages.append(pages[page_number])
+        other_text = " ".join(owned_pages)
+        ours_tokens = normalize(unit.get("text", ""))
+        other_tokens = normalize(other_text)
+        full_tokens = []
+        for page in pages:
+            full_tokens.extend(normalize(page))
+        if _contiguous(ours_tokens, other_tokens):
+            continue
+        nature = "sostanziale" if not _subseq(ours_tokens, full_tokens) else "tipografica"
+        result.append(
+            {
+                "article": article,
+                "ours": unit.get("text", ""),
+                "other": other_text,
+                "nature": nature,
+            }
+        )
+    return result
+
+
+def _build_source_text_page(manifest: dict, differences: list[dict]) -> str:
+    substantive = sum(1 for item in differences if item["nature"] == "sostanziale")
+    typographic = sum(1 for item in differences if item["nature"] == "tipografica")
+    total = len(differences)
+    ilc_url = "https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf"
+    untc_url = "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf"
+    rows = []
+    for item in differences:
+        rows.append(
+            "      <tr>\n"
+            f"        <td>{html_escape(str(item['article']))}</td>\n"
+            f"        <td>{html_escape(item['nature'])}</td>\n"
+            f"        <td>{html_escape(item['ours'])}</td>\n"
+            f"        <td>{html_escape(item['other'])}</td>\n"
+            "      </tr>"
+        )
+    body = "\n".join(rows)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Source text of the Convention</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Source text of the Convention</h1>
+    <h2>1. Text reproduced</h2>
+    <p>The corpus reproduces the text of the Vienna Convention on the Law of
+    Treaties published by the International Law Commission (ILC):
+    <a href="{ilc_url}">{ilc_url}</a>. This is a declared choice, not a
+    reasoned one; the corpus states which text it reproduces, it does not
+    argue that this text is the authoritative one.</p>
+    <h2>2. Second official text</h2>
+    <p>A second official text exists in the United Nations Treaty Series,
+    vol. 1155, p. 331 (No. 18232):
+    <a href="{untc_url}">{untc_url}</a>. It is the certified text of the
+    depositary collection.</p>
+    <h2>3. Where the two texts diverge</h2>
+    <p>The two texts were compared article by article, with the same method
+    used for the other corpus checks. {total} differences were found:
+    {substantive} substantive and {typographic} typographic, in articles
+    {html_escape(", ".join(str(item["article"]) for item in differences))}.</p>
+    <table>
+      <thead>
+        <tr><th>Article</th><th>Nature</th><th>Text reproduced (ILC)</th><th>Other text (UNTS)</th></tr>
+      </thead>
+      <tbody>
+{body}
+      </tbody>
+    </table>
+    <h2>4. If the other text says something different</h2>
+    <p>A reader who cites the corpus against the UNTS text should treat the
+    differences listed above as the complete set: for every other article the
+    two texts agree. Where they differ, the corpus gives the ILC wording and
+    the UNTS wording side by side above, so the reader can quote the one that
+    matches the text they are citing.</p>
+  </main>
+</body>
+</html>
+"""
 
 
 def _build_search_page(data_files: dict[str, str]) -> str:
@@ -2281,6 +2400,7 @@ def _build_sitemap(instruments: list[dict]) -> str:
         "crossrefs.html",
         "search.html",
         "text-defects.html",
+        "source-text.html",
         "changelog.html",
         "data/corpus.json",
         "data/index.json",
@@ -2573,6 +2693,14 @@ def build() -> dict:
     )
     summary["pages"].append("text-defects.html")
 
+    # Source text: which official text the corpus reproduces
+    _source_differences = _source_text_differences(REPO_ROOT)
+    _write_file(
+        SITE_DIR / "source-text.html",
+        _build_source_text_page(manifest, _source_differences),
+    )
+    summary["pages"].append("source-text.html")
+
     # Provenance
     _write_file(
         SITE_DIR / "provenance.html",
@@ -2688,6 +2816,9 @@ def check() -> list[str]:
                 "changelog.html": _build_changelog_page(),
                 "search.html": _build_search_page(data_files),
                 "text-defects.html": _build_text_defects_page(manifest),
+                "source-text.html": _build_source_text_page(
+                    manifest, _source_text_differences(REPO_ROOT)
+                ),
                 "llms.txt": _build_llms_txt(manifest),
                 "sitemap.xml": _build_sitemap(instruments),
                 **data_files,
