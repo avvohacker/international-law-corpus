@@ -145,6 +145,14 @@ jobs:
         run: |
           python tools/check_label_confusion.py --check
 
+      - name: run the ILC text tests
+        run: |
+          python tests/ilc_text/test_check_ilc_text.py
+
+      - name: check ILC text
+        run: |
+          python tools/check_ilc_text.py --check
+
       - name: check that every page starts from the full label of each cited instrument
         run: |
           python tools/check_citation_order.py

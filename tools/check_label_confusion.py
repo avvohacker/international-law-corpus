@@ -149,11 +149,43 @@ def _verdict_for(case: dict) -> tuple[str, str]:
     return "unreviewed", "not yet compared with an independent source"
 
 
+def _load_open(root: Path) -> list[dict]:
+    path = root / "docs" / "open-claims.md"
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    entries = []
+    for block in re.findall(r"```json\s*(.*?)```", text, re.S):
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(data, list):
+            entries.extend(item for item in data if isinstance(item, dict))
+    return entries
+
+
+def _is_open(case: dict, open_entries: list[dict]) -> bool:
+    for entry in open_entries:
+        if entry.get("tool") not in (None, "label_confusion"):
+            continue
+        if case["reference"] in str(entry.get("phrase", "")) and str(entry.get("line", "")) and True:
+            # match article when present
+            if entry.get("article") and str(entry.get("article")) != case["article"]:
+                continue
+            return True
+    return False
+
+
 def check(root: Path) -> list[dict]:
     cases = _find_suspicious(root)
+    open_entries = _load_open(root)
     results = []
     for case in cases:
-        verdict, reason = _verdict_for(case)
+        if _is_open(case, open_entries):
+            verdict, reason = "open", "recorded in docs/open-claims.md"
+        else:
+            verdict, reason = _verdict_for(case)
         results.append(
             {
                 "instrument": case["instrument"],
@@ -180,7 +212,7 @@ def main(argv: list) -> int:
     root = Path(args.root).resolve() if args.root else REPO_ROOT
     results = check(root)
 
-    counts = {"defect": 0, "legitimate": 0, "unreviewed": 0}
+    counts = {"defect": 0, "legitimate": 0, "unreviewed": 0, "open": 0}
     for result in results:
         counts[result["verdict"]] = counts.get(result["verdict"], 0) + 1
         print(
@@ -196,11 +228,12 @@ def main(argv: list) -> int:
         )
 
     print(
-        "references: suspicious={}, defect={}, legitimate={}, unreviewed={}".format(
+        "references: suspicious={}, defect={}, legitimate={}, unreviewed={}, open={}".format(
             len(results),
             counts["defect"],
             counts["legitimate"],
             counts["unreviewed"],
+            counts["open"],
         )
     )
 

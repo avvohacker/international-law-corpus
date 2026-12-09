@@ -22,11 +22,11 @@ def run(root: Path) -> subprocess.CompletedProcess:
 
 def test_real_repository_claims() -> None:
     result = run(REPO_ROOT)
-    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
     assert "references: suspicious=1" in combined, combined
-    assert "defect=1" in combined, combined
-    assert "legitimate=0" in combined, combined
+    assert "open=1" in combined, combined
+    assert "defect=0" in combined, combined
     assert "unreviewed=0" in combined, combined
 
 

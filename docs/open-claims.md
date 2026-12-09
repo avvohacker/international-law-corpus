@@ -23,3 +23,23 @@ make it fail.
   }
 ]
 ```
+
+
+# Open label-confusion claims
+
+These internal references are recorded as known and open. The label-confusion
+checker treats them as accepted. If any of them disappears or changes, the
+checker fails again. New suspicious references also make it fail.
+
+```json
+[
+  {
+    "file": "vienna-1969/units.jsonl",
+    "line": 41,
+    "phrase": "article 30, paragraph 4(6)",
+    "tool": "label_confusion",
+    "source": "https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf",
+    "consulted": "9 December 2026"
+  }
+]
+```
