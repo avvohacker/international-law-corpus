@@ -57,6 +57,14 @@ jobs:
         run: |
           python tests/quotes/test_check_quotes.py
 
+      - name: run the unit text checker tests
+        run: |
+          python tests/units/test_check_units.py
+
+      - name: check unit texts against their sources
+        run: |
+          python tools/check_units.py --check
+
       - name: check quoted passages against their sources
         run: |
           python tools/check_quotes.py --check
