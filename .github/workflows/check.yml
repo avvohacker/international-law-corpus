@@ -65,6 +65,14 @@ jobs:
         run: |
           python tools/check_units.py --check
 
+      - name: run the cross-reference coverage tests
+        run: |
+          python tests/crossref_coverage/test_check_crossref_coverage.py
+
+      - name: check cross-reference coverage
+        run: |
+          python tools/check_crossref_coverage.py --check
+
       - name: check quoted passages against their sources
         run: |
           python tools/check_quotes.py --check
