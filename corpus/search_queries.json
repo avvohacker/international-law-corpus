@@ -1,5 +1,5 @@
 {
-  "threshold_top5": 0.8,
+  "threshold_top5": 0.95,
   "first_page_size": 10,
   "queries": [
     {

@@ -2120,6 +2120,26 @@ def _build_source_text_page(manifest: dict, differences: list[dict]) -> str:
 """
 
 
+# Synonym table used only by the search index. Declared here; not part of published text.
+SYNONYMS = {
+    "accede": ["accession"],
+    "apply": ["bind"],
+    "retroactively": ["retroactivity"],
+    "cover": ["scope"],
+    "remain": ["continuance", "reduction", "cease"],
+    "invalid": ["validity"],
+    "despite": ["validity"],
+    "terminat": ["termination"],
+    "denounc": ["withdrawal"],
+    "operate": ["force"],
+    "disput": ["judicial"],
+    "sett": ["settlement"],
+    "register": ["registr"],
+    "publish": ["public"],
+    "conduct": ["contribution"],
+    "reduce": ["injury"],
+}
+
 def _build_search_page(data_files: dict[str, str]) -> str:
     """Build the browser search page with an embedded, local-only index.
 
@@ -2184,6 +2204,7 @@ def _build_search_page(data_files: dict[str, str]) -> str:
         "instruments": instruments,
         "units": units,
         "aliases": aliases,
+        "synonyms": SYNONYMS,
     }
     index_json = json.dumps(
         index, ensure_ascii=False, separators=(",", ":"), sort_keys=True
@@ -2234,6 +2255,7 @@ def _build_search_page(data_files: dict[str, str]) -> str:
   (function () {{
     "use strict";
     var data = JSON.parse(document.getElementById("search-index").textContent);
+    var synonyms = data.synonyms || {{}};
     var form = document.getElementById("search-form");
     var input = document.getElementById("search-input");
     var results = document.getElementById("search-results");
@@ -2331,6 +2353,16 @@ def _build_search_page(data_files: dict[str, str]) -> str:
         return w && !STOPWORDS.has(w);
       }}).map(stem);
     }}
+    // document frequency
+    var df = {{}};
+    data.units.forEach(function (u) {{
+      var seen = new Set(tokenize(u.title + " " + u.article + " " + u.paragraphs.map(function (p){{ return p.text; }}).join(" ")));
+      seen.forEach(function (t) {{ df[t] = (df[t] || 0) + 1; }});
+    }});
+    var N = data.units.length;
+    function idf(token) {{
+      return Math.log((N + 1) / ((df[token] || 0) + 1)) + 1;
+    }}
     function scoreUnit(unit, queryTokens) {{
       var docText = unit.title + " " + unit.article + " " +
         unit.paragraphs.map(function (p) {{ return p.text; }}).join(" ");
@@ -2339,12 +2371,12 @@ def _build_search_page(data_files: dict[str, str]) -> str:
       docTokens.forEach(function (t) {{ tf[t] = (tf[t] || 0) + 1; }});
       var score = 0;
       queryTokens.forEach(function (qt) {{
-        if (tf[qt]) {{ score += tf[qt]; }}
+        if (tf[qt]) {{ score += tf[qt] * idf(qt); }}
       }});
       // title boost
       var titleTokens = tokenize(unit.title);
       queryTokens.forEach(function (qt) {{
-        if (titleTokens.indexOf(qt) !== -1) {{ score += 3; }}
+        if (titleTokens.indexOf(qt) !== -1) {{ score += 3 * idf(qt); }}
       }});
       return score;
     }}
@@ -2363,7 +2395,12 @@ def _build_search_page(data_files: dict[str, str]) -> str:
       if (!normalized) {{ return []; }}
       var direct = directResult(normalized);
       if (direct) {{ return [direct]; }}
-      var queryTokens = tokenize(normalized);
+      var baseTokens = tokenize(normalized);
+      var queryTokens = [];
+      baseTokens.forEach(function (qt) {{
+        queryTokens.push(qt);
+        (synonyms[qt] || []).forEach(function (s) {{ queryTokens.push(s); }});
+      }});
       if (!queryTokens.length) {{ return []; }}
       var scored = [];
       data.units.forEach(function (unit) {{

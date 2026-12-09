@@ -83,9 +83,29 @@ def _search(index: dict, query: str) -> list[str]:
     if target is not None:
         key = _article_key(target.get("page", ""), str(target.get("article", "")))
         return [key]
-    query_tokens = _tokenize(normalized)
+    base_tokens = _tokenize(normalized)
+    query_tokens = []
+    synonyms = index.get("synonyms", {})
+    for qt in base_tokens:
+        query_tokens.append(qt)
+        for syn in synonyms.get(qt, []):
+            query_tokens.append(syn)
     if not query_tokens:
         return []
+
+    # document frequency
+    df = {}
+    for unit in index.get("units", []):
+        doc_text = " ".join(
+            [unit.get("title", ""), str(unit.get("article", ""))]
+            + [p.get("text", "") for p in unit.get("paragraphs", [])]
+        )
+        for token in set(_tokenize(doc_text)):
+            df[token] = df.get(token, 0) + 1
+    n = len(index.get("units", []))
+    import math
+    def idf(token):
+        return math.log((n + 1) / (df.get(token, 0) + 1)) + 1
 
     scored = []
     for unit in index.get("units", []):
@@ -100,11 +120,12 @@ def _search(index: dict, query: str) -> list[str]:
             tf[token] = tf.get(token, 0) + 1
         score = 0
         for qt in query_tokens:
-            score += tf.get(qt, 0)
+            if qt in tf:
+                score += tf[qt] * idf(qt)
         title_tokens = _tokenize(unit.get("title", ""))
         for qt in query_tokens:
             if qt in title_tokens:
-                score += 3
+                score += 3 * idf(qt)
         if score > 0:
             scored.append((key, score))
     scored.sort(key=lambda item: item[1], reverse=True)
