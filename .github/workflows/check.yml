@@ -81,6 +81,14 @@ jobs:
         run: |
           python tools/check_completeness.py --check
 
+      - name: run the unit provenance tests
+        run: |
+          python tests/provenance/test_check_unit_provenance.py
+
+      - name: check unit provenance
+        run: |
+          python tools/check_unit_provenance.py --check
+
       - name: check quoted passages against their sources
         run: |
           python tools/check_quotes.py --check
