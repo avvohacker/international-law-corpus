@@ -192,3 +192,19 @@ differences between the ILC text and the UNTC text. Source: ILC PDF,
 ## Uncertain repairs
 
 None. Every proposal is taken directly from the ILC source text.
+
+## State responsibility (2001) repairs (applied)
+
+Two typographic repairs applied to `state-responsibility-2001/units.jsonl`,
+found by the word-for-word comparison with General Assembly resolution 56/83
+(annex). Source of the correct reading: resolution 56/83, English, adopted
+12 December 2001, PDF `https://documents.un.org/doc/undoc/gen/n01/477/97/pdf/n0147797.pdf`
+(consulted 9 December 2026).
+
+| Article | Current (exact) | Proposed (exact) | Source (ours) | Source (resolution) | Family |
+|---|---|---|---|---|---|
+| 21 | `self-\ndefence` | `self-defence` | `state-responsibility-2001/units.jsonl`, article 21 | resolution 56/83, p. 6 | typographic |
+| 59 | `_____________` | `<missing>` | `state-responsibility-2001/units.jsonl`, article 59 | resolution 56/83, p. 13 | typographic |
+
+Both repairs are whitespace/extraction artifacts: no word differs between the
+corpus text and the resolution text.
