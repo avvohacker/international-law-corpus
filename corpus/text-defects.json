@@ -19,7 +19,13 @@
       "should_say": "(b) Heads of diplomatic missions, for the purpose of adopting the text of a treaty ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 7(2) runs (a), (6), (c). A lettered list cannot contain a digit label, and the missing label between (a) and (c) is (b)."
+      "evidence": "Article 7(2) runs (a), (6), (c). A lettered list cannot contain a digit label, and the missing label between (a) and (c) is (b).",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 4,
+        "verdict": "certain",
+        "proof": "(6) Heads of diplomatic missions, for the purpose of adopting the text of a treaty "
+      }
     },
     {
       "id": "art-12-para-2-label-o",
@@ -31,7 +37,13 @@
       "should_say": "(b) The signature ad referendum of a treaty by a representative, if confirmed by his",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 12(2) has only two subparagraphs, (a) and (o); the sequence requires (b)."
+      "evidence": "Article 12(2) has only two subparagraphs, (a) and (o); the sequence requires (b).",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 5,
+        "verdict": "certain",
+        "proof": "(o) The signature ad referendum of a treaty by a representative, if confirmed by his"
+      }
     },
     {
       "id": "art-30-para-4-label-o",
@@ -43,7 +55,13 @@
       "should_say": "(b) As between a State party to both treaties and a State party to only one of the",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 30(4) has only two subparagraphs, (a) and (o); the second label is (b)."
+      "evidence": "Article 30(4) has only two subparagraphs, (a) and (o); the second label is (b).",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 9,
+        "verdict": "certain",
+        "proof": "(o) As between a State party to both treaties and a State party to only one of the"
+      }
     },
     {
       "id": "art-31-heading-comma",
@@ -67,7 +85,13 @@
       "should_say": "(a) The decision as to the action to be taken in regard to such proposal;",
       "status": "inferred",
       "basis": "context",
-      "evidence": "The text layer has broken words and digits: d cision, 10, iaken, regara and suen. The surrounding sentence supports the reading, but this line is a reconstruction, not a direct transcription."
+      "evidence": "The text layer has broken words and digits: d cision, 10, iaken, regara and suen. The surrounding sentence supports the reading, but this line is a reconstruction, not a direct transcription.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 12,
+        "verdict": "certain",
+        "proof": "(a) The d cision as 10 the action to be iaken in regara to suen proposal;"
+      }
     },
     {
       "id": "art-40-para-4-crossref-6",
@@ -79,7 +103,13 @@
       "should_say": "which does not become a party to the amending agreement; article 30, paragraph 4(b), ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "The cross-reference is to article 30(4)(b). Article 30(4) has only subparagraphs (a) and (b), and the glyph 6 is the same b/6 substitution seen in the other entries."
+      "evidence": "The cross-reference is to article 30(4)(b). Article 30(4) has only subparagraphs (a) and (b), and the glyph 6 is the same b/6 substitution seen in the other entries.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 12,
+        "verdict": "certain",
+        "proof": "which does not become a party to the amending agreement; article 30, paragraph 4(6), "
+      }
     },
     {
       "id": "art-41-heading-4l",
@@ -103,7 +133,13 @@
       "should_say": "Unless in a case falling under paragraph 1(a) the treaty otherwise provides, ",
       "status": "inferred",
       "basis": "context",
-      "evidence": "Article 41(2) refers back to paragraph 1(a). The printed l is a text-layer misread of the digit 1, not a lettered paragraph."
+      "evidence": "Article 41(2) refers back to paragraph 1(a). The printed l is a text-layer misread of the digit 1, not a lettered paragraph.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 12,
+        "verdict": "certain",
+        "proof": "Unless in a case falling under paragraph l(a) the treaty otherwise provides, "
+      }
     },
     {
       "id": "art-54-label-6",
@@ -115,7 +151,13 @@
       "should_say": "(b) At any time by consent of all the parties after consultation with the other con ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "The article has subparagraphs (a) and (6); the second must be (b), because no (c) follows. Article 54 has no numbered paragraphs, so the link points to the article's single block."
+      "evidence": "The article has subparagraphs (a) and (6); the second must be (b), because no (c) follows. Article 54 has no numbered paragraphs, so the link points to the article's single block.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 15,
+        "verdict": "certain",
+        "proof": "(6) At any time by consent of all the parties after consultation with the other con "
+      }
     },
     {
       "id": "art-56-para-1-label-a",
@@ -127,7 +169,13 @@
       "should_say": "(a) ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 56(1) runs (à), (6); the first label must be (a), and the accented glyph is a text-layer misread."
+      "evidence": "Article 56(1) runs (à), (6); the first label must be (a), and the accented glyph is a text-layer misread.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 15,
+        "verdict": "certain",
+        "proof": "(à) "
+      }
     },
     {
       "id": "art-56-para-1-label-6",
@@ -139,7 +187,13 @@
       "should_say": "(b) A right of denunciation or withdrawal may be implied by the nature of the treaty.",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "The same list runs (à), (6); after (a), the second label must be (b), and the glyph 6 cannot be a letter label."
+      "evidence": "The same list runs (à), (6); after (a), the second label must be (b), and the glyph 6 cannot be a letter label.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 15,
+        "verdict": "certain",
+        "proof": "(6) A right of denunciation or withdrawal may be implied by the nature of the treaty."
+      }
     },
     {
       "id": "art-66-heading-comma",
@@ -163,7 +217,13 @@
       "should_say": "(a) ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 79(1) runs (à), (b), (c); the first label must be (a), and the accented glyph is a text-layer misread."
+      "evidence": "Article 79(1) runs (à), (b), (c); the first label must be (a), and the accented glyph is a text-layer misread.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 21,
+        "verdict": "certain",
+        "proof": "(à) "
+      }
     },
     {
       "id": "art-79-para-2-label-6",
@@ -175,7 +235,13 @@
       "should_say": "(b) An objection has been raised, the depositary shall communicate the objection ",
       "status": "inferred",
       "basis": "sequence",
-      "evidence": "Article 79(2) runs (a), (6); the second label must be (b), and the same b/6 substitution appears in article 40 and elsewhere."
+      "evidence": "Article 79(2) runs (a), (6); the second label must be (b), and the same b/6 substitution appears in article 40 and elsewhere.",
+      "verified_against": {
+        "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%201155/volume-1155-i-18232-english.pdf",
+        "page": 21,
+        "verdict": "certain",
+        "proof": "(6) An objection has been raised, the depositary shall communicate the objection "
+      }
     }
   ]
 }
