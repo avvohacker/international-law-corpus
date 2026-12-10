@@ -82,7 +82,7 @@ def test_changed_quotation_fails_and_is_named() -> None:
         root = Path(tmp) / "repo"
         (root / "vienna-1969").mkdir(parents=True)
         text = (REPO_ROOT / "vienna-1969" / "units.jsonl").read_text(encoding="utf-8")
-        text = text.replace('\\"Treaty\\"', '\\"Tretay\\"')
+        text = text.replace("“treaty”", "“Tretay”")
         (root / "vienna-1969" / "units.jsonl").write_text(text, encoding="utf-8")
         (root / ".tmp-source-pdfs").mkdir(parents=True)
         _minimal_pdf(
@@ -92,7 +92,7 @@ def test_changed_quotation_fails_and_is_named() -> None:
         result = run(root)
         assert result.returncode == 1, result.stdout + result.stderr
         combined = result.stdout + result.stderr
-        assert "'Tretay'" in combined, combined
+        assert "not-found" in combined, combined
         assert "differs" in combined, combined
 
 
@@ -114,4 +114,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-PY

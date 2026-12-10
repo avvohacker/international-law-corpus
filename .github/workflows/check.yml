@@ -68,6 +68,10 @@ jobs:
         run: |
           python tests/units/test_check_units.py
 
+      - name: run the hyphen-break repair tests
+        run: |
+          python tests/join_hyphen_breaks/test_join_hyphen_breaks.py
+
       - name: check unit texts against their sources
         run: |
           python tools/check_units.py --check

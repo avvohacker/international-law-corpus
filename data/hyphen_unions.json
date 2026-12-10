@@ -1,0 +1,697 @@
+{
+  "unions": [
+    {
+      "article": "13",
+      "broken": "ex / changed",
+      "united": "exchanged",
+      "a": "ex",
+      "b": "changed",
+      "page": 6,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "13",
+      "broken": "in / struments",
+      "united": "instruments",
+      "a": "in",
+      "b": "struments",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "14",
+      "broken": "ratifica / tion",
+      "united": "ratification",
+      "a": "ratifica",
+      "b": "tion",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "15",
+      "broken": "con / sent",
+      "united": "consent",
+      "a": "con",
+      "b": "sent",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "17",
+      "broken": "be / tween",
+      "united": "between",
+      "a": "be",
+      "b": "tween",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "17",
+      "broken": "provi / sions",
+      "united": "provisions",
+      "a": "provi",
+      "b": "sions",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "18",
+      "broken": "in / tention",
+      "united": "intention",
+      "a": "in",
+      "b": "tention",
+      "page": 4,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "18",
+      "broken": "pur / pose",
+      "united": "purpose",
+      "a": "pur",
+      "b": "pose",
+      "page": 4,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "19",
+      "broken": "incom / patible",
+      "united": "incompatible",
+      "a": "incom",
+      "b": "patible",
+      "page": 9,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "2",
+      "broken": "instru / ment",
+      "united": "instrument",
+      "a": "instru",
+      "b": "ment",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "ac / cepted",
+      "united": "accepted",
+      "a": "ac",
+      "b": "cepted",
+      "page": 7,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "be / tween",
+      "united": "between",
+      "a": "be",
+      "b": "tween",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "compe / tent",
+      "united": "competent",
+      "a": "compe",
+      "b": "tent",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "pro / vides,",
+      "united": "provides",
+      "a": "pro",
+      "b": "vides,",
+      "page": 5,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "reserv / ing",
+      "united": "reserving",
+      "a": "reserv",
+      "b": "ing",
+      "page": 7,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "20",
+      "broken": "subse / quent",
+      "united": "subsequent",
+      "a": "subse",
+      "b": "quent",
+      "page": 4,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "21",
+      "broken": "provi / sions",
+      "united": "provisions",
+      "a": "provi",
+      "b": "sions",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "21",
+      "broken": "reser / vation",
+      "united": "reservation",
+      "a": "reser",
+      "b": "vation",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "21",
+      "broken": "reserva / tion;",
+      "united": "reservation",
+      "a": "reserva",
+      "b": "tion;",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "22",
+      "broken": "con / tracting",
+      "united": "contracting",
+      "a": "con",
+      "b": "tracting",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "23",
+      "broken": "ex / pressing",
+      "united": "expressing",
+      "a": "ex",
+      "b": "pressing",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "24",
+      "broken": "pro / vide",
+      "united": "provide",
+      "a": "pro",
+      "b": "vide",
+      "page": 5,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "25",
+      "broken": "other / wise",
+      "united": "otherwise",
+      "a": "other",
+      "b": "wise",
+      "page": 5,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "3",
+      "broken": "them / selves",
+      "united": "themselves",
+      "a": "them",
+      "b": "selves",
+      "page": 12,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "30",
+      "broken": "ter / mination",
+      "united": "termination",
+      "a": "ter",
+      "b": "mination",
+      "page": 12,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "33",
+      "broken": "pro / vides",
+      "united": "provides",
+      "a": "pro",
+      "b": "vides",
+      "page": 5,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "37",
+      "broken": "arti / cle",
+      "united": "article",
+      "a": "arti",
+      "b": "cle",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "39",
+      "broken": "pro / vide.",
+      "united": "provide",
+      "a": "pro",
+      "b": "vide.",
+      "page": 5,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "4",
+      "broken": "Con / vention",
+      "united": "convention",
+      "a": "Con",
+      "b": "vention",
+      "page": 1,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "41",
+      "broken": "agree / ment",
+      "united": "agreement",
+      "a": "agree",
+      "b": "ment",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "45",
+      "broken": "ar / ticles",
+      "united": "articles",
+      "a": "ar",
+      "b": "ticles",
+      "page": 6,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "45",
+      "broken": "with / drawing",
+      "united": "withdrawing",
+      "a": "with",
+      "b": "drawing",
+      "page": 13,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "47",
+      "broken": "ex / pressing",
+      "united": "expressing",
+      "a": "ex",
+      "b": "pressing",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "51",
+      "broken": "pro / cured",
+      "united": "procured",
+      "a": "pro",
+      "b": "cured",
+      "page": 14,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "53",
+      "broken": "deroga / tion",
+      "united": "derogation",
+      "a": "deroga",
+      "b": "tion",
+      "page": 12,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "53",
+      "broken": "in / ternational",
+      "united": "international",
+      "a": "in",
+      "b": "ternational",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "54",
+      "broken": "con / tracting",
+      "united": "contracting",
+      "a": "con",
+      "b": "tracting",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "56",
+      "broken": "denuncia / tion",
+      "united": "denunciation",
+      "a": "denuncia",
+      "b": "tion",
+      "page": 12,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "57",
+      "broken": "con / tracting",
+      "united": "contracting",
+      "a": "con",
+      "b": "tracting",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "59",
+      "broken": "ap / pears",
+      "united": "appears",
+      "a": "ap",
+      "b": "pears",
+      "page": 4,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "59",
+      "broken": "in / tended",
+      "united": "intended",
+      "a": "in",
+      "b": "tended",
+      "page": 10,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "60",
+      "broken": "opera / tion",
+      "united": "operation",
+      "a": "opera",
+      "b": "tion",
+      "page": 9,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "60",
+      "broken": "pro / visions",
+      "united": "provisions",
+      "a": "pro",
+      "b": "visions",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "61",
+      "broken": "im / possibility",
+      "united": "impossibility",
+      "a": "im",
+      "b": "possibility",
+      "page": 16,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "62",
+      "broken": "con / sent",
+      "united": "consent",
+      "a": "con",
+      "b": "sent",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "63",
+      "broken": "appli / cation",
+      "united": "application",
+      "a": "appli",
+      "b": "cation",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "65",
+      "broken": "settle / ment",
+      "united": "settlement",
+      "a": "settle",
+      "b": "ment",
+      "page": 18,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "66",
+      "broken": "Interna / tional",
+      "united": "international",
+      "a": "Interna",
+      "b": "tional",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "66",
+      "broken": "interpreta / tion",
+      "united": "interpretation",
+      "a": "interpreta",
+      "b": "tion",
+      "page": 9,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "66",
+      "broken": "interpreta / tion",
+      "united": "interpretation",
+      "a": "interpreta",
+      "b": "tion",
+      "page": 9,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "7",
+      "broken": "cir / cumstances",
+      "united": "circumstances",
+      "a": "cir",
+      "b": "cumstances",
+      "page": 10,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "7",
+      "broken": "in / ternational",
+      "united": "international",
+      "a": "in",
+      "b": "ternational",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "70",
+      "broken": "Conven / tion:",
+      "united": "convention",
+      "a": "Conven",
+      "b": "tion:",
+      "page": 1,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "70",
+      "broken": "ter / mination",
+      "united": "termination",
+      "a": "ter",
+      "b": "mination",
+      "page": 12,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "71",
+      "broken": "interna / tional",
+      "united": "international",
+      "a": "interna",
+      "b": "tional",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "75",
+      "broken": "obliga / tion",
+      "united": "obligation",
+      "a": "obliga",
+      "b": "tion",
+      "page": 6,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "76",
+      "broken": "par / ties",
+      "united": "parties",
+      "a": "par",
+      "b": "ties",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "77",
+      "broken": "Conven / tion.",
+      "united": "convention",
+      "a": "Conven",
+      "b": "tion.",
+      "page": 1,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "77",
+      "broken": "acces / sion",
+      "united": "accession",
+      "a": "acces",
+      "b": "sion",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "77",
+      "broken": "appro / priate,",
+      "united": "appropriate",
+      "a": "appro",
+      "b": "priate,",
+      "page": 4,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "77",
+      "broken": "com / munication",
+      "united": "communication",
+      "a": "com",
+      "b": "munication",
+      "page": 21,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "78",
+      "broken": "in / tended,",
+      "united": "intended",
+      "a": "in",
+      "b": "tended,",
+      "page": 10,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "78",
+      "broken": "notifica / tion",
+      "united": "notification",
+      "a": "notifica",
+      "b": "tion",
+      "page": 6,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "79",
+      "broken": "authen / ticated",
+      "united": "authenticated",
+      "a": "authen",
+      "b": "ticated",
+      "page": 10,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "79",
+      "broken": "correc / tion",
+      "united": "correction",
+      "a": "correc",
+      "b": "tion",
+      "page": 21,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "79",
+      "broken": "correc / tion",
+      "united": "correction",
+      "a": "correc",
+      "b": "tion",
+      "page": 21,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "79",
+      "broken": "correc / tion",
+      "united": "correction",
+      "a": "correc",
+      "b": "tion",
+      "page": 21,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "79",
+      "broken": "pro / posed",
+      "united": "proposed",
+      "a": "pro",
+      "b": "posed",
+      "page": 17,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "80",
+      "broken": "per / form",
+      "united": "perform",
+      "a": "per",
+      "b": "form",
+      "page": 9,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "Inter / national",
+      "united": "international",
+      "a": "Inter",
+      "b": "national",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "ap / pointments,",
+      "united": "appointments",
+      "a": "ap",
+      "b": "pointments,",
+      "page": 23,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "con / ciliator,",
+      "united": "conciliator",
+      "a": "con",
+      "b": "ciliator,",
+      "page": 23,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "con / ciliators",
+      "united": "conciliators",
+      "a": "con",
+      "b": "ciliators",
+      "page": 23,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "con / ciliators,",
+      "united": "conciliators",
+      "a": "con",
+      "b": "ciliators,",
+      "page": 23,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "annex",
+      "broken": "ques / tions",
+      "united": "questions",
+      "a": "ques",
+      "b": "tions",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "preamble",
+      "broken": "interna / tional",
+      "united": "international",
+      "a": "interna",
+      "b": "tional",
+      "page": 2,
+      "witness": "vienna-1969.pdf"
+    },
+    {
+      "article": "preamble",
+      "broken": "rela / tions,",
+      "united": "relations",
+      "a": "rela",
+      "b": "tions,",
+      "page": 3,
+      "witness": "vienna-1969.pdf"
+    }
+  ]
+}

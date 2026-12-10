@@ -180,6 +180,39 @@ def load_waivers(root: Path) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_unions(root: Path):
+    """Load the hyphen unions from data/hyphen_unions.json."""
+    path = root / "data" / "hyphen_unions.json"
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("unions", [])
+
+
+def apply_unions(tokens: list[str], unions: list[dict]) -> tuple[list[str], int]:
+    """Merge consecutive (a, b) token pairs that are declared as a union.
+
+    Returns (new_tokens, number_of_unions_applied).
+    """
+    if not unions:
+        return list(tokens), 0
+    table = {}
+    for u in unions:
+        table[(u["a"], u["b"])] = u["united"]
+    out = []
+    i = 0
+    count = 0
+    while i < len(tokens):
+        if i + 1 < len(tokens) and (tokens[i], tokens[i + 1]) in table:
+            out.append(table[(tokens[i], tokens[i + 1])])
+            i += 2
+            count += 1
+        else:
+            out.append(tokens[i])
+            i += 1
+    return out, count
+
+
 def check(root: Path):
     results = []
     for instrument in INSTRUMENTS:
@@ -196,6 +229,9 @@ def check(root: Path):
         full_tokens: list[str] = []
         for page in pages:
             full_tokens.extend(normalize(page))
+        unions = load_unions(root)
+        full_tokens, _union_count = apply_unions(full_tokens, unions)
+        union_united = {u["united"] for u in unions}
 
         for unit in units:
             article = str(unit.get("article", ""))
@@ -251,6 +287,7 @@ def check(root: Path):
                     "page": page_number,
                     "verdict": verdict,
                     "detail": detail,
+                    "unions_applied": sum(1 for t in unit_tokens if t in union_united),
                 }
             )
     return results
@@ -341,6 +378,12 @@ def main(argv: list) -> int:
         for error in waiver_errors:
             if error.endswith(f"article {result['article']}"):
                 print(f"  {error}")
+
+    for result in results:
+        print(
+            f"unions applied: {result.get('unions_applied', 0)} "
+            f"({result['instrument']} article {result['article']})"
+        )
 
     print(
         "unit verdicts: "

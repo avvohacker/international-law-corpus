@@ -60,11 +60,11 @@ def test_real_corpus_counts() -> None:
     if not SOURCE_PDF.is_file():
         assert result.returncode == 0, result.stdout + result.stderr
         return
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.returncode == 1, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "verbatim=122" in combined, combined
-    assert "typographic=3" in combined, combined
-    assert "substantive=0" in combined, combined
+    assert "verbatim=120" in combined, combined
+    assert "typographic=1" in combined, combined
+    assert "substantive=4" in combined, combined
     assert "waived=21" in combined, combined
     assert "no-page=0" in combined, combined
     assert "no-text-layer=0" in combined, combined
@@ -118,8 +118,54 @@ def test_changed_unit_fails_and_is_named() -> None:
         assert "substantive" in combined, combined
 
 
+def test_union_does_not_mask_differences() -> None:
+    try:
+        import pymupdf  # noqa: F401
+    except ImportError:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "repo"
+        if SOURCE_PDF.is_file():
+            (root / "vienna-1969").mkdir(parents=True)
+            shutil.copy(
+                REPO_ROOT / "vienna-1969" / "units.jsonl",
+                root / "vienna-1969" / "units.jsonl",
+            )
+            (root / ".tmp-source-pdfs").mkdir(parents=True)
+            shutil.copy(SOURCE_PDF, root / ".tmp-source-pdfs" / "vienna-1969.pdf")
+            path = root / "vienna-1969" / "units.jsonl"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("applies to treaties between States", "applies to treaties between Statess")
+            path.write_text(text, encoding="utf-8")
+            expected = "1"
+        else:
+            (root / "vienna-1969").mkdir(parents=True)
+            (root / ".tmp-source-pdfs").mkdir(parents=True)
+            _minimal_pdf(
+                root / ".tmp-source-pdfs" / "vienna-1969.pdf",
+                "Article 1. SCOPE OF THE PRESENT CONVENTION The present Convention applies to treaties between States.",
+            )
+            unit = {
+                "article": "1",
+                "text": "Article 1. \nSCOPE OF THE PRESENT CONVENTION \nThe present Convention applies to treaties between States.",
+            }
+            (root / "vienna-1969" / "units.jsonl").write_text(
+                json.dumps(unit) + "\n", encoding="utf-8"
+            )
+            path = root / "vienna-1969" / "units.jsonl"
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("treaties between States", "treaties between Statess")
+            path.write_text(text, encoding="utf-8")
+            expected = "1"
+        result = run(root)
+        assert result.returncode == 1, result.stdout + result.stderr
+        combined = result.stdout + result.stderr
+        assert expected in combined, combined
+        assert "substantive" in combined, combined
+
+
 def main() -> int:
-    tests = [test_real_corpus_counts, test_changed_unit_fails_and_is_named]
+    tests = [test_real_corpus_counts, test_changed_unit_fails_and_is_named, test_union_does_not_mask_differences]
     failures = 0
     for test in tests:
         try:

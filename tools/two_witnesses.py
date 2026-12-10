@@ -9,13 +9,19 @@ KNOWN = {
 
 # Page header/footer line removal applies to the Vienna (1969) and State Responsibility (2001) witness PDFs.
 PAGE_LINE = re.compile(r"^(?:\d{1,3}|a/res/56/83|23 may 1969|[.\u2026]{3,})$", re.I)
+# Page header/footer lines such as "8 article 2", "9 12387 b article 4",
+# "10 b heads of diplomatic".
+PAGE_HEADER_FOOTER = re.compile(
+    r"^(?:\d+\s+)+(?:article\s+\d+|b\s+(?:heads|article)\b)"
+)
+
 
 def clean_text(text):
     s = re.sub(r"ARTICLE\s*\n\s*(\d+)", r"ARTICLE \1", text)
     out = []
     for ln in s.split("\n"):
         t = ln.strip()
-        if t and PAGE_LINE.match(t):
+        if t and (PAGE_LINE.match(t) or PAGE_HEADER_FOOTER.match(t)):
             continue
         out.append(ln)
     s = "\n".join(out)
