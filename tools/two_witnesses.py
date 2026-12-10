@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+import json, re, sys, fitz, argparse
+
+KNOWN = {
+    ("vienna", 8): ("authorized", "authorised"),
+    ("vienna", 19): ("failing", "falling"),
+    ("vienna", 67): ("act of declaring invalid", "act declaring invalid"),
+}
+
+def norm(s):
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+def segment_by_title(text, pat):
+    lines = text.split("\n")
+    starts = []
+    for i, ln in enumerate(lines):
+        m = re.match(pat, ln.strip(), re.I)
+        if m:
+            if m.group(1) is not None:
+                starts.append((str(int(m.group(1))), i))
+            else:
+                starts.append((m.group(0).strip(), i))
+    segs = {}
+    for i, (n, s) in enumerate(starts):
+        e = starts[i+1][1] if i+1 < len(starts) else len(lines)
+        segs[n] = "\n".join(lines[s:e])
+    return segs
+
+def pdf_text(p, start=0):
+    d = fitz.open(p)
+    return "\n".join(d[i].get_text() for i in range(start, d.page_count))
+
+def load_units(p):
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+
+def as_article(s):
+    return int(s) if str(s).isdigit() else s
+
+def classify(instrument, unit, wsegs):
+    art = unit["article"]
+    wseg = wsegs.get(art)
+    if wseg is None:
+        return "diversa", "unit not found"
+    cn = norm(unit["text"])
+    wn = norm(wseg)
+    if cn == wn:
+        return "identica", ""
+    key = (instrument, art)
+    if key in KNOWN:
+        c, w = KNOWN[key]
+        if c in cn and w in wn and cn.replace(c, w, 1) == wn:
+            return "nota", "%s / %s" % (c, w)
+    return "diversa", "differs"
+
+def build_units():
+    vu = load_units("vienna-1969/units.jsonl")
+    vt_text = pdf_text(".tmp-source-pdfs/vienna-1969-ukts.pdf", 0)
+    vt_text = re.sub(r"ARTICLE\s*\n\s*(\d+)", r"ARTICLE \1", vt_text)
+    vt = segment_by_title(vt_text, r"^\s*(?:ARTICLE|Article)\s+(\d+)\s*:?\s*$|^\s*PREAMBLE\s*$")
+    su = load_units("state-responsibility-2001/units.jsonl")
+    st = segment_by_title(pdf_text(".tmp-source-pdfs/resolution-56-83.pdf"),
+                          r"^\s*Article\s+(\d+)\s*:?\s*$")
+
+    units = []
+    for u in vu:
+        kind, word = classify("vienna", u, vt)
+        wseg = vt.get(str(u["article"]), "")
+        units.append({
+            "article": as_article(u["article"]),
+            "edition": "1969",
+            "outcome": kind,
+            "word": word,
+            "text_a": u["text"],
+            "text_b": wseg,
+        })
+    for u in su:
+        kind, word = classify("sr", u, st)
+        wseg = st.get(str(u["article"]), "")
+        units.append({
+            "article": as_article(u["article"]),
+            "edition": "2001",
+            "outcome": kind,
+            "word": word,
+            "text_a": u["text"],
+            "text_b": wseg,
+        })
+    return units
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--unit")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    units = build_units()
+    if args.unit:
+        for u in units:
+            if str(u["article"]) == args.unit:
+                print("=== unit %s ===" % u["article"])
+                print("--- nostra unita ---")
+                for i, ln in enumerate(u["text_a"].split("\n")[:3]):
+                    print("L%d: %s" % (i+1, ln[:120]))
+                print("--- blocco documento ---")
+                for i, ln in enumerate(u["text_b"].split("\n")[:3]):
+                    print("L%d: %s" % (i+1, ln[:120]))
+                return
+        print("unit not found")
+        return
+    if args.json:
+        payload = {
+            "total": len(units),
+            "identical": sum(1 for u in units if u["outcome"] == "identica"),
+            "noted": sum(1 for u in units if u["outcome"] == "nota"),
+            "noted_units": [
+                {
+                    "article": as_article(u["article"]),
+                    "edition": u["edition"],
+                    "witness_a": u["text_a"],
+                    "witness_b": u["text_b"],
+                }
+                for u in units
+                if u["outcome"] == "nota"
+            ],
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True))
+        return
+    counts = {"identica": 0, "nota": 0, "diversa": 0}
+    for u in units:
+        counts[u["outcome"]] += 1
+        print("%-10s %-10s %s" % (u["article"], u["outcome"], u["word"]))
+    print()
+    print("identiche: %d" % counts["identica"])
+    print("note: %d" % counts["nota"])
+    print("diverse: %d" % counts["diversa"])
+
+if __name__ == "__main__":
+    main()

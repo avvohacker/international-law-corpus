@@ -216,6 +216,10 @@ jobs:
         run: |
           python tools/check_nature.py
 
+      - name: check two-witness declared list
+        run: |
+          python3 tools/check_two_witness_declared.py
+
       - name: report
         run: |
           echo "corpus check passed: every units.jsonl validates against the schema and the manifest (required fields, types, unique article, identical source, no control characters, expected unit count, JSONL SHA-256)."
