@@ -7,8 +7,20 @@ KNOWN = {
     ("vienna", 67): ("act of declaring invalid", "act declaring invalid"),
 }
 
-def norm(s):
-    return re.sub(r"\s+", " ", s).strip().lower()
+# Page header/footer line removal applies to the Vienna (1969) and State Responsibility (2001) witness PDFs.
+PAGE_LINE = re.compile(r"^(?:\d{1,3}|a/res/56/83|23 may 1969|[.\u2026]{3,})$", re.I)
+
+def clean_text(text):
+    s = re.sub(r"ARTICLE\s*\n\s*(\d+)", r"ARTICLE \1", text)
+    out = []
+    for ln in s.split("\n"):
+        t = ln.strip()
+        if t and PAGE_LINE.match(t):
+            continue
+        out.append(ln)
+    s = "\n".join(out)
+    s = re.sub(r"-\s*\n\s*", "", s)
+    return s
 
 def segment_by_title(text, pat):
     lines = text.split("\n")
@@ -36,29 +48,38 @@ def load_units(p):
 def as_article(s):
     return int(s) if str(s).isdigit() else s
 
+def norm(s):
+    s = s.lower().replace("\u2019", "'")
+    return re.sub(r"[^a-z0-9]+", " ", s).split()
+
 def classify(instrument, unit, wsegs):
     art = unit["article"]
     wseg = wsegs.get(art)
     if wseg is None:
         return "diversa", "unit not found"
-    cn = norm(unit["text"])
-    wn = norm(wseg)
-    if cn == wn:
+    a = norm(unit["text"])
+    b = norm(wseg)
+    if a == b:
         return "identica", ""
-    key = (instrument, art)
+    key = (instrument, as_article(art))
     if key in KNOWN:
         c, w = KNOWN[key]
-        if c in cn and w in wn and cn.replace(c, w, 1) == wn:
-            return "nota", "%s / %s" % (c, w)
+        ca = c.split()
+        wa = w.split()
+        for i in range(len(a) - len(ca) + 1):
+            if a[i:i + len(ca)] == ca:
+                trial = a[:i] + wa + a[i + len(ca):]
+                if trial == b:
+                    return "nota", "%s / %s" % (c, w)
+                break
     return "diversa", "differs"
 
 def build_units():
     vu = load_units("vienna-1969/units.jsonl")
-    vt_text = pdf_text(".tmp-source-pdfs/vienna-1969-ukts.pdf", 0)
-    vt_text = re.sub(r"ARTICLE\s*\n\s*(\d+)", r"ARTICLE \1", vt_text)
+    vt_text = clean_text(pdf_text(".tmp-source-pdfs/vienna-1969-ukts.pdf", 0))
     vt = segment_by_title(vt_text, r"^\s*(?:ARTICLE|Article)\s+(\d+)\s*:?\s*$|^\s*PREAMBLE\s*$")
     su = load_units("state-responsibility-2001/units.jsonl")
-    st = segment_by_title(pdf_text(".tmp-source-pdfs/resolution-56-83.pdf"),
+    st = segment_by_title(clean_text(pdf_text(".tmp-source-pdfs/resolution-56-83.pdf")),
                           r"^\s*Article\s+(\d+)\s*:?\s*$")
 
     units = []
