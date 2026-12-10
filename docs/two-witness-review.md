@@ -6,7 +6,7 @@ preamble | identica | none
 5 | identica | none
 6 | identica | none
 7 | identica | none
-8 | diversa | authorized / authorised
+8 | nota | authorized / authorised
 9 | identica | none
 10 | identica | none
 11 | identica | none
