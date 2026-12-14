@@ -25,8 +25,8 @@ def test_real_corpus_has_no_missing() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "extracted=41" in combined, combined
-    assert "covered=41" in combined, combined
+    assert "extracted=43" in combined, combined
+    assert "covered=43" in combined, combined
     assert "missing=0" in combined, combined
 
 
