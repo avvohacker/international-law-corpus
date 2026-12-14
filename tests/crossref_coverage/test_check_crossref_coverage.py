@@ -21,13 +21,25 @@ def run(root: Path) -> subprocess.CompletedProcess:
     )
 
 
+def assert_expected_totals(tool: str, combined: str) -> None:
+    path = Path(__file__).resolve().parents[1] / "expected_totals.txt"
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        if line.startswith(tool + ":"):
+            for total in line.split(":", 1)[1].split(","):
+                total = total.strip()
+                assert total in combined, (
+                    f"expected total {total!r} not found in output"
+                )
+
+
 def test_real_corpus_has_no_missing() -> None:
     result = run(REPO_ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "extracted=43" in combined, combined
-    assert "covered=43" in combined, combined
     assert "missing=0" in combined, combined
+    assert_expected_totals("crossref_coverage", combined)
 
 
 def test_removed_crossref_fails_and_is_named() -> None:

@@ -65,6 +65,76 @@ def load_waivers(root: Path) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_merge_rules(root: Path) -> set:
+    """Collect the mergeable line-break pairs from the corpus unit texts.
+
+    A PDF line can break a word in the middle: the last word of a line
+    and the first word of the next line then concatenate into one word.
+    Such a pair is a merge rule only when the concatenation is a word
+    used by the corpus and the two fragments do not appear as
+    separate consecutive words in any unit text.
+    """
+    vocab = set()
+    forbidden = set()
+    for instrument in INSTRUMENT_RANGES:
+        path = root / instrument / "units.jsonl"
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            tokens = record.get("text", "").split()
+            for token in tokens:
+                vocab.add(token)
+            for i in range(len(tokens) - 1):
+                forbidden.add((tokens[i], tokens[i + 1]))
+    corpus_dir = root / "corpus"
+    if corpus_dir.is_dir():
+        for path in sorted(corpus_dir.glob("crossrefs*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for refs in (data.get("articles") or {}).values():
+                for ref in refs:
+                    tokens = (ref.get("text") or "").split()
+                    for token in tokens:
+                        vocab.add(token)
+    rules = set()
+    for word in vocab:
+        for cut in range(1, len(word)):
+            pair = (word[:cut], word[cut:])
+            if pair not in forbidden:
+                rules.add(pair)
+    return rules
+
+
+def join_line_breaks(text: str, rules: set) -> str:
+    """Join words that a PDF text extraction splits across a line break.
+
+    When the last word of a line and the first word of the next line
+    form one of the merge rules, they are one word split over two
+    lines (for example "Con" + "vention" is "Convention").
+    """
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        while i + 1 < len(lines):
+            stripped = line.rstrip()
+            nxt = lines[i + 1].lstrip()
+            toks = stripped.split()
+            ntoks = nxt.split()
+            if not toks or not ntoks:
+                break
+            if (toks[-1], ntoks[0]) not in rules:
+                break
+            line = " ".join([*toks[:-1], toks[-1] + ntoks[0], *ntoks[1:]])
+            i += 1
+        out.append(line)
+        i += 1
+    return "\n".join(out)
+
+
 def normalize(text: str) -> str:
     """Collapse line breaks and repeated spaces.
 
@@ -132,7 +202,8 @@ def load_pdf(root: Path, instrument: str):
         document = fitz.open(path)
     except Exception:
         return ("unavailable", [], [])
-    pages = [page.get_text("text") for page in document]
+    rules = load_merge_rules(root)
+    pages = [join_line_breaks(page.get_text("text"), rules) for page in document]
     document.close()
     if not any(page.strip() for page in pages):
         return ("no-text-layer", pages, [])

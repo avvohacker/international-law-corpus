@@ -1,0 +1,6 @@
+# Expected totals for the real-corpus tests. Date: 2026-12-14
+crossref_coverage: extracted=43, covered=43
+completeness: official=85, official=59, present=143, non-articolo=2
+article_claims: total=8, supported=8
+ilc_text: total=87, identico=55, parole=32
+html: valida=158
