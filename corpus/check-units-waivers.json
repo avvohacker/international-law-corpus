@@ -419,5 +419,48 @@
         "fix": 61
       }
     ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "5",
+    "changes": [
+      {
+        "old": "ii.",
+        "new": "II.",
+        "fix": 62
+      },
+      {
+        "old": "i.",
+        "new": "1.",
+        "fix": 63
+      }
+    ]
+  },
+  {
+    "instrument": "vienna-1969",
+    "article": "13",
+    "changes": [
+      {
+        "old": "The",
+        "new": "the",
+        "fix": 64
+      },
+      {
+        "old": "It",
+        "new": "it",
+        "fix": 65
+      }
+    ]
+  },
+  {
+    "instrument": "state-responsibility-2001",
+    "article": "1",
+    "changes": [
+      {
+        "old": "l",
+        "new": "1",
+        "fix": 66
+      }
+    ]
   }
 ]

@@ -28,7 +28,10 @@ Normalization rule (the only differences that are NOT substantive):
   and U+2212 are treated as the ASCII hyphen-minus;
 - the typographic single quotes U+2018, U+2019, U+201B and U+2032 and the
   typographic double quotes U+201C, U+201D, U+201E and U+201F are treated
-  as the ASCII quote.
+  as the ASCII quote;
+- a word split across a line break is joined when the first part ends
+  with a hyphen (for example ``self-`` on one line and ``defence`` on the
+  next is ``self-defence``), as declared in ``data/hyphen_unions.json``.
 
 Spacing around punctuation is preserved: a missing or extra space next to a
 comma, a bracket or a hyphen is a typographic difference, not a substantive

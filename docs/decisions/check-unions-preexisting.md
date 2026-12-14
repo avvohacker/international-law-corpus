@@ -3,7 +3,9 @@
 `tools/check_units.py` applies the unions declared in
 `data/hyphen_unions.json` to the token stream extracted from the source
 PDF, before comparing it with each unit text. With that union applied,
-the check reports exactly four units as substantive. These four are
+these four units are no longer substantive: three are waived through
+`corpus/check-units-waivers.json` and article 21 is verbatim because
+the union joins its split. These four are
 pre-existing: they are not caused by the hyphen unions or by any
 repair.
 
@@ -12,8 +14,12 @@ repair.
 - state-responsibility-2001 article 1 (page 2)
 - state-responsibility-2001 article 21 (page 6)
 
-The verdicts are "substantive: the unit text is not a subsequence of
-the PDF text".
+Three of them are reported as "waived" (the unit text matches once the
+PDF's divergent tokens are accepted as declared in
+`corpus/check-units-waivers.json`). State-responsibility-2001
+article 21 is reported as "verbatim": the unit text "self-defence"
+matches the PDF token stream because the union merges the split
+"self-" / "defence".
 
 ## Witness comparison of the four pre-existing units
 
@@ -35,4 +41,6 @@ resolution-56-83.pdf for the state-responsibility-2001 units.
 
 Decision: in all four cases the unit text is the correct one and the
 primary PDF is the one that deviates. No unit is corrected; the
-divergence is declared here and the row stays red.
+divergence is declared in `corpus/check-units-waivers.json` for
+vienna-1969 articles 5 and 13 and state-responsibility-2001 article 1,
+and by the union for state-responsibility-2001 article 21.

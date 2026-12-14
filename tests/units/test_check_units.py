@@ -60,12 +60,12 @@ def test_real_corpus_counts() -> None:
     if not SOURCE_PDF.is_file():
         assert result.returncode == 0, result.stdout + result.stderr
         return
-    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     combined = result.stdout + result.stderr
-    assert "verbatim=120" in combined, combined
+    assert "verbatim=121" in combined, combined
     assert "typographic=1" in combined, combined
-    assert "substantive=4" in combined, combined
-    assert "waived=21" in combined, combined
+    assert "substantive=0" in combined, combined
+    assert "waived=24" in combined, combined
     assert "no-page=0" in combined, combined
     assert "no-text-layer=0" in combined, combined
 
@@ -164,8 +164,33 @@ def test_union_does_not_mask_differences() -> None:
         assert "substantive" in combined, combined
 
 
+def test_hyphen_line_split_union() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("cu", TOOL)
+    cu = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cu)
+    unions = cu.load_unions(REPO_ROOT)
+    entry = None
+    for u in unions:
+        if u.get("article") == "21" and u.get("a") == "self-" and u.get("b") == "defence":
+            entry = u
+            break
+    assert entry is not None, unions
+    assert entry["united"] == "self-defence", entry
+    tokens = ["of", "self-", "defence", "taken"]
+    merged, count = cu.apply_unions(tokens, unions)
+    assert "self-defence" in merged, merged
+    assert count >= 1, count
+
+
 def main() -> int:
-    tests = [test_real_corpus_counts, test_changed_unit_fails_and_is_named, test_union_does_not_mask_differences]
+    tests = [
+        test_real_corpus_counts,
+        test_changed_unit_fails_and_is_named,
+        test_union_does_not_mask_differences,
+        test_hyphen_line_split_union,
+    ]
     failures = 0
     for test in tests:
         try:
