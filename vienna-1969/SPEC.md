@@ -21,6 +21,19 @@ the text was extracted.
   (same SHA-256). The PDF is the depositary's published authentic English text as it
   appears in UNTS volume 1155.
 
+## Source scan notes
+
+The text layer of the declared source PDF has OCR misreads; a comparison against it
+must expect these. The corpus unit texts follow the correct reading, not the PDF.
+
+- `PART ii.` where the correct reading is `PART II.`
+- `SECTION i.` where the correct reading is `SECTION 1.`
+- `(à)` where the correct reading is `(a)`
+- one illegible line on page 12 (the PDF prints garbled tokens, e.g. `(a) The d cision as 10 the action to be iaken in regara to suen proposal;`)
+
+The state-responsibility-2001 source PDF also prints `Article l` where the correct
+reading is `Article 1`.
+
 ## Corpus units (87)
 
 | Unit | Article field | Content |
